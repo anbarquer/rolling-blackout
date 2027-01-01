@@ -96,6 +96,14 @@ export const begin = state => {
       run(() =>
         talk(
           'me',
+          "Wow. That weed is STRONG. One puff in the boss's office, and now I'm in the lift at home.",
+          'ingrid',
+          "I don't even work there. I was in my own living room. All I did was breathe.",
+          'me',
+          "Even Kevin's here. And Kevin doesn't smoke.",
+          'parrot',
+          'I INHALED!',
+          'me',
           'Who turned off the lights?',
           'ingrid',
           'Everything stopped. The lift, the lights, the whole street.',

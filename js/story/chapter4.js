@@ -173,7 +173,7 @@ export const testBatch = async () => {
     card(
       'Lights Out',
       [
-        "Batch nine works. One puff, {0} actions in, and suddenly it is evening, and you are in the lift at home with Ingrid and a parrot. Dani's karaoke tie-breaker is about to start. What could go wrong?",
+        'It took you {0} actions to get to batch nine. It took batch nine one puff to get to you. Now it is evening. Probably.',
         n,
       ],
       'Open your eyes'

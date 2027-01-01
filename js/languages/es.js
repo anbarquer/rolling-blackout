@@ -649,8 +649,8 @@ export default {
   'Ah. That will be the side effect.': 'Ah. Ese será el efecto secundario.',
   'Magnificent.': 'Magnífico.',
   'Now... where did they go?': 'Y ahora... ¿adónde han ido?',
-  "Batch nine works. One puff, {0} actions in, and suddenly it is evening, and you are in the lift at home with Ingrid and a parrot. Dani's karaoke tie-breaker is about to start. What could go wrong?":
-    'El lote nueve funciona. Una calada, {0} acciones después, y de pronto es de noche y estás en el ascensor de casa con Ingrid y un loro. El desempate de karaoke con Dani está a punto de empezar. ¿Qué puede salir mal?',
+  'It took you {0} actions to get to batch nine. It took batch nine one puff to get to you. Now it is evening. Probably.':
+    'Has necesitado {0} acciones para llegar al lote nueve. El lote nueve ha necesitado una calada para llegar a ti. Ahora es de noche. Creo.',
   'Open your eyes': 'Abrir los ojos',
   'Mary Jane Street. This is it! ...Why is everyone whispering?':
     'Calle de María Juana. ¡Es aquí! ...¿Por qué susurra todo el mundo?',
@@ -2730,4 +2730,10 @@ export default {
   'I DO THE NOISE HERE!': '¡AQUÍ EL RUIDO LO HAGO YO!',
   'You have the right to remain silent. Please use it.': 'Tiene derecho a guardar silencio. Haga el favor de usarlo.',
   'I am writing that down as an assault.': 'Eso lo voy a apuntar como agresión.',
+  "Wow. That weed is STRONG. One puff in the boss's office, and now I'm in the lift at home.":
+    'Guau. Esa hierba es FUERTE. Una calada en el despacho de la jefa, y ahora estoy en el ascensor de casa.',
+  "I don't even work there. I was in my own living room. All I did was breathe.":
+    'Yo ni siquiera trabajo allí. Estaba en mi propio salón. Lo único que hice fue respirar.',
+  "Even Kevin's here. And Kevin doesn't smoke.": 'Hasta Kevin está aquí. Y Kevin no fuma.',
+  'I INHALED!': '¡ME TRAGUÉ EL HUMO!',
 };

@@ -667,8 +667,8 @@ export default {
   'Ah. That will be the side effect.': "Ah. Ça doit être l'effet secondaire.",
   'Magnificent.': 'Magnifique.',
   'Now... where did they go?': 'Bon... où sont-ils passés ?',
-  "Batch nine works. One puff, {0} actions in, and suddenly it is evening, and you are in the lift at home with Ingrid and a parrot. Dani's karaoke tie-breaker is about to start. What could go wrong?":
-    "Le lot neuf fonctionne. Une bouffée, déjà {0} actions, et soudain c'est le soir, et vous êtes dans l'ascenseur de l'immeuble avec Ingrid et un perroquet. La belle du karaoké contre Dani va commencer. Que pourrait-il arriver ?",
+  'It took you {0} actions to get to batch nine. It took batch nine one puff to get to you. Now it is evening. Probably.':
+    "Il vous a fallu {0} actions pour arriver au lot neuf. Il a fallu une bouffée au lot neuf pour arriver à vous. Maintenant, c'est le soir. Je crois.",
   'Open your eyes': 'Ouvrir les yeux',
   'Mary Jane Street. This is it! ...Why is everyone whispering?':
     "Rue Marie-Jeanne. C'est ici ! ...Pourquoi tout le monde chuchote ?",
@@ -2795,4 +2795,10 @@ export default {
   'I DO THE NOISE HERE!': "ICI, LE BRUIT, C'EST MOI !",
   'You have the right to remain silent. Please use it.': 'Vous avez le droit de garder le silence. Profitez-en.',
   'I am writing that down as an assault.': 'Je note ça comme une agression.',
+  "Wow. That weed is STRONG. One puff in the boss's office, and now I'm in the lift at home.":
+    "Ouah. Cette herbe est FORTE. Une bouffée dans le bureau de la patronne, et me voilà dans l'ascenseur de l'immeuble.",
+  "I don't even work there. I was in my own living room. All I did was breathe.":
+    "Je ne travaille même pas là-bas. J'étais dans mon propre salon. Tout ce que j'ai fait, c'est respirer.",
+  "Even Kevin's here. And Kevin doesn't smoke.": 'Même Kevin est là. Et Kevin ne fume pas.',
+  'I INHALED!': "J'AI AVALÉ LA FUMÉE !",
 };
