@@ -1,10 +1,11 @@
 // Your bedroom.
+import { teddy } from '../art/animals.js';
 import { E, L, NOP, P, R, T, door, hotspot } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
 import { me } from '../engine/dialogue.js';
-import { has, take } from '../engine/inventory.js';
+import { drop, has, take } from '../engine/inventory.js';
 import { draw, go, stand } from '../engine/stage.js';
-import { S, bare, isNight, since2, since3 } from '../engine/state.js';
+import { S, isNight, since2, since3 } from '../engine/state.js';
 import { readPhone } from '../story/chapter3.js';
 
 export const art = {
@@ -56,19 +57,7 @@ export const art = {
       R(622, 330, 12, 56, '#7a3f22'),
       E(384, 282, 40, 18, '#fff4dd')
     ) +
-    hotspot(
-      'teddy',
-      E(404, 262, 24, 25, '#a9713c'),
-      E(404, 268, 14, 16, '#c9935a'),
-      E(404, 226, 20, 18, '#a9713c'),
-      E(388, 212, 8, 8, '#a9713c'),
-      E(420, 212, 8, 8, '#a9713c'),
-      E(404, 233, 9, 7, '#d9ab74'),
-      E(404, 230, 3, 2.5, '#2a1510'),
-      bare()
-        ? E(397, 222, 2.5, 3, '#2a1510') + E(411, 222, 2.5, 3, '#2a1510')
-        : P('M386 217h16l-2 10h-12zM406 217h16l-2 10h-12z', '#14090d') + L('M384 217h40', '#14090d', 3)
-    ) +
+    (S.f.bear ? '' : hotspot('teddy', `<g transform="translate(404 246)">${teddy(!S.f.shades)}</g>`)) +
     hotspot(
       'nightstand',
       R(654, 300, 92, 80, '#7a3f22'),
@@ -143,11 +132,11 @@ export const things = {
     n: 'the teddy bear',
     x: 440,
     look: () =>
-      bare()
+      S.f.shades
         ? me('Captain Buttons. Without the glasses he looks as bad as me.')
         : me("Captain Buttons. He's wearing my sunglasses, and he's wearing them better."),
     use: async () => {
-      if (bare()) return me("He's been through enough.");
+      if (S.f.shades) return me("He's been through enough.");
       S.f.shades = true;
       draw();
       stand();
@@ -166,7 +155,12 @@ export const things = {
             ? "The message is still there. I've read it nine times. Ten, now."
             : "My phone. Dead. It needs a charger, and the only one in this flat is Dani's."
         );
-      if (!since2()) return me('One sock and a karaoke token. Useless, both of them.');
+      if (!since2())
+        return me(
+          has('pill') || S.f.water
+            ? 'One sock and a karaoke token. Useless, both of them.'
+            : 'One sock, a karaoke token and an empty ibuprofen box. Did I tidy up last night? Into the bin?'
+        );
       if (S.f.drawer) return me('Empty. Just dust, and a feeling.');
       S.f.drawer = true;
       take('sock');
@@ -181,12 +175,26 @@ export const things = {
     n: 'a glass of water',
     x: 660,
     look: () => (S.f.water ? me("Empty. I've never been so proud.") : me('Water. The enemy of my enemy.')),
-    use: async () => {
-      if (S.f.water) return me('All gone.');
-      S.f.water = true;
-      fx('drink');
-      draw();
-      await me('Glug. Glug. Glug.', 'Ah. The room stopped moving. I thought that was the building.');
+    use: () =>
+      me(
+        S.f.water
+          ? 'All gone.'
+          : has('pill')
+          ? 'Not without the ibuprofen. They work as a team.'
+          : "Water won't be enough. Not for this head. I need an ibuprofen to go with it."
+      ),
+    on: {
+      pill: async () => {
+        drop('pill');
+        S.f.water = true;
+        fx('drink');
+        draw();
+        await me(
+          'Glug. Glug. Glug.',
+          'Ah. The room stopped moving. I thought that was the building.',
+          'And the drummer in my skull is packing up. Thank you, ibuprofen.'
+        );
+      },
     },
   },
 

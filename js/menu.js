@@ -20,16 +20,16 @@ export const menu = () =>
       )
     : in4()
     ? card(
-        'Late for Work',
+        'Get a Life',
         'It is Tuesday, you are late, and you have no idea where you work.',
         'Keep going',
         true
       )
     : since3()
-    ? card('The Ex', 'Someone was listening when you sang, and your phone is dead.', 'Keep going', true)
+    ? card('Reliving the Past', 'Someone was listening when you sang, and your phone is dead.', 'Keep going', true)
     : since2()
     ? card(
-        'The Munchies',
+        'Rebooting the System',
         'Your stomach is making demands, and the kitchen contains one lentil.',
         'Keep going',
         true
@@ -63,17 +63,17 @@ export const begin = state => {
         talk(
           'me',
           'Who turned off the lights?',
-          'alba',
+          'ingrid',
           'Everything stopped. The lift, the lights, the whole street.',
           'parrot',
           'THIS IS THE END! GOODNIGHT!',
           'me',
           'Out of order since 2009. It worked for one minute. ONE.',
-          'alba',
+          'ingrid',
           "And Dani's karaoke tie-breaker was about to start. You even wore a tie.",
           'me',
           "It's a TIE-breaker. You wear a tie.",
-          'alba',
+          'ingrid',
           'Get us out of here, bathrobe.'
         )
       );
@@ -87,7 +87,7 @@ export const begin = state => {
           "I'm late! I'm late for... for...",
           'me',
           'What do I actually do for a living?',
-          'alba',
+          'ingrid',
           "Don't look at me.",
           'me',
           "My work pass will know. It's in my denim jacket, at home.",
@@ -101,12 +101,12 @@ export const begin = state => {
       S.f.told = true;
       run(() =>
         talk(
-          'lola',
+          'naomi',
           'Hey, bathrobe! A girl was at the window while you sang. Laughing. Then crying. Then laughing.',
-          'lola',
+          'naomi',
           "She said: 'Tell the bathrobe to charge its phone.'",
           'me',
-          '...Alba.',
+          '...Ingrid.',
           'yusuf',
           'The ex?',
           'me',
@@ -134,6 +134,7 @@ export const begin = state => {
     run(() =>
       me(
         'Ow. Ow. Ow. Who put a drum kit in my skull?',
+        'I need an ibuprofen, and some water to wash it down.',
         'I need a joint. For that I need weed, papers, a filter and fire.',
         'I have... let me check... none of those.'
       )

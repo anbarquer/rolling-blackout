@@ -3,7 +3,7 @@ import { cat } from '../art/animals.js';
 import { dim, kettle } from '../art/scenery.js';
 import { E, L, P, R, T, door, hotspot } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
-import { me, talk } from '../engine/dialogue.js';
+import { choose, me, talk } from '../engine/dialogue.js';
 import { drop, has, swap, take } from '../engine/inventory.js';
 import { draw, go } from '../engine/stage.js';
 import { S, isNight, since2, since3 } from '../engine/state.js';
@@ -105,13 +105,7 @@ export const art = {
       R(690, 102, 160, 72, '#fffdf4', 'rx="10"'),
       R(704, 118, 8, 38, '#9aa'),
       R(738, 116, 96, 40, '#ffe06b', 'transform="rotate(-3 786 136)"'),
-      `<g transform="rotate(-3 786 136)">${T(786, 133, 11, '#5a2020', 'DO NOT OPEN.')}${T(
-        786,
-        148,
-        11,
-        '#5a2020',
-        'Love, You'
-      )}</g>`
+      T(786, 140, 11, '#5a2020', 'DO NOT OPEN', 'transform="rotate(-3 786 136)"')
     ) +
     (S.f.cat ? '' : hotspot('cat', cat(772, 102))) +
     door('toLanding', 858, '#2f7d74', '#1f5a55') +
@@ -150,7 +144,7 @@ export const things = {
         take('lentil');
         draw();
         return me(
-          "The last lentil. Alba's lentil. The one we broke up over.",
+          "The last lentil. Ingrid's lentil. The one we broke up over.",
           "Come on, little one. We're going to say sorry."
         );
       }
@@ -274,7 +268,7 @@ export const things = {
   freezer: {
     n: 'the freezer',
     x: 760,
-    look: () => me("'DO NOT OPEN. Love, You.' That's my handwriting.", 'What did I put in there?'),
+    look: () => me("'DO NOT OPEN.' That's my handwriting.", 'What did I put in there?'),
     use: async () => {
       if (!S.f.cat)
         return talk(
@@ -299,7 +293,32 @@ export const things = {
     n: 'the bin',
     x: 880,
     look: "I'm not looking in there. It's looking at me.",
-    use: () => me('No. I still have one principle left.'),
+    use: async () => {
+      const k = await choose(['Throw a paper ball', 'Have a rummage', 'Leave it alone'], 'The bin is waiting.');
+      if (k === 2) return me('No. I still have one principle left.');
+      if (k === 1 && !since2() && !has('pill') && !S.f.water) {
+        take('pill');
+        draw();
+        return me(
+          'Pizza boxes, a parking ticket and... an ibuprofen! The last one, still in its foil.',
+          "I've eaten worse things off cleaner plates. Come to me, little friend."
+        );
+      }
+      if (k === 1)
+        return me(
+          "Pizza boxes, a parking ticket, and a shopping list: 'Weed, papers, milk.'",
+          "We don't have a car. And I forgot the milk."
+        );
+      const shot = await choose(['Underarm', 'Hook shot', 'Eyes closed'], 'Three metres. No wind.');
+      fx(shot === 2 ? 'ding' : 'sad');
+      await me(
+        [
+          "Short. By a metre. The bin didn't even flinch.",
+          'Off the rim! And under the fridge, with all the others.',
+          'Straight in! The crowd goes wild. The crowd is a fridge.',
+        ][shot]
+      );
+    },
   },
 
   toLanding: {

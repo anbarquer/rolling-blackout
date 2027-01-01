@@ -1,5 +1,5 @@
-// The Institute of Naps.
-import { gomez } from '../art/people.js';
+// The Green Lab, where you work.
+import { novak } from '../art/people.js';
 import { E, L, NOP, P, R, T, door, hotspot } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
 import { choose, me, talk } from '../engine/dialogue.js';
@@ -47,6 +47,16 @@ export const art = {
       L(S.f.clock ? 'M300 112L280 111M300 112L293 79' : 'M300 112L284 97M300 112L304 145', '#333', 5),
       E(300, 112, 4, 4, '#d9402f')
     ) +
+    R(384, 124, 142, 8, '#8d4f2c') +
+    [7, 8, 9]
+      .map(
+        (n, i) =>
+          R(394 + i * 44, 82, 34, 42, '#dff5f5', 'rx="5"') +
+          R(397 + i * 44, 94, 28, 27, '#4f8f4a', 'rx="4"') +
+          R(396 + i * 44, 76, 30, 8, '#5a6f77', 'rx="2"') +
+          T(411 + i * 44, 114, 15, '#fff', n)
+      )
+      .join('') +
     hotspot(
       'umbrella',
       P('M250 316h56l-8 68h-40z', '#8d4f2c'),
@@ -74,14 +84,14 @@ export const art = {
       R(734, 276, 48, 44, '#1b282b'),
       R(748, 300, 18, 20, '#fff')
     ) +
-    door('toRuiz', 834, '#5a2a3a', '#3d1b27') +
+    door('toRao', 834, '#5a2a3a', '#3d1b27') +
     R(850, 124, 68, 40, '#ffc94d', `rx="3" ${NOP}`) +
-    T(884, 142, 13, '#3d1b27', 'Dir. Ruiz', NOP) +
+    T(884, 142, 13, '#3d1b27', 'Dir. Rao', NOP) +
     T(884, 157, 10, '#3d1b27', '(whisper)', NOP) +
     hotspot(
-      'gomez',
-      `<g transform="translate(450 412)">${gomez()}</g>`,
-      S.f.gomez ? `<g class="zz">${T(492, 160, 24, '#8d4f2c', 'Z')}</g>` : ''
+      'novak',
+      `<g transform="translate(450 412)">${novak()}</g>`,
+      S.f.novak ? `<g class="zz">${T(492, 160, 24, '#8d4f2c', 'Z')}</g>` : ''
     ) +
     R(356, 290, 190, 136, '#c98a5a') +
     R(346, 280, 210, 14, '#e0a673') +
@@ -96,6 +106,8 @@ export const art = {
       R(600, 428, 156, 44, '#c98a5a'),
       P('M622 418q-10-26 10-26h60q20 0 10 26z', '#fff'),
       P('M640 404q22 10 42 0', 'none', 'stroke="#d9d2be" stroke-width="4"'),
+      E(608, 413, 15, 6, '#59666b'),
+      E(608, 411, 11, 3, '#33464a'),
       R(712, 404, 44, 14, '#ffc94d'),
       T(734, 415, 9, '#5a2a1a', 'YOU')
     ),
@@ -106,7 +118,7 @@ export const things = {
     n: 'the lift to the metro',
     x: 100,
     look: 'A lift that works. I nearly cried.',
-    use: () => go('metro', 690),
+    use: () => go('metro', 740),
   },
 
   punch: {
@@ -185,7 +197,7 @@ export const things = {
         fx('pour');
         return me('Slurp. It tastes like water that once met a coffee bean at a party.');
       }
-      if (S.f.gomez || has('milk')) return me('One is plenty. I can hardly keep my eyes open as it is.');
+      if (S.f.novak || has('milk')) return me('One is plenty. I can hardly keep my eyes open as it is.');
       fx('pour');
       take('milk');
       draw();
@@ -196,24 +208,24 @@ export const things = {
   mydesk: {
     n: 'your desk',
     x: 560,
-    look: 'My desk. No computer, no papers. Just a pillow. IT must be fixing something.',
+    look: 'My desk. No computer. Just an ashtray and a pillow. IT must be fixing something.',
     use: () => me("There's a dent in the pillow, exactly the shape of my face. Weird coincidence."),
   },
 
-  toRuiz: {
+  toRao: {
     n: "the director's door",
     x: 850,
-    look: "'Director Ruiz. Whisper.' That's either a rule or her first name.",
+    look: "'Director Rao. Whisper.' That's either a rule or her first name.",
     use: async () => {
       if (!has('card')) return me("She'll want to see my time card. I'd better clock in first.");
-      if (!S.f.gomez)
+      if (!S.f.novak)
         return talk(
-          'gomez',
+          'novak',
           "She'll ask me when you came in. And I'm in no mood to help.",
           'me',
-          'I need Gomez on my side before I go in there.'
+          'I need Novak on my side before I go in there.'
         );
-      go('ruiz', 130);
+      go('rao', 130);
       if (!S.f.met) {
         S.f.met = true;
         await me('Deep breath. Blazer straight. Dancing shoes... quiet.');

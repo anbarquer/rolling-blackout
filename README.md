@@ -12,8 +12,8 @@ Humour for adults: drugs, a condom and a closed door. Nothing explicit.
 
 | | |
 | --- | --- |
-| **1. The Joint.** Weed, papers, a filter and fire. You have none of them.<br>![Chapter 1](docs/screenshots/chapter-1.png) | **2. The Munchies.** You need a kebab. You have a lentil and a karaoke token.<br>![Chapter 2](docs/screenshots/chapter-2.png) |
-| **3. The Ex.** Walk the dog, find a mint, and ring the right buzzer.<br>![Chapter 3](docs/screenshots/chapter-3.png) | **4. Late for Work.** You are late, and you have no idea where you work.<br>![Chapter 4](docs/screenshots/chapter-4.png) |
+| **1. Smoke in the Morning.** Weed, papers, a filter and fire. You have none of them.<br>![Chapter 1](docs/screenshots/chapter-1.png) | **2. Rebooting the System.** You need a kebab. You have a lentil and a karaoke token.<br>![Chapter 2](docs/screenshots/chapter-2.png) |
+| **3. Reliving the Past.** Walk the dog, find a mint, and ring the right buzzer.<br>![Chapter 3](docs/screenshots/chapter-3.png) | **4. Get a Life.** You are late, and you have no idea where you work.<br>![Chapter 4](docs/screenshots/chapter-4.png) |
 | **5. Lights Out.** The whole city is dark, and everyone you like is stuck somewhere in it.<br>![Chapter 5](docs/screenshots/chapter-5.png) | **On a phone** you swipe the room sideways.<br><img src="docs/screenshots/phone.png" alt="The game on a phone" height="330"> |
 
 ## Play
@@ -87,11 +87,12 @@ The code is written in English. Each file in `js/languages/` is a list of `'Engl
 npm test
 ```
 
-This needs Node 22.15 or later and takes about 15 seconds. It checks four things:
+This needs Node 22.15 or later and takes about 20 seconds. It checks five things:
 
 - `tests/dead-ends.js` visits every situation a player can reach and fails if any of them can't reach the end of the chapter. Run it after changing a puzzle.
 - `tests/walk.js` fails if the player's feet slide while walking.
 - `tests/saves.js` fails if a save with an unknown room or item blocks the game, or if a slow language file replaces the one picked last.
+- `tests/music.js` fails if a room has no song, a part is incomplete, or a solo clashes with its chord.
 - `tests/languages.js` compares the translations with the texts in the code.
 
 `tests/playthrough.js` plays the whole game through real clicks, with all three endings, in the language chosen in the menu. It runs in the browser console on the game's page, and replaces your saved game:

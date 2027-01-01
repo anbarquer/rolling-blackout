@@ -11,13 +11,13 @@ import * as shop from './shop.js';
 import * as pharmacy from './pharmacy.js';
 import * as park from './park.js';
 import * as porch from './porch.js';
-import * as alba from './alba.js';
+import * as ingrid from './ingrid.js';
 import * as metro from './metro.js';
 import * as office from './office.js';
-import * as ruiz from './ruiz.js';
+import * as rao from './rao.js';
 import * as lift from './lift.js';
 import * as roof from './roof.js';
-import * as ibiza from './ibiza.js';
+import * as capri from './capri.js';
 
 const all = {
   bed,
@@ -30,13 +30,13 @@ const all = {
   pharmacy,
   park,
   porch,
-  alba,
+  ingrid,
   metro,
   office,
-  ruiz,
+  rao,
   lift,
   roof,
-  ibiza,
+  capri,
 };
 export const rooms = Object.fromEntries(Object.entries(all).map(([id, room]) => [id, room.art]));
 export const things = Object.assign({}, shared.things, ...Object.values(all).map(room => room.things));

@@ -1,10 +1,10 @@
-// Chapter 4, Late for Work.
+// Chapter 4, Get a Life.
 import { fx } from '../engine/audio.js';
 import { card } from '../engine/card.js';
 import { chat, choose, me, say, talk } from '../engine/dialogue.js';
-import { drop, take } from '../engine/inventory.js';
+import { drop, has, take } from '../engine/inventory.js';
 import { draw, go, stand } from '../engine/stage.js';
-import { S, chapter5, load, wait } from '../engine/state.js';
+import { S, chapter5, load, ui, wait } from '../engine/state.js';
 
 export const undressed = () =>
   [
@@ -60,38 +60,38 @@ const FROWN = [
   'I nearly raised my voice just then. Try again.',
 ];
 
-export const askRuiz = async () => {
+export const askRao = async () => {
   await talk(
-    'ruiz',
+    'rao',
     'Close the door. Softly. SOFTLY.',
-    'ruiz',
-    'Your card says 8:58. Gomez says nine. So, let us talk about your Monday.'
+    'rao',
+    'Your card says 8:58. Novak says nine. So, let us talk about your Monday.'
   );
   for (let i = 0, bad = 0; i < REVIEW.length; ) {
     const [q, opts, ok, yes] = REVIEW[i];
-    await say('ruiz', q);
+    await say('rao', q);
     const k = await choose(opts, q);
     await say('me', opts[k]);
     if (k === ok) {
       i++;
       fx('ding');
-      await say('ruiz', yes);
+      await say('rao', yes);
     } else {
       fx('sad');
-      await say('ruiz', FROWN[bad++ % 3]);
+      await say('rao', FROWN[bad++ % 3]);
     }
   }
   await talk(
-    'ruiz',
-    'You are our sleep tester. This is the Institute of Naps. We pay you to sleep.',
+    'rao',
+    'You are our weed tester. This is the Green Lab. We pay you to smoke.',
     'me',
-    'You pay me... to SLEEP?',
-    'ruiz',
-    'Shhh! On Monday, a bank holiday, you slept until seven in the evening. Nobody asked you to.',
-    'ruiz',
-    'That is eleven hours of voluntary overtime. I have never seen such dedication.',
-    'ruiz',
-    'As of today, you are our Head of Siesta.'
+    'You pay me... to SMOKE? Yesterday it took me all day to find ONE joint!',
+    'rao',
+    'Shhh! On Monday, a bank holiday, you built a prototype and tested it at home. Nobody asked you to.',
+    'rao',
+    'That is a whole evening of voluntary overtime. I have never seen such dedication.',
+    'rao',
+    'As of today, you are our Head of Testing.'
   );
   fx('door');
   drop('card');
@@ -99,24 +99,24 @@ export const askRuiz = async () => {
   stand();
   draw();
   await talk(
-    'alba',
+    'ingrid',
     'Can you keep it down in here? These walls are like paper.',
     'me',
-    'Alba?! What are you doing at my work?',
-    'alba',
+    'Ingrid?! What are you doing at my work?',
+    'ingrid',
     "I live here. That's my living room, behind the wall.",
     'me',
     'But I took the METRO!',
-    'alba',
+    'ingrid',
     "It's a circle line. You went all the way round.",
     'me',
-    '...Gomez. Lentil. Institute of Naps. It was on the BUZZER.',
-    'ruiz',
-    'Shhh. The Head of Siesta has work to do.',
+    '...Novak. Lentil. Green Lab. It was on the BUZZER.',
+    'rao',
+    'Shhh. The Head of Testing has work to do.',
     'me',
     'Right. Yes. Where do I start?',
-    'ruiz',
-    'Lie down.'
+    'rao',
+    'Batch nine. You will want to lie down first.'
   );
   S.f.asleep = true;
   S.x = 300;
@@ -125,12 +125,12 @@ export const askRuiz = async () => {
   fx('snore');
   await wait(2600);
   await talk(
-    'ruiz',
+    'rao',
     'Magnificent.',
-    'alba',
+    'ingrid',
     'He even snores in tune.',
     'parrot',
-    'GOODNIGHT, HEAD OF SIESTA!'
+    'GOODNIGHT, HEAD OF TESTING!'
   );
   const n = S.n;
   load(chapter5(n));
@@ -152,7 +152,7 @@ export const board = async () => {
   go('office', 130);
   if (!S.f.office) {
     S.f.office = true;
-    await me('Siesta Street. This is it! ...Why is everyone whispering?');
+    await me('Mary Jane Street. This is it! ...Why is everyone whispering?');
   }
 };
 
@@ -170,11 +170,11 @@ export const takeTrain = async () => {
   );
 };
 
-export const askGomez = () =>
-  S.f.gomez
-    ? talk('gomez', 'Zzz.', 'me', "He's working so hard.")
+export const askNovak = () =>
+  S.f.novak
+    ? talk('novak', 'Zzz.', 'me', "He's working so hard.")
     : talk(
-        'gomez',
+        'novak',
         "Shhh. You're late. And I haven't slept. Some idiot kept ringing buzzers at midnight.",
         'me',
         'Terrible. People are terrible.'
@@ -185,39 +185,55 @@ export const askGomez = () =>
               'Could you tell the boss I came in at nine?',
               () =>
                 talk(
-                  'gomez',
+                  'novak',
                   "I'm too tired to lie. I have a very important eleven o'clock, and I'm wide awake!",
                   'me',
                   "Isn't that good?",
-                  'gomez',
-                  "It's a disaster. If only I had something warm, and sweet, and boring."
+                  'novak',
+                  "It's a disaster. They gave me the placebo. If only I had something warm, and sweet, and boring."
                 ),
             ],
             [
               'What do we do here, exactly?',
-              () => talk('gomez', 'Ha. Good one.', 'me', 'Ha ha. Yes. But, really.', 'gomez', 'Ha.'),
+              () => talk('novak', 'Ha. Good one.', 'me', 'Ha ha. Yes. But, really.', 'novak', 'Ha.'),
             ],
-            ['Hang in there, Gomez.', null],
+            ['Hang in there, Novak.', null],
           ],
-          ['gomez', "I can't hang. I'm much too awake to hang."]
+          ['novak', "I can't hang. I'm much too awake to hang."]
         )
       );
 
+const swapTie = async () => {
+  drop('teddy');
+  S.f.tie = true;
+  fx('take');
+  stand();
+  draw();
+  await talk(
+    'me',
+    'Slowly... slowly... and swap.',
+    'dani',
+    'Mmm. Cosy.',
+    'me',
+    'I have a tie! And Dani has a captain. Everybody wins.'
+  );
+};
+
 // What the old rooms say and do the morning after. Anything missing here works as it always did.
 export const things4 = {
-  alba: {
-    look: 'Alba. Morning hair. Best hair.',
+  ingrid: {
+    look: 'Ingrid. Morning hair. Best hair.',
     use: () =>
       chat(
         () => [
           S.f.blazer
-            ? ['How do I look?', () => talk('alba', 'Like a lawyer who lost a bet.')]
+            ? ['How do I look?', () => talk('ingrid', 'Like a lawyer who lost a bet.')]
             : [
                 'Do you have a jacket I could borrow?',
                 () => {
                   S.f.asked = true;
                   return talk(
-                    'alba',
+                    'ingrid',
                     'My blazer, behind the bedroom door. It has shoulder pads. Respect them.'
                   );
                 },
@@ -226,24 +242,24 @@ export const things4 = {
             'Do you remember what my job is?',
             () =>
               talk(
-                'alba',
+                'ingrid',
                 'You told me once. I fell asleep.',
                 'me',
                 'That boring?',
-                'alba',
+                'ingrid',
                 'No, you were just very convincing.'
               ),
           ],
           ['See you tonight?', null],
         ],
-        ['alba', 'Tonight. Bring a second lentil.']
+        ['ingrid', 'Tonight. Bring a second lentil.']
       ),
   },
   bedroomDoor: {
     look: "The bedroom. There's a blazer hanging behind the door.",
     use: async () => {
       if (S.f.blazer) return me("If I go back in there, I'll never get to work.");
-      if (!S.f.asked) return me("I shouldn't go through her things. I'll ask Alba first.");
+      if (!S.f.asked) return me("I shouldn't go through her things. I'll ask Ingrid first.");
       S.f.blazer = true;
       fx('take');
       stand();
@@ -259,22 +275,22 @@ export const things4 = {
   },
   toPorch2: { look: 'Out into the daylight. On purpose.' },
   window2: {
-    n: "Alba's window",
+    n: "Ingrid's window",
     look: "Her window, in the sun. She's waving! No, that's Kevin's blanket.",
-    use: () => me("I waved. Gomez's window waved back. Strange building."),
+    use: () => me("I waved. Novak's window waved back. Strange building."),
   },
   buzzer: {
-    look: "'Gomez', a lentil, and 'Institute of Naps'.",
+    look: "'Novak', a lentil, and 'Green Lab'.",
     use: () =>
       me(
-        'Gomez. Lentil. Institute of Naps.',
-        'Institute of Naps... Why does that ring a bell?',
+        'Novak. Lentil. Green Lab.',
+        'Green Lab... Why does that ring a bell?',
         "...Because it's a buzzer. Come on, I'm late."
       ),
   },
-  toAlba: { look: 'Number 12. Half an hour ago I was in there with coffee.' },
+  toIngrid: { look: 'Number 12. Half an hour ago I was in there with coffee.' },
   toStreet4: { look: 'Towards home, a tie, and the metro.' },
-  corner: { look: "Alba's street. I'm smiling at a corner." },
+  corner: { look: "Ingrid's street. I'm smiling at a corner." },
   toPharmacy: {
     n: 'the pharmacy',
     look: "The day shift has a normal voice. I don't trust it.",
@@ -309,7 +325,7 @@ export const things4 = {
           : "Back to normal. It's broken, the way we like it."
       ),
     use: async () => {
-      if (!S.f.light) return me("Leave it dark. Doña Carmen's finally asleep.");
+      if (!S.f.light) return me("Leave it dark. Madame Colette's finally asleep.");
       S.f.light = false;
       fx('click');
       take('crust');
@@ -318,32 +334,55 @@ export const things4 = {
     },
     on: { crust: () => me("Put it back? She'd never forgive me.") },
   },
-  carmenDoor: {
+  coletteDoor: {
+    x: 440, // leaves her room to come out
     use: async () => {
       if (S.f.shoes) return me('I can hear her snoring. She sounds like a small motorbike.');
       if (S.f.light)
         return talk(
           'me',
           'Knock, knock.',
-          'carmen',
+          'colette',
           "WHO IS IT? I haven't slept! Some genius jammed the landing light, and it shines through my keyhole!",
           'me',
           'What a monster. I will... find that person.'
         );
+      const visit = async (...v) => {
+        ui.visit = v;
+        draw();
+        await wait(900);
+      };
+      await me('Knock, knock.');
+      fx('door');
+      await visit('opening', 'enter');
+      await talk(
+        'colette',
+        'It is dark! At last! Bless you, child. Ask me for anything.',
+        'me',
+        'Do you have any proper shoes?',
+        'colette',
+        'Wait there. I have just the pair.'
+      );
+      await visit('open', 'leave');
+      await visit('open', 'enter', true);
+      await say(
+        'colette',
+        "My Enzo's dancing shoes. Capri, 1974. Brown patent leather. Walk like you mean it."
+      );
       S.f.shoes = true;
+      ui.visit = ['open', ''];
       fx('take');
       stand();
       draw();
       await talk(
-        'carmen',
-        'It is dark! At last! Bless you, child. Ask me for anything.',
         'me',
-        'Do you have any proper shoes?',
-        'carmen',
-        "My Enrique's dancing shoes. Ibiza, 1974. White patent leather. Walk like you mean it.",
-        'me',
-        "They fit! They're also very loud."
+        "They fit! They're also very loud.",
+        'colette',
+        "Then go down on tiptoe. I'm off to bed."
       );
+      fx('door');
+      await visit('closing', 'leave');
+      ui.visit = null;
     },
   },
   toKitchen2: { look: 'Flat 3B. No lentils left.' },
@@ -358,13 +397,17 @@ export const things4 = {
     look: () =>
       me(
         S.f.tie
-          ? 'Dani, asleep in my sunglasses. They suit Dani. Annoying.'
+          ? 'Dani, asleep under Captain Buttons. They look happy together.'
           : "Dani, asleep, with a tie over both eyes. It's the only tie in the flat."
       ),
     use: async () => {
       if (S.f.tie) return talk('dani', 'Mmf... encore...', 'me', 'Sleep well, champion.');
       const k = await choose(
-        ['Just pull the tie off', 'Swap the tie for my sunglasses', 'Leave Dani in peace'],
+        [
+          'Just pull the tie off',
+          has('teddy') ? 'Swap the tie for the teddy bear' : 'Swap the tie for my sunglasses',
+          'Leave Dani in peace',
+        ],
         'Dani is using the only tie as a sleeping mask.'
       );
       if (k === 0)
@@ -375,19 +418,19 @@ export const things4 = {
           'Sorry! Sorry. It needs to be dark in there.'
         );
       if (k === 2) return me('Peaceful. Untroubled. Fully employed by nobody. I envy that.');
-      S.f.tie = true;
-      S.f.shades = false;
-      fx('take');
-      stand();
+      if (!has('teddy'))
+        return me("No. It's sunny out, and I need them more. Something else, then. Something soft to cuddle.");
+      return swapTie();
+    },
+    on: { teddy: () => swapTie() },
+  },
+  teddy: {
+    look: 'Captain Buttons. He has no glasses, no job and no worries.',
+    use: async () => {
+      S.f.bear = true;
+      take('teddy');
       draw();
-      await talk(
-        'me',
-        'Slowly... slowly... and swap.',
-        'dani',
-        'Mmm. Cosy.',
-        'me',
-        'I have a tie! And I can see colours again. Were the walls always this yellow?'
-      );
+      await me('Come with me, Captain. I have a job for you. That makes one of us who knows what his job is.');
     },
   },
   packet: { use: () => me("Not now. I'm a professional, somewhere.") },
@@ -407,7 +450,7 @@ export const things4 = {
       take('badge');
       draw();
       await me(
-        "In the inside pocket. My work pass! 'Line 7, Siesta Street.'",
+        "In the inside pocket. My work pass! 'Line 7, Mary Jane Street.'",
         "The rest is under ketchup. I'll find out what I do when I get there."
       );
     },
@@ -423,17 +466,17 @@ export const things4 = {
           : "Blazer, tie, dancing shoes. From the neck down, I'm a businessman. A bankrupt one."
       ),
   },
-  lola: {
-    look: 'Lola, doing the morning shift. Two shows a day.',
+  naomi: {
+    look: 'Naomi, doing the morning shift. Two shows a day.',
     use: () =>
       chat(
         () => [
           [
             'Good morning! How is business?',
-            () => talk('lola', "People in the morning pay me to stop. It's better money."),
+            () => talk('naomi', "People in the morning pay me to stop. It's better money."),
           ],
           S.f.ticket
-            ? ['Thanks for the ticket.', () => talk('lola', 'Go! And watch those doors, they bite.')]
+            ? ['Thanks for the ticket.', () => talk('naomi', 'Go! And watch those doors, they bite.')]
             : [
                 'Do you have a spare ticket?',
                 async () => {
@@ -441,17 +484,17 @@ export const things4 = {
                   take('ticket');
                   draw();
                   await talk(
-                    'lola',
+                    'naomi',
                     "One trip left on this one. You walked Manager, so it's yours.",
                     'me',
-                    'Lola, you are the best person in this tunnel.'
+                    'Naomi, you are the best person in this tunnel.'
                   );
                 },
               ],
-          ["You don't know where I work, do you?", () => talk('lola', 'You WORK?')],
+          ["You don't know where I work, do you?", () => talk('naomi', 'You WORK?')],
           ['Have a good shift.', null],
         ],
-        ['lola', 'Break a leg. Not on the stairs.']
+        ['naomi', 'Break a leg. Not on the stairs.']
       ),
   },
   dog: {

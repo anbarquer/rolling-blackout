@@ -1,7 +1,7 @@
 // Planet Kebab.
 import { dog } from '../art/animals.js';
-import { dani, lola, yusuf } from '../art/people.js';
-import { gloom } from '../art/scenery.js';
+import { dani, naomi, yusuf } from '../art/people.js';
+import { gloom, microphone } from '../art/scenery.js';
 import { E, L, P, R, T, hotspot } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
 import { me, talk } from '../engine/dialogue.js';
@@ -77,10 +77,11 @@ export const art = {
       E(398, 358, 9, 9, '#2f7d74'),
       L('M472 392V262', '#333', 5),
       L('M458 392h28', '#333', 6),
-      S.f.micOn ? L('M472 262l-8-14', '#bbb', 6) + E(461, 240, 10, 11, '#444') : E(472, 260, 5, 5, '#777')
+      E(472, 260, 5, 5, '#777'),
+      S.f.micOn ? microphone(479, 274, -28) : ''
     ) +
-    (S.f.crowd && !S.f.lolaUp
-      ? hotspot('lola', `<g transform="translate(250 424)">${lola()}</g>`) +
+    (S.f.crowd && !S.f.naomiUp
+      ? hotspot('naomi', `<g transform="translate(250 424)">${naomi()}</g>`) +
         (S.f.dog ? '' : hotspot('dog', dog(170, 430)))
       : hotspot(
           'table2',

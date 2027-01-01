@@ -1,6 +1,6 @@
 // The street.
 import { dog, pigeon } from '../art/animals.js';
-import { lola } from '../art/people.js';
+import { naomi } from '../art/people.js';
 import { gloom, moon, stars, sun } from '../art/scenery.js';
 import { E, L, NOP, P, R, T, hotspot } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
@@ -12,11 +12,7 @@ import { undressed } from '../story/chapter4.js';
 export const art = {
   back: () =>
     R(0, 0, 960, 480, in4() ? 'url(#day)' : 'url(#night)') +
-    (in4() ? sun(470, 84) : (in5() ? stars(70, 200) : '') + moon(470, 70)) +
-    P('M120 380V150h70v-30h60v40h50v-50h80v70h60v-50h70v60h60v210z', in4() ? '#8fbcb4' : '#17454c') +
-    (in5() ? [] : [0, 1, 2, 3, 4, 5, 6, 7])
-      .map(i => R(200 + i * 42, 190 + (i % 3) * 30, 12, 16, i % 2 ? '#ffd27a' : '#0f343b'))
-      .join('') +
+    (in4() ? sun(470, 42) : (in5() ? stars(70, 200) : '') + moon(470, 40)) +
     R(0, 0, 280, 392, '#c9795a') +
     R(272, 0, 14, 392, '#a65b40') +
     L('M0 44H272M0 60H272', '#a65b40', 4) +
@@ -41,27 +37,27 @@ export const art = {
       R(184, 286, 64, 8, '#333')
     ) +
     hotspot('pigeon', pigeon(222, 154)) +
-    R(590, 60, 370, 332, '#8d2c1b') +
-    R(582, 52, 386, 14, '#5f180e') +
+    R(623, 60, 337, 332, '#8d2c1b') +
+    R(617, 52, 351, 14, '#5f180e') +
     hotspot(
       'shop',
-      R(610, 78, 336, 66, '#2c1119', 'rx="10"'),
-      T(778, 122, 38, '#ff7a9c', 'Planet Kebab'),
-      R(620, 176, 176, 150, '#ffd978'),
-      P('M620 176h176v28H620z', '#ffeeb8'),
-      R(620, 290, 176, 36, '#d9533a'),
-      P('M690 202h34l-7 84h-20z', '#8a4a24'),
-      L('M707 194v96', '#555', 4),
-      R(612, 326, 192, 10, '#5f180e')
+      R(640, 78, 306, 66, '#2c1119', 'rx="10"'),
+      T(793, 122, 38, '#ff7a9c', 'Planet Kebab'),
+      R(646, 176, 156, 150, '#ffd978'),
+      P('M646 176h156v28H646z', '#ffeeb8'),
+      R(646, 290, 156, 36, '#d9533a'),
+      P('M730 202h34l-7 84h-20z', '#8a4a24'),
+      L('M747 194v96', '#555', 4),
+      R(638, 326, 172, 10, '#5f180e')
     ) +
     hotspot(
       'poster2',
-      `<g transform="rotate(3 640 250)">`,
-      R(614, 212, 62, 84, '#f8e6c0'),
-      T(645, 232, 12, '#a93622', 'MONDAY'),
-      T(645, 252, 12, '#a93622', 'KARAOKE'),
-      E(645, 268, 8, 8, '#a93622'),
-      L('M645 274v14', '#a93622', 5),
+      `<g transform="rotate(3 670 250)">`,
+      R(644, 212, 62, 84, '#f8e6c0'),
+      T(675, 232, 12, '#a93622', 'MONDAY'),
+      T(675, 252, 12, '#a93622', 'KARAOKE'),
+      E(675, 268, 8, 8, '#a93622'),
+      L('M675 274v14', '#a93622', 5),
       '</g>'
     ) +
     hotspot(
@@ -76,56 +72,63 @@ export const art = {
     P('M0 392H960V480H0z', '#5c6f72') +
     L('M0 392H960M0 456H960', '#40545a', 5) +
     L('M120 392l-30 64M300 392l-14 64M480 392v64M660 392l14 64M840 392l30 64', '#4c5f63', 3) +
-    P('M620 392h306l60 88H560z', '#ffd978', `opacity=".22" ${NOP}`) +
-    R(292, 176, 118, 216, '#e9efe6') +
-    R(286, 168, 130, 12, '#b9c9bd') +
-    (since3()
-      ? hotspot(
-          'toPharmacy',
-          R(292, 176, 118, 216, 'transparent'),
-          R(306, 236, 90, 156, '#1f5a4a'),
-          R(312, 242, 78, 150, '#d8fff0'),
-          L('M351 242V392', '#1f5a4a', 4),
-          P('M341 184h20v14h14v20h-14v14h-20v-14h-14v-20h14z', '#22b573'),
-          E(351, 208, 54, 44, 'url(#glow)', 'opacity=".35"')
-        ) +
-        hotspot(
-          'corner',
-          P('M424 392L446 250H500L524 392z', '#0a2229'),
-          P('M452 392L464 292H484L500 392z', '#5c6f72'),
-          R(462, 262, 14, 18, '#ffd27a'),
-          R(434, 206, 84, 28, '#1f5a55', 'rx="4"'),
-          T(476, 226, 15, '#f8e6c0', 'No. 12'),
-          L('M476 234v26', '#0f252b', 5)
-        )
-      : R(306, 236, 90, 156, '#8d9a92') +
-        L(Array.from({ length: 9 }, (_, i) => `M306 ${250 + i * 16}h90`).join(''), '#76837b', 3) +
-        P('M341 184h20v14h14v20h-14v14h-20v-14h-14v-20h14z', '#8fa096')) +
-    L('M540 392V120q0-20-22-20h-14', '#0f252b', 9) +
-    E(496, 108, 20, 9, in5() ? '#555' : '#fff3c4') +
-    (in4() || in5() ? '' : P('M480 112L512 112L590 440L380 440z', '#fff3c4', `opacity=".12" ${NOP}`)) +
+    P('M646 392h280l60 88H590z', '#ffd978', `opacity=".22" ${NOP}`) +
+    R(286, 66, 337, 326, '#e9efe6') +
+    R(286, 52, 331, 14, '#b9c9bd') +
+    hotspot(
+      since3() ? 'toPharmacy' : 'shutter',
+      R(286, 60, 337, 332, 'transparent'),
+      R(302, 78, 306, 66, since3() ? '#1f5a4a' : '#76837b', 'rx="10"'),
+      P('M329 88h16v15h15v16h-15v15h-16v-15h-15v-16h15z', since3() ? '#4be08f' : '#a9b5ad'),
+      T(486, 122, 36, since3() ? '#d8fff0' : '#c3ccc5', 'Pharmacy'),
+      ...(since3()
+        ? [
+            R(350, 170, 128, 222, '#1f5a4a'),
+            R(358, 178, 112, 214, '#d8fff0'),
+            L('M414 178V392', '#1f5a4a', 5),
+            R(496, 176, 112, 116, '#1f5a4a'),
+            R(503, 183, 98, 102, '#d8fff0'),
+            ...['#ffb8c6', '#4aa3b5', '#ffd27a', '#22b573'].map((c, i) =>
+              R(509 + i * 23, 253 - (i % 2) * 10, 17, 32 + (i % 2) * 10, c)
+            ),
+          ]
+        : [
+            R(350, 170, 128, 222, '#8d9a92'),
+            L(Array.from({ length: 13 }, (_, i) => `M350 ${185 + i * 16}h128`).join(''), '#76837b', 3),
+            R(496, 176, 112, 116, '#8d9a92'),
+            L(Array.from({ length: 7 }, (_, i) => `M496 ${190 + i * 16}h112`).join(''), '#76837b', 3),
+          ])
+    ) +
+    (since3() ? P('M350 392h128l22 88H328z', '#d8fff0', `opacity=".2" ${NOP}`) : '') +
     (S.f.crowd
       ? ''
-      : hotspot('lola', `<g transform="translate(400 430)">${lola()}</g>`) + hotspot('dog', dog(486, 434))),
+      : hotspot('naomi', `<g transform="translate(400 430)">${naomi()}</g>`) + hotspot('dog', dog(486, 434))),
   front: () =>
-    in4()
-      ? hotspot(
-          'toMetro',
-          R(530, 440, 96, 34, '#33464a', 'rx="5"'),
-          L('M540 440v-34h76v34', '#c9d0d2', 5),
-          R(574, 344, 8, 64, '#33464a'),
-          P('M578 296l44 30-44 30-44-30z', '#d9402f'),
-          R(530, 316, 96, 20, '#fff'),
-          T(578, 331, 15, '#1f4f8a', 'METRO')
-        )
-      : since3()
-      ? hotspot(
-          'toPark',
-          R(560, 350, 9, 122, '#5a3a1f'),
-          P('M528 338h82l18 18-18 18h-82z', '#8a5a2e'),
-          T(570, 363, 18, '#f8e6c0', 'Park')
-        ) + gloom(0.5)
-      : '',
+    hotspot(
+      'corner',
+      R(234, 334, 9, 138, '#5a3a1f'),
+      P('M234 338h-70l-18 18 18 18h70z', '#8a5a2e'),
+      T(196, 363, 18, '#f8e6c0', 'No. 12')
+    ) +
+    hotspot('toPark', P('M243 338h76l18 18-18 18h-76z', '#8a5a2e'), T(284, 363, 18, '#f8e6c0', 'Park')) +
+    hotspot(
+      'toMetro',
+      R(605, 330, 12, 66, '#33464a'),
+      P('M611 256l62 48-62 48-62-48z', '#d9402f'),
+      R(545, 290, 132, 28, '#fff'),
+      T(611, 311, 21, '#1f4f8a', 'METRO'),
+      R(556, 388, 224, 86, '#33464a', 'rx="6"'),
+      ...['#16292e', '#26393e', '#3c5055', '#566a6e', '#728588'].map((c, i) =>
+        R(584 - i * 3, 398 + i * 15, 168 + i * 6, 16, c)
+      ),
+      L('M566 388v-26h204v26M634 362v26M702 362v26', '#c9d0d2', 6),
+      in4()
+        ? ''
+        : L('M584 398L620 412M752 398L716 412', '#c9d0d2', 3) +
+            R(604, 410, 128, 36, '#f8e6c0', 'rx="4"') +
+            T(668, 435, 21, '#a93622', 'CLOSED')
+    ) +
+    gloom(0.5),
 };
 
 export const things = {
@@ -155,14 +158,14 @@ export const things = {
 
   poster2: {
     n: 'a poster',
-    x: 640,
+    x: 670,
     look: "'MONDAY KARAOKE. Sing for your supper.' Is it still Monday? It feels like it.",
     use: () => me("I'll leave it up. Yusuf drew that microphone himself."),
   },
 
   shop: {
     n: 'Planet Kebab',
-    x: 710,
+    x: 740,
     look: "Planet Kebab. Warm light, turning meat. It's the most beautiful thing I've seen all day.",
     use: () => me('I pressed my face against the window. The door might work better.'),
   },
@@ -176,7 +179,7 @@ export const things = {
 
   toPark: {
     n: 'the park',
-    x: 530,
+    x: 300,
     look: 'The park. Trees, a statue, and at night, total darkness.',
     use: () =>
       S.f.dog
@@ -190,9 +193,15 @@ export const things = {
 
   toMetro: {
     n: 'the metro',
-    x: 530,
-    look: 'The metro. My pass should say which stop is mine.',
+    x: 500,
+    look: () =>
+      me(
+        in4()
+          ? 'The metro. My pass should say which stop is mine.'
+          : 'The metro. Closed. Even the trains get to lie down.'
+      ),
     use: () => {
+      if (!in4()) return me("Closed. My legs will have to do. They've been warned.");
       const m = undressed();
       if (m.length) return me(["I can't turn up at work like this. I still need {0}.", m]);
       if (!S.f.badge) return me("Which stop, though? I need my work pass. I think it's in my denim jacket.");
@@ -200,24 +209,38 @@ export const things = {
     },
   },
 
+  shutter: {
+    n: 'the pharmacy',
+    x: 414,
+    look: 'The pharmacy. The shutter is down.',
+    use: () => me("Nobody answers. And they don't sell kebabs, so I'm not that sad."),
+  },
+
   toPharmacy: {
     n: 'the night pharmacy',
-    x: 350,
+    x: 414,
     look: "A night pharmacy. The green cross says: 'We know why you're here.'",
     use: () => go('pharmacy', 110),
   },
 
   corner: {
     n: 'the corner',
-    x: 476,
-    look: "Number 12 is round that corner. Alba's street.",
+    x: 180,
+    look: () =>
+      me(
+        since3()
+          ? "Number 12 is round that corner. Ingrid's street."
+          : "An arrow to number 12. I don't know anyone at number 12. I think."
+      ),
     use: () =>
-      S.f.dog
-        ? me("With Manager? No. Three's a crowd, and he'd tell everyone. I'll take him back to Lola first.")
+      !since3()
+        ? me('I need food, not a walk. My slippers agree.')
+        : S.f.dog
+        ? me("With Manager? No. Three's a crowd, and he'd tell everyone. I'll take him back to Naomi first.")
         : S.f.msg
         ? go('porch', 100)
         : me(
-            "Alba lives round there, somewhere. I'm not wandering about shouting her name. Again.",
+            "Ingrid lives round there, somewhere. I'm not wandering about shouting her name. Again.",
             "She said to charge my phone. I'll start with that."
           ),
   },

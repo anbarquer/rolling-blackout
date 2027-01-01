@@ -1,6 +1,6 @@
 // The stuck lift.
 import { kevin } from '../art/animals.js';
-import { alba } from '../art/people.js';
+import { ingrid } from '../art/people.js';
 import { gloom } from '../art/scenery.js';
 import { E, L, P, R, T, hotspot, placeAt } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
@@ -43,7 +43,7 @@ export const art = {
       T(397, 163, 13, '#5a2020', 'OR 1 PIANO'),
       T(397, 181, 10, '#5a2020', 'checked: 2009')
     ) +
-    hotspot('alba', placeAt(610, alba, 430)) +
+    hotspot('ingrid', placeAt(610, ingrid, 430)) +
     hotspot('parrot', kevin(735, 430)) +
     gloom(0.34),
 };
@@ -88,6 +88,6 @@ export const things = {
     n: 'a sign',
     x: 390,
     look: "'Maximum: four people, or one piano. Last checked: 2009.' I have questions about the piano.",
-    use: () => talk('alba', 'Is there a piano?', 'me', 'No piano.', 'alba', "Then we're fine."),
+    use: () => talk('ingrid', 'Is there a piano?', 'me', 'No piano.', 'ingrid', "Then we're fine."),
   },
 };

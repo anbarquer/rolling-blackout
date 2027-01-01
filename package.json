@@ -9,6 +9,6 @@
   },
   "scripts": {
     "start": "python3 -m http.server 8437",
-    "test": "node tests/walk.js && node tests/saves.js && node tests/dead-ends.js && node tests/languages.js"
+    "test": "node tests/walk.js && node tests/saves.js && node tests/music.js && node tests/dead-ends.js && node tests/languages.js"
   }
 }

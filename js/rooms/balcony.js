@@ -46,9 +46,9 @@ export const art = {
     L('M136 388H960', '#2b1a24', 6) +
     L(Array.from({ length: 27 }, (_, i) => `M${150 + i * 31} 264V388`).join(''), '#2b1a24', 4) +
     hotspot(
-      'carmen',
+      'colette',
       R(716, 130, 170, 130, 'transparent'),
-      `<g transform="translate(800 366)"><g class="p" data-who="carmen" style="--d:-2s">${P(
+      `<g transform="translate(800 366)"><g class="p" data-who="colette" style="--d:-2s">${P(
         'M-54-170Q0-196 54-170L68 26H-68z',
         '#e2648a'
       )}${P('M-14-178h28l-4 40h-20z', '#f3c9a4')}${P(

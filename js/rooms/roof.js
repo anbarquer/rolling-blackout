@@ -1,6 +1,6 @@
 // The roof.
 import { cat, dog, kevin } from '../art/animals.js';
-import { alba, carmen, dani, lola, yusuf } from '../art/people.js';
+import { colette, dani, ingrid, naomi, yusuf } from '../art/people.js';
 import { ball, scatter, stars } from '../art/scenery.js';
 import { E, L, NOP, P, R, T, hotspot, placeAt } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
@@ -62,7 +62,7 @@ export const art = {
       S.f.winch ? L('M184 338l30-26h16', '#d9a05a', 7) : ''
     ) +
     hotspot(
-      'gomez',
+      'novak',
       L('M246 300L352 396M262 396L330 322M352 396l20-20', '#c98a5a', 7),
       P('M244 300l96 78 34-4-6 16-36 4-96-78z', '#d9402f'),
       P('M252 296q12-16 26-4l46 44-16 24-52-42z', '#8a7a5a'),
@@ -84,12 +84,12 @@ export const art = {
       S.f.ball ? ball(600, 180, 0.9) : L('M600 148q12 10 0 16q-9 0-8-8', '#c9d0d2', 4)
     ) +
     (S.f.ball && S.f.fire ? E(600, 180, 110, 90, 'url(#glow)', NOP) : '') +
-    (S.f.carmenUp ? hotspot('carmen', placeAt(480, carmen)) + hotspot('cat', cat(480, 452, 0.8)) : '') +
-    (S.f.albaUp
-      ? hotspot('alba', placeAt(572, alba)) +
+    (S.f.coletteUp ? hotspot('colette', placeAt(480, colette)) + hotspot('cat', cat(480, 452, 0.8)) : '') +
+    (S.f.ingridUp
+      ? hotspot('ingrid', placeAt(572, ingrid)) +
         hotspot('parrot', `<g transform="translate(0 0)">${kevin(918, 440)}</g>`)
       : '') +
-    (S.f.lolaUp ? hotspot('lola', placeAt(662, lola)) + hotspot('dog', dog(600, 450)) : '') +
+    (S.f.naomiUp ? hotspot('naomi', placeAt(662, naomi)) + hotspot('dog', dog(600, 450)) : '') +
     (S.f.yusufUp ? hotspot('yusuf', placeAt(765, yusuf, 404)) : '') +
     (S.f.fire ? E(765, 300, 150, 120, 'url(#glow)', NOP) : '') +
     hotspot(
@@ -144,7 +144,7 @@ export const things = {
     on: {
       crank: async () => {
         drop('crank');
-        S.f.winch = S.f.albaUp = true;
+        S.f.winch = S.f.ingridUp = true;
         fx('train');
         draw();
         await talk(
@@ -152,7 +152,7 @@ export const things = {
           'Heave... and heave... and HEAVE...',
           'parrot',
           'THE SKY! IT IS BIGGER THAN I REMEMBER!',
-          'alba',
+          'ingrid',
           'You did it! You wound us up by hand!',
           'me',
           "You've been winding me up for years."
@@ -243,7 +243,7 @@ export const things = {
         draw();
         await me(
           'Whoosh! ...I still have most of my eyebrows.',
-          "I'll give the lighter back to Doña Carmen. This time I really will. Now, who do I know with forty kilos of meat?"
+          "I'll give the lighter back to Madame Colette. This time I really will. Now, who do I know with forty kilos of meat?"
         );
         await together();
       },

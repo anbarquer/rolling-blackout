@@ -1,6 +1,6 @@
-// Alba's flat.
+// Ingrid's flat.
 import { bird } from '../art/animals.js';
-import { alba } from '../art/people.js';
+import { ingrid } from '../art/people.js';
 import { E, L, NOP, P, R, T, door, hotspot } from '../art/shapes.js';
 import { me, talk } from '../engine/dialogue.js';
 import { take } from '../engine/inventory.js';
@@ -80,7 +80,7 @@ export const art = {
       : '') +
     (S.f.end === 3 && !S.f.morning
       ? R(0, 0, 960, 480, '#071a26', `opacity=".6" ${NOP}`)
-      : hotspot('alba', `<g transform="translate(${S.f.morning ? 640 : 560} 436)">${alba()}</g>`)),
+      : hotspot('ingrid', `<g transform="translate(${S.f.morning ? 640 : 560} 436)">${ingrid()}</g>`)),
   front: () =>
     S.f.morning
       ? E(550, 474, 90, 7, '#0005') +
@@ -100,7 +100,7 @@ export const things = {
   photo: {
     n: 'a photo',
     x: 240,
-    look: "The two of us, years ago. 'Los Boleros de Dolores, live.' Our first concert.",
+    look: "The two of us, years ago. 'Ciao Marina, live.' Our first concert.",
     use: () => me('She kept it on the wall. Oh. I have something in both eyes.'),
   },
 
@@ -110,7 +110,7 @@ export const things = {
     look: () =>
       me(
         S.f.record
-          ? 'Los Boleros de Dolores. Still the best slow song ever written.'
+          ? 'Ciao Marina. Still the best slow song ever written.'
           : 'A record player and three records. One of them must be the right one.'
       ),
     use: playRecord,
@@ -133,6 +133,6 @@ export const things = {
     n: 'the bedroom door',
     x: 850,
     look: 'The bedroom. One thing at a time.',
-    use: () => talk('alba', 'Slow down, nightingale. Talk to me first.'),
+    use: () => talk('ingrid', 'Slow down, nightingale. Talk to me first.'),
   },
 };

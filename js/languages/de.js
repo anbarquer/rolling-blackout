@@ -11,10 +11,10 @@ export default {
   'On a phone, swipe the room sideways to see the rest of it.':
     'Auf dem Handy wischst du den Raum zur Seite, um den Rest zu sehen.',
   'Start a chapter': 'Kapitel auswählen',
-  '1. The Joint': '1. Der Joint',
-  '2. The Munchies': '2. Der Fressflash',
-  '3. The Ex': '3. Die Ex',
-  '4. Late for Work': '4. Zu spät zur Arbeit',
+  '1. Smoke in the Morning': '1. Rauch am Morgen',
+  '2. Rebooting the System': '2. System-Neustart',
+  '3. Reliving the Past': '3. Alte Zeiten aufleben lassen',
+  '4. Get a Life': '4. Such dir ein Leben',
   '5. Lights Out': '5. Licht aus',
   Language: 'Sprache',
   "You wake up. It's late. Your head is a construction site. You want one joint, and you own absolutely none of it.":
@@ -25,13 +25,13 @@ export default {
   'The whole city is dark, and everyone you like is stuck somewhere in it.':
     'Die ganze Stadt ist dunkel, und alle, die du magst, sitzen irgendwo darin fest.',
   'Keep going': 'Weiterspielen',
-  'Late for Work': 'Zu spät zur Arbeit',
+  'Get a Life': 'Such dir ein Leben',
   'It is Tuesday, you are late, and you have no idea where you work.':
     'Es ist Dienstag, du bist zu spät, und du hast keine Ahnung, wo du arbeitest.',
-  'The Ex': 'Die Ex',
+  'Reliving the Past': 'Alte Zeiten aufleben lassen',
   'Someone was listening when you sang, and your phone is dead.':
     'Jemand hat zugehört, als du gesungen hast, und dein Handy ist tot.',
-  'The Munchies': 'Der Fressflash',
+  'Rebooting the System': 'System-Neustart',
   'Your stomach is making demands, and the kitchen contains one lentil.':
     'Dein Magen stellt Forderungen, und in der Küche liegt eine Linse.',
   'Rolling Blackout': 'Rolling Blackout',
@@ -57,7 +57,7 @@ export default {
     'He, Bademantel! Am Fenster stand ein Mädchen, als du gesungen hast. Sie hat gelacht. Dann geweint. Dann gelacht.',
   "She said: 'Tell the bathrobe to charge its phone.'":
     'Sie hat gesagt: „Sag dem Bademantel, er soll sein Handy laden.“',
-  '...Alba.': '...Alba.',
+  '...Ingrid.': '...Ingrid.',
   'The ex?': 'Die Ex?',
   "The ex. And my phone's in my nightstand, dead since yesterday.":
     'Die Ex. Und mein Handy liegt im Nachttisch, tot seit gestern.',
@@ -70,6 +70,8 @@ export default {
     'Ich brauche echtes Essen. Heiß, eingewickelt und ungesund. Und ich habe überhaupt kein Geld.',
   'Ow. Ow. Ow. Who put a drum kit in my skull?':
     'Au. Au. Au. Wer hat mir ein Schlagzeug in den Schädel gestellt?',
+  'I need an ibuprofen, and some water to wash it down.':
+    'Ich brauche eine Ibuprofen und Wasser zum Runterspülen.',
   'I need a joint. For that I need weed, papers, a filter and fire.':
     'Ich brauche einen Joint. Dafür brauche ich Gras, Papers, einen Filter und Feuer.',
   'I have... let me check... none of those.': 'Ich habe... Moment... nichts davon.',
@@ -123,8 +125,8 @@ export default {
   "It's what I got out of bed for.": 'Dafür bin ich aufgestanden.',
   'Oh, that is worth every single step.': 'Oh, das war jeden einzelnen Schritt wert.',
   'Well rolled, child. Boring, but well rolled.': 'Gut gedreht, Kind. Langweilig, aber gut gedreht.',
-  'A tulip! I had one like that in Ibiza. I married him.':
-    'Eine Tulpe! So eine hatte ich mal auf Ibiza. Ich habe sie geheiratet.',
+  'A tulip! I had one like that in Capri. I married him.':
+    'Eine Tulpe! So eine hatte ich mal auf Capri. Ich habe sie geheiratet.',
   'What is that? It looks like a sick bird. Pass it here.':
     'Was ist das? Sieht aus wie ein kranker Vogel. Gib mal her.',
   "Didn't you give a speech last night about quitting?":
@@ -144,7 +146,7 @@ export default {
     'Das hast du schon. Es ist das, das hauptsächlich aus Klebeband besteht.',
   'Maybe. Did somebody promise me a bite of kebab?':
     'Vielleicht. Hat mir nicht jemand einen Bissen Döner versprochen?',
-  'What do you think about Alba?': 'Was hältst du von Alba?',
+  'What do you think about Ingrid?': 'Was hältst du von Ingrid?',
   "You broke up over a lentil. She'd saved the last one, and you said 'it's only a lentil'.":
     'Ihr habt euch wegen einer Linse getrennt. Sie hatte die letzte aufgehoben, und du hast gesagt: „Ist doch nur eine Linse.“',
   'It was not only a lentil.': 'Es war nicht nur eine Linse.',
@@ -190,22 +192,22 @@ export default {
     'Korrekt. Zwei Lieder zu eins. Das Publikum war die Katze, aber trotzdem.',
   'Here. The last papers in the house. Make me proud.': 'Hier. Die letzten Papers im Haus. Mach mich stolz.',
   "Was that the neighbour's cat?": 'War das der Kater von nebenan?',
-  'Paquito. He came for the pizza and stayed on the fridge.':
-    'Paquito. Er kam wegen der Pizza und blieb auf dem Kühlschrank.',
+  'Bijou. He came for the pizza and stayed on the fridge.':
+    'Bijou. Er kam wegen der Pizza und blieb auf dem Kühlschrank.',
   "He won't let anyone near the freezer. He'd sell his soul for an anchovy, though.":
     'Er lässt niemanden ans Gefrierfach. Aber für eine Sardelle würde er seine Seele verkaufen.',
   'Go back to resting.': 'Ruh dich weiter aus.',
   "I'm not resting. I'm being horizontal inside.": 'Ich ruhe nicht. Ich bin innerlich waagerecht.',
-  "I'm seeing Alba tonight.": 'Ich treffe heute Nacht Alba.',
+  "I'm seeing Ingrid tonight.": 'Ich treffe heute Nacht Ingrid.',
   'The lentil girl! I liked her. She laughed like a broken trumpet.':
     'Das Linsenmädchen! Die mochte ich. Sie lachte wie eine kaputte Trompete.',
   'Any advice?': 'Irgendein Rat?',
   'Listen more than you talk. And protection, my love, always. Wait, I have one here from 1974.':
     'Mehr zuhören als reden. Und immer verhüten, mein Schatz. Warte, ich habe hier eins von 1974.',
-  "Carmen, that's an antique.": 'Carmen, das ist eine Antiquität.',
+  "Colette, that's an antique.": 'Colette, das ist eine Antiquität.',
   'It was expensive!': 'Das war teuer!',
   "They expire! I'll go to the pharmacy.": 'Die laufen ab! Ich gehe zur Apotheke.',
-  'Goodnight, Carmen.': 'Gute Nacht, Carmen.',
+  'Goodnight, Colette.': 'Gute Nacht, Colette.',
   "Goodnight. I'll want to hear everything. Well, not everything.":
     'Gute Nacht. Ich will alles hören. Na ja, nicht alles.',
   'Have you got anything to eat?': 'Haben Sie was zu essen da?',
@@ -214,21 +216,21 @@ export default {
   "Go down to Yusuf. It's Monday, he does the karaoke.":
     'Geh runter zu Yusuf. Es ist Montag, da macht er Karaoke.',
   'My throat is destroyed. Any remedy?': 'Mein Hals ist ruiniert. Haben Sie ein Mittel?',
-  'Another spoonful? No. The last man who had two is still in Ibiza.':
-    'Noch einen Löffel? Nein. Der Letzte, der zwei genommen hat, ist noch auf Ibiza.',
+  'Another spoonful? No. The last man who had two is still in Capri.':
+    'Noch einen Löffel? Nein. Der Letzte, der zwei genommen hat, ist noch auf Capri.',
   'For you, always. First, my lighter. I counted it.':
     'Für dich immer. Aber erst mein Feuerzeug. Ich habe es gezählt.',
   "I'm not resting. I'm supervising the street.": 'Ich ruhe nicht. Ich beaufsichtige die Straße.',
-  'Good morning, Carmen.': 'Guten Morgen, Carmen.',
+  'Good morning, Colette.': 'Guten Morgen, Colette.',
   "It's ten to seven, my love. In the evening.": 'Es ist zehn vor sieben, mein Schatz. Abends.',
-  'Good evening, Carmen.': 'Guten Abend, Carmen.',
+  'Good evening, Colette.': 'Guten Abend, Colette.',
   'Could I borrow your lighter?': 'Könnte ich mir Ihr Feuerzeug leihen?',
   'You have it already. Look in your pockets, angel.':
     'Das hast du schon. Schau in deine Taschen, mein Engel.',
   "My lighter? This lighter has seen things. I don't lend it to just anyone.":
     'Mein Feuerzeug? Dieses Feuerzeug hat einiges gesehen. Das leihe ich nicht jedem.',
-  "But my Paquito has been missing since your concert began. He can't stand power ballads.":
-    'Aber mein Paquito ist verschwunden, seit euer Konzert angefangen hat. Er erträgt keine Powerballaden.',
+  "But my Bijou has been missing since your concert began. He can't stand power ballads.":
+    'Aber mein Bijou ist verschwunden, seit euer Konzert angefangen hat. Er erträgt keine Powerballaden.',
   "Bring him home and we'll talk. He'll follow anyone with an anchovy.":
     'Bring ihn nach Hause, dann reden wir. Mit einer Sardelle folgt er jedem.',
   'How bad was the singing?': 'Wie schlimm war der Gesang?',
@@ -238,8 +240,8 @@ export default {
   'I bought it so I could turn it off.': 'Ich habe es gekauft, um es ausschalten zu können.',
   'I should go.': 'Ich muss los.',
   'Drink some water, you look like a boiled sock.': 'Trink Wasser, du siehst aus wie eine gekochte Socke.',
-  'PAQUITO! My emperor! You smell of anchovies and bad decisions.':
-    'PAQUITO! Mein Kaiser! Du riechst nach Sardellen und schlechten Entscheidungen.',
+  'BIJOU! My emperor! You smell of anchovies and bad decisions.':
+    'BIJOU! Mein Kaiser! Du riechst nach Sardellen und schlechten Entscheidungen.',
   'He smells like that because of me. Sorry.': 'Dass er so riecht, liegt an mir. Tut mir leid.',
   "Take the lighter. And bring it back, or I'll sing.":
     'Nimm das Feuerzeug. Und bring es zurück, sonst singe ich.',
@@ -311,8 +313,8 @@ export default {
   'Face the past': 'Der Vergangenheit stellen',
   "You brought it back! Nobody ever brings it back. But that voice, my love, it's gravel.":
     'Du hast es zurückgebracht! Das bringt sonst nie jemand zurück. Aber diese Stimme, mein Schatz, das ist Schotter.',
-  'Honey, lemon, and something a sailor gave me in Ibiza. Open.':
-    'Honig, Zitrone und etwas, das mir ein Matrose auf Ibiza gegeben hat. Mund auf.',
+  'Honey, lemon, and something a sailor gave me in Capri. Open.':
+    'Honig, Zitrone und etwas, das mir ein Matrose auf Capri gegeben hat. Mund auf.',
   'Glk. HHHAAA. I can see through time.': 'Glk. HHHAAA. Ich kann durch die Zeit sehen.',
   "La la laaa. Oh! I'm a nightingale!": 'La la laaa. Oh! Ich bin eine Nachtigall!',
   "You're a pigeon. But a loud one.": 'Du bist eine Taube. Aber eine laute.',
@@ -357,7 +359,7 @@ export default {
     'Würdest du? Er war den ganzen Abend eingesperrt, und ich muss noch ein zweites Set spielen.',
   "One problem. He ate his lead. Find me something long and strong, and he's all yours.":
     'Ein Problem. Er hat seine Leine gefressen. Finde was Langes und Starkes, dann gehört er dir.',
-  'Goodnight, Lola.': 'Gute Nacht, Lola.',
+  'Goodnight, Naomi.': 'Gute Nacht, Naomi.',
   'Goodnight, bathrobe.': 'Gute Nacht, Bademantel.',
   'Go on, sing! My foot and I are ready.': 'Na los, sing! Mein Fuß und ich sind bereit.',
   'Nice song.': 'Schönes Lied.',
@@ -382,16 +384,16 @@ export default {
   "Manager, get your coat. We're an audience.": 'Manager, hol deinen Mantel. Wir sind ein Publikum.',
   'You saved me half? HALF? I take back everything I wrote on your forehead.':
     'Du hast mir die Hälfte aufgehoben? Die HÄLFTE? Ich nehme alles zurück, was ich dir auf die Stirn geschrieben habe.',
-  'I need your charger. Alba left me a message.':
-    'Ich brauche dein Ladekabel. Alba hat mir eine Nachricht hinterlassen.',
-  'Lentil Alba? Take it. Take anything. Go!': 'Linsen-Alba? Nimm es. Nimm alles. Los!',
+  'I need your charger. Ingrid left me a message.':
+    'Ich brauche dein Ladekabel. Ingrid hat mir eine Nachricht hinterlassen.',
+  'Lentil Ingrid? Take it. Take anything. Go!': 'Linsen-Ingrid? Nimm es. Nimm alles. Los!',
 
   // js/story/chapter3.js
   'Condoms, please. CONDOMS.': 'Kondome, bitte. KONDOME.',
   'GOOD LUCK, BATHROBE!': 'VIEL GLÜCK, BADEMANTEL!',
   'Please stop using the loudspeaker.': 'Bitte hören Sie auf mit dem Lautsprecher.',
-  "I don't need anything from here. Yet. I should find out what Alba wants first.":
-    'Ich brauche hier nichts. Noch nicht. Erst sollte ich herausfinden, was Alba will.',
+  "I don't need anything from here. Yet. I should find out what Ingrid wants first.":
+    'Ich brauche hier nichts. Noch nicht. Erst sollte ich herausfinden, was Ingrid will.',
   'GOOD EVENING! THE GLASS IS THICK, SO I USE THE LOUDSPEAKER!':
     'GUTEN ABEND! DAS GLAS IST DICK, DARUM NEHME ICH DEN LAUTSPRECHER!',
   'Oh no.': 'Oh nein.',
@@ -414,6 +416,41 @@ export default {
   "Don't you start.": 'Fang du nicht auch noch an.',
   'SEALED, IN DATE, AND FREE! CHECK THE PACKET, READ THE LEAFLET, HAVE FUN!':
     'VERSIEGELT, HALTBAR UND GRATIS! PACKUNG PRÜFEN, BEIPACKZETTEL LESEN, SPASS HABEN!',
+  'SO! WHICH BOX?': 'ALSO! WELCHE SCHACHTEL?',
+  'ONE PROBLEM! THE TRAINEE SORTED THE SHELVES BY MOOD! TELL ME WHICH BOX, AND IT IS YOURS!':
+    'EIN PROBLEM! DER PRAKTIKANT HAT DIE REGALE NACH STIMMUNG SORTIERT! SAGEN SIE MIR, WELCHE SCHACHTEL, UND SIE GEHÖRT IHNEN!',
+  "By mood. Of course. I'll have a look around.": 'Nach Stimmung. Na klar. Ich sehe mich mal um.',
+  'Which colour?': 'Welche Farbe?',
+  Blue: 'Blau',
+  Green: 'Grün',
+  Pink: 'Rosa',
+  Yellow: 'Gelb',
+  'Which shelf?': 'Welches Regal?',
+  'Top shelf': 'Das obere',
+  'Bottom shelf': 'Das untere',
+  'Which of the pink ones?': 'Welche von den rosa Schachteln?',
+  'The first one': 'Die erste',
+  'The second one': 'Die zweite',
+  'The third one': 'Die dritte',
+  'HAEMORRHOID CREAM! FOR A FRIEND, I ASSUME!': 'HÄMORRHOIDENSALBE! FÜR EINEN FREUND, NEHME ICH AN!',
+  'LAXATIVES! THE STRONG ONES!': 'ABFÜHRMITTEL! DAS STARKE!',
+  'EARPLUGS! I HEARD YOU SING, I UNDERSTAND!': 'OHRSTÖPSEL! ICH HABE SIE SINGEN HÖREN, ICH VERSTEHE DAS!',
+  'DENTURE GLUE! IT HOLDS ALL NIGHT!': 'HAFTCREME FÜR DIE DRITTEN! HÄLT DIE GANZE NACHT!',
+  'FOOT POWDER! VERY ROMANTIC!': 'FUSSPUDER! SEHR ROMANTISCH!',
+  'A PREGNANCY TEST! YOU ARE A LITTLE EARLY!': 'EIN SCHWANGERSCHAFTSTEST! SIE SIND ETWAS FRÜH DRAN!',
+  'Not that one! There must be a clue in here somewhere.':
+    'Die nicht! Hier muss es doch irgendwo einen Hinweis geben.',
+  'The packet on the poster is pink. For once, I hope the advert is telling the truth.':
+    'Das Päckchen auf dem Plakat ist rosa. Hoffentlich sagt die Werbung ausnahmsweise die Wahrheit.',
+  "It says: 'Well spoken. Now aim for the top shelf.' These scales know too much.":
+    'Da steht: „Gut gesprochen. Jetzt zielen Sie auf das obere Regal.“ Diese Waage weiß zu viel.',
+  'Two shelves, five colours and no labels. One of those boxes is mine.':
+    'Zwei Regale, fünf Farben und keine Etiketten. Eine von diesen Schachteln ist meine.',
+  'Coo. Coo. Coo.': 'Gurr. Gurr. Gurr.',
+  'Three coos, staring at the pink boxes. Is he... helping me?':
+    'Dreimal Gurren, den Blick fest auf die rosa Schachteln. Will er mir... helfen?',
+  'Which box at the pharmacy? The poster, the scales and that pigeon all seem to know something.':
+    'Welche Schachtel in der Apotheke? Das Plakat, die Waage und diese Taube scheinen alle etwas zu wissen.',
   'Plugged in. It lives! One new message.': 'Eingesteckt. Es lebt! Eine neue Nachricht.',
   "'I heard you singing from the street. It was terrible. I've missed terrible.'":
     '„Ich habe dich von der Straße aus singen gehört. Es war furchtbar. Ich habe furchtbar vermisst.“',
@@ -427,14 +464,14 @@ export default {
     'Kondom. Frischer Atem. Und etwas zum Entschuldigen. Das schaffe ich.',
   "The door's open. No more hiding behind buttons.":
     'Die Tür ist offen. Kein Verstecken mehr hinter Knöpfen.',
-  "No names I know. A label that says 'Gomez', a tiny drawing of a lentil, and 'Institute of Naps'.":
-    'Keine Namen, die ich kenne. Ein Schild „Gomez“, eine winzige Zeichnung einer Linse und „Institut für Nickerchen“.',
-  'Press Gomez': 'Bei Gomez klingeln',
+  "No names I know. A label that says 'Novak', a tiny drawing of a lentil, and 'Green Lab'.":
+    'Keine Namen, die ich kenne. Ein Schild „Novak“, eine winzige Zeichnung einer Linse und „Grünes Labor“.',
+  'Press Novak': 'Bei Novak klingeln',
   'Press the lentil': 'Bei der Linse klingeln',
-  'Press the Institute of Naps': 'Beim Institut für Nickerchen klingeln',
+  'Press the Green Lab': 'Beim Grünen Labor klingeln',
   'Which button?': 'Welcher Knopf?',
-  "I'm not Gomez, but I can hear you ringing Gomez. He's asleep. Try again.":
-    "Ich bin nicht Gomez, aber ich höre, wie du bei Gomez klingelst. Er schläft. Versuch's noch mal.",
+  "I'm not Novak, but I can hear you ringing Novak. He's asleep. Try again.":
+    "Ich bin nicht Novak, aber ich höre, wie du bei Novak klingelst. Er schläft. Versuch's noch mal.",
   'No answer. They take their work seriously.': 'Keine Antwort. Die nehmen ihre Arbeit ernst.',
   'You remembered the lentil.': 'Du hast an die Linse gedacht.',
   'I could never forget the lentil.': 'Die Linse könnte ich nie vergessen.',
@@ -461,7 +498,7 @@ export default {
   "It's perfect. Don't touch it. I break things I touch.":
     'Es ist perfekt. Nicht anfassen. Was ich anfasse, geht kaputt.',
   "'Whale Sounds, Volume Six'": '„Walgesänge, Folge sechs“',
-  "'Los Boleros de Dolores, Live'": '„Los Boleros de Dolores, live“',
+  "'Ciao Marina, Live'": '„Ciao Marina, live“',
   "'Power Ballads for Two'": '„Powerballaden für zwei“',
   'Which record?': 'Welche Platte?',
   'Whoooooo.': 'Huuuuuuu.',
@@ -516,8 +553,8 @@ export default {
   Run: 'Rennen',
   'Manager! Look at you, all muddy and happy!': 'Manager! Schau dich an, ganz matschig und glücklich!',
   'WOOF!': 'WUFF!',
-  'He found mint, chased a duck and insulted a general.':
-    'Er hat Minze gefunden, eine Ente gejagt und einen General beleidigt.',
+  'He found mint, chased a duck and insulted a professor.':
+    'Er hat Minze gefunden, eine Ente gejagt und einen Professor beleidigt.',
   'So, a normal night. Thank you. Now go and get your girl.':
     'Also ein normaler Abend. Danke. Und jetzt hol dir dein Mädchen.',
   "I don't think he wants to sing.": 'Ich glaube nicht, dass er singen will.',
@@ -525,8 +562,8 @@ export default {
   'Woof!': 'Wuff!',
   "Is that a karaoke cable? That's the most rock and roll lead in town.":
     'Ist das ein Karaokekabel? Das ist die rockigste Leine der Stadt.',
-  "The park's just past the lamp post. Don't let him near the duck.":
-    'Der Park ist gleich hinter der Laterne. Lass ihn nicht an die Ente ran.',
+  "Follow the sign to the park. Don't let him near the duck.":
+    'Folge dem Schild zum Park. Lass ihn nicht an die Ente ran.',
   'Towards the pond': 'Richtung Teich',
   'At the statue': 'Richtung Statue',
   'Into the bushes': 'In die Büsche',
@@ -541,8 +578,8 @@ export default {
   "He's back! No stick, but a mouthful of... mint! Good boy! Best boy!":
     'Er ist wieder da! Kein Stock, aber das Maul voller... Minze! Guter Junge! Bester Junge!',
   "Oh. He's stopped. He's making eye contact.": 'Oh. Er ist stehen geblieben. Er schaut mir in die Augen.',
-  "Right there, in front of the General. Well. That's what walks are for.":
-    'Genau hier, vor dem General. Na ja. Dafür sind Spaziergänge da.',
+  "Right there, in front of the Professor. Well. That's what walks are for.":
+    'Genau hier, vor dem Professor. Na ja. Dafür sind Spaziergänge da.',
   'You found it! Is it... chewed?': 'Du hast welche gefunden! Ist die... angekaut?',
   'Lightly.': 'Leicht.',
   'Boiling water forgives everything. Here, mint tea. On the house, for artists.':
@@ -581,36 +618,37 @@ export default {
     'Mein Großvater runzelt die Stirn. Sehen Sie ihn an. Noch einmal.',
   'I nearly raised my voice just then. Try again.': 'Eben wäre ich beinahe laut geworden. Noch einmal.',
   'Close the door. Softly. SOFTLY.': 'Schließen Sie die Tür. Leise. LEISE.',
-  'Your card says 8:58. Gomez says nine. So, let us talk about your Monday.':
-    'Ihre Karte sagt 8:58. Gomez sagt neun. Reden wir also über Ihren Montag.',
-  'You are our sleep tester. This is the Institute of Naps. We pay you to sleep.':
-    'Sie sind unser Schlaftester. Das hier ist das Institut für Nickerchen. Wir bezahlen Sie fürs Schlafen.',
-  'You pay me... to SLEEP?': 'Sie bezahlen mich... fürs SCHLAFEN?',
-  'Shhh! On Monday, a bank holiday, you slept until seven in the evening. Nobody asked you to.':
-    'Pssst! Am Montag, einem Feiertag, haben Sie bis sieben Uhr abends geschlafen. Niemand hatte Sie darum gebeten.',
-  'That is eleven hours of voluntary overtime. I have never seen such dedication.':
-    'Das sind elf freiwillige Überstunden. So viel Einsatz habe ich noch nie gesehen.',
-  'As of today, you are our Head of Siesta.': 'Ab heute sind Sie unser Siesta-Beauftragter.',
+  'Your card says 8:58. Novak says nine. So, let us talk about your Monday.':
+    'Ihre Karte sagt 8:58. Novak sagt neun. Reden wir also über Ihren Montag.',
+  'You are our weed tester. This is the Green Lab. We pay you to smoke.':
+    'Sie sind unser Grastester. Das hier ist das Grüne Labor. Wir bezahlen Sie fürs Kiffen.',
+  'You pay me... to SMOKE? Yesterday it took me all day to find ONE joint!':
+    'Sie bezahlen mich... fürs KIFFEN? Gestern habe ich den ganzen Tag für EINEN Joint gebraucht!',
+  'Shhh! On Monday, a bank holiday, you built a prototype and tested it at home. Nobody asked you to.':
+    'Pssst! Am Montag, einem Feiertag, haben Sie einen Prototyp gebaut und zu Hause getestet. Niemand hatte Sie darum gebeten.',
+  'That is a whole evening of voluntary overtime. I have never seen such dedication.':
+    'Das ist ein ganzer Abend freiwillige Überstunden. So viel Hingabe habe ich noch nie gesehen.',
+  'As of today, you are our Head of Testing.': 'Ab heute sind Sie unser Cheftester.',
   'Can you keep it down in here? These walls are like paper.':
     'Geht das auch leiser? Diese Wände sind aus Papier.',
-  'Alba?! What are you doing at my work?': 'Alba?! Was machst du auf meiner Arbeit?',
+  'Ingrid?! What are you doing at my work?': 'Ingrid?! Was machst du auf meiner Arbeit?',
   "I live here. That's my living room, behind the wall.":
     'Ich wohne hier. Hinter der Wand ist mein Wohnzimmer.',
   'But I took the METRO!': 'Aber ich bin U-BAHN gefahren!',
   "It's a circle line. You went all the way round.": 'Das ist eine Ringlinie. Du bist einmal ganz rum.',
-  '...Gomez. Lentil. Institute of Naps. It was on the BUZZER.':
-    '...Gomez. Linse. Institut für Nickerchen. Es stand auf der KLINGEL.',
-  'Shhh. The Head of Siesta has work to do.': 'Pssst. Der Siesta-Beauftragte hat zu tun.',
+  '...Novak. Lentil. Green Lab. It was on the BUZZER.':
+    '...Novak. Linse. Grünes Labor. Es stand auf der KLINGEL.',
+  'Shhh. The Head of Testing has work to do.': 'Pssst. Der Cheftester hat zu tun.',
   'Right. Yes. Where do I start?': 'Stimmt. Ja. Womit fange ich an?',
-  'Lie down.': 'Legen Sie sich hin.',
+  'Batch nine. You will want to lie down first.': 'Charge neun. Legen Sie sich lieber vorher hin.',
   'Magnificent.': 'Großartig.',
   'He even snores in tune.': 'Er schnarcht sogar im Takt.',
-  'GOODNIGHT, HEAD OF SIESTA!': 'GUTE NACHT, SIESTA-BEAUFTRAGTER!',
+  'GOODNIGHT, HEAD OF TESTING!': 'GUTE NACHT, CHEFTESTER!',
   'You slept through Tuesday and got paid for it. Now it is evening, {0} actions in. Dani is ready for the karaoke tie-breaker, and the lift at home is working for the first time since 2009. What could go wrong?':
     'Du hast den Dienstag verschlafen und Geld dafür bekommen. Jetzt ist es Abend, {0} Aktionen später. Dani ist bereit fürs Karaoke-Stechen, und der Aufzug zu Hause fährt zum ersten Mal seit 2009. Was soll da schiefgehen?',
   'Get in the lift': 'In den Aufzug steigen',
-  'Siesta Street. This is it! ...Why is everyone whispering?':
-    'Siestastraße. Hier ist es! ...Warum flüstern alle?',
+  'Mary Jane Street. This is it! ...Why is everyone whispering?':
+    'Mary-Jane-Straße. Hier ist es! ...Warum flüstern alle?',
   "There's a barrier between me and that train. It wants a ticket.":
     'Zwischen mir und dem Zug ist eine Sperre. Sie will ein Ticket.',
   'DOORS CLOSING.': 'TÜREN SCHLIESSEN.',
@@ -627,15 +665,15 @@ export default {
   "I'm too tired to lie. I have a very important eleven o'clock, and I'm wide awake!":
     'Zum Lügen bin ich zu müde. Ich habe um elf einen sehr wichtigen Termin, und ich bin hellwach!',
   "Isn't that good?": 'Ist das nicht gut?',
-  "It's a disaster. If only I had something warm, and sweet, and boring.":
-    'Das ist eine Katastrophe. Hätte ich doch nur etwas Warmes, Süßes und Langweiliges.',
+  "It's a disaster. They gave me the placebo. If only I had something warm, and sweet, and boring.":
+    'Das ist eine Katastrophe. Ich habe das Placebo bekommen. Hätte ich nur etwas Warmes, Süßes, Langweiliges.',
   'What do we do here, exactly?': 'Was machen wir hier eigentlich genau?',
   'Ha. Good one.': 'Ha. Der war gut.',
   'Ha ha. Yes. But, really.': 'Haha. Ja. Aber im Ernst.',
   'Ha.': 'Ha.',
-  'Hang in there, Gomez.': 'Bleib locker, Gomez.',
+  'Hang in there, Novak.': 'Bleib locker, Novak.',
   "I can't hang. I'm much too awake to hang.": 'Ich kann nicht locker bleiben. Dafür bin ich viel zu wach.',
-  'Alba. Morning hair. Best hair.': 'Alba. Morgenhaare. Beste Haare.',
+  'Ingrid. Morning hair. Best hair.': 'Ingrid. Morgenhaare. Beste Haare.',
   'How do I look?': 'Wie sehe ich aus?',
   'Like a lawyer who lost a bet.': 'Wie ein Anwalt, der eine Wette verloren hat.',
   'Do you have a jacket I could borrow?': 'Hast du ein Jackett, das ich mir leihen kann?',
@@ -651,8 +689,8 @@ export default {
     'Das Schlafzimmer. Hinter der Tür hängt ein Blazer.',
   "If I go back in there, I'll never get to work.":
     'Wenn ich da noch mal reingehe, komme ich nie zur Arbeit.',
-  "I shouldn't go through her things. I'll ask Alba first.":
-    'Ich sollte nicht in ihren Sachen wühlen. Ich frage erst Alba.',
+  "I shouldn't go through her things. I'll ask Ingrid first.":
+    'Ich sollte nicht in ihren Sachen wühlen. Ich frage erst Ingrid.',
   'Navy blue, with shoulder pads. I look like I could merge two companies.':
     'Marineblau, mit Schulterpolstern. Ich sehe aus, als könnte ich zwei Firmen fusionieren.',
   'The two of us at our first concert. We should take a new one. Not today.':
@@ -663,21 +701,20 @@ export default {
     'Kevin. Immer noch unter der Decke. Zählt immer noch die Minuten.',
   'Thank you, Kevin.': 'Danke, Kevin.',
   'Out into the daylight. On purpose.': 'Raus ins Tageslicht. Mit Absicht.',
-  "Alba's window": 'Albas Fenster',
+  "Ingrid's window": 'Ingrids Fenster',
   "Her window, in the sun. She's waving! No, that's Kevin's blanket.":
     'Ihr Fenster, in der Sonne. Sie winkt! Nein, das ist Kevins Decke.',
-  "I waved. Gomez's window waved back. Strange building.":
-    'Ich habe gewinkt. Das Fenster von Gomez hat zurückgewinkt. Komisches Haus.',
-  "'Gomez', a lentil, and 'Institute of Naps'.": '„Gomez“, eine Linse und „Institut für Nickerchen“.',
-  'Gomez. Lentil. Institute of Naps.': 'Gomez. Linse. Institut für Nickerchen.',
-  'Institute of Naps... Why does that ring a bell?':
-    'Institut für Nickerchen... Warum klingelt da was bei mir?',
+  "I waved. Novak's window waved back. Strange building.":
+    'Ich habe gewinkt. Das Fenster von Novak hat zurückgewinkt. Komisches Haus.',
+  "'Novak', a lentil, and 'Green Lab'.": '„Novak“, eine Linse und „Grünes Labor“.',
+  'Novak. Lentil. Green Lab.': 'Novak. Linse. Grünes Labor.',
+  'Green Lab... Why does that ring a bell?': 'Grünes Labor... Warum klingelt da was bei mir?',
   "...Because it's a buzzer. Come on, I'm late.":
     '...Weil es eine Klingel ist. Komm schon, ich bin spät dran.',
   'Number 12. Half an hour ago I was in there with coffee.':
     'Nummer 12. Vor einer halben Stunde war ich da drin und hatte Kaffee.',
   'Towards home, a tie, and the metro.': 'Richtung Zuhause, Krawatte und U-Bahn.',
-  "Alba's street. I'm smiling at a corner.": 'Albas Straße. Ich lächle eine Hausecke an.',
+  "Ingrid's street. I'm smiling at a corner.": 'Ingrids Straße. Ich lächle eine Hausecke an.',
   'the pharmacy': 'Apotheke',
   "The day shift has a normal voice. I don't trust it.":
     'Die Tagschicht redet ganz normal. Ich traue dem nicht.',
@@ -703,7 +740,7 @@ export default {
   'The crust held all night. The light never went off. Not once.':
     'Die Kruste hat die ganze Nacht gehalten. Das Licht ging nie aus. Kein einziges Mal.',
   "Back to normal. It's broken, the way we like it.": 'Alles wieder normal. Kaputt, so wie wir es mögen.',
-  "Leave it dark. Doña Carmen's finally asleep.": 'Lass es dunkel. Doña Carmen schläft endlich.',
+  "Leave it dark. Madame Colette's finally asleep.": 'Lass es dunkel. Madame Colette schläft endlich.',
   'Out you come. Click. Dark.': 'Raus mit dir. Klick. Dunkel.',
   "This crust is even harder now. I'm keeping it. It has a gift.":
     'Die Kruste ist jetzt noch härter. Die behalte ich. Sie ist begabt.',
@@ -717,9 +754,11 @@ export default {
   'It is dark! At last! Bless you, child. Ask me for anything.':
     'Es ist dunkel! Endlich! Gott segne dich, Kind. Wünsch dir, was du willst.',
   'Do you have any proper shoes?': 'Haben Sie richtige Schuhe?',
-  "My Enrique's dancing shoes. Ibiza, 1974. White patent leather. Walk like you mean it.":
-    'Die Tanzschuhe von meinem Enrique. Ibiza, 1974. Weißes Lackleder. Geh, als ob du es ernst meinst.',
+  'Wait there. I have just the pair.': 'Warte hier. Ich habe genau das richtige Paar.',
+  "My Enzo's dancing shoes. Capri, 1974. Brown patent leather. Walk like you mean it.":
+    'Die Tanzschuhe von meinem Enzo. Capri, 1974. Braunes Lackleder. Geh, als ob du es ernst meinst.',
   "They fit! They're also very loud.": 'Sie passen! Und sie sind sehr laut.',
+  "Then go down on tiptoe. I'm off to bed.": 'Dann geh auf Zehenspitzen runter. Ich gehe ins Bett.',
   'Flat 3B. No lentils left.': 'Wohnung 3B. Keine Linsen mehr.',
   "Morning. An actual morning. I'd heard about these.": 'Morgen. Ein echter Morgen. Ich hatte davon gehört.',
   "Empty. The lentil is soup now. It's what it would have wanted.":
@@ -729,14 +768,17 @@ export default {
   'Breakfast: mustard. No. I have a career to save.': 'Frühstück: Senf. Nein. Ich muss eine Karriere retten.',
   'No more crusts. One of them has already changed my life.':
     'Keine Krusten mehr. Eine davon hat schon mein Leben verändert.',
-  'Dani, asleep in my sunglasses. They suit Dani. Annoying.':
-    'Dani, im Schlaf, mit meiner Sonnenbrille. Steht Dani gut. Nervig.',
+  'Dani, asleep under Captain Buttons. They look happy together.':
+    "Dani schläft unter Käpt'n Knopf. Die beiden sehen glücklich aus.",
   "Dani, asleep, with a tie over both eyes. It's the only tie in the flat.":
     'Dani, im Schlaf, mit einer Krawatte über beiden Augen. Es ist die einzige Krawatte der Wohnung.',
   'Mmf... encore...': 'Mmf... Zugabe...',
   'Sleep well, champion.': 'Schlaf gut, du Legende.',
   'Just pull the tie off': 'Einfach die Krawatte wegziehen',
   'Swap the tie for my sunglasses': 'Die Krawatte gegen meine Sonnenbrille tauschen',
+  'Swap the tie for the teddy bear': 'Die Krawatte gegen den Teddybären tauschen',
+  "No. It's sunny out, and I need them more. Something else, then. Something soft to cuddle.":
+    'Nein. Draußen scheint die Sonne, und ich brauche sie dringender. Dann etwas anderes. Etwas Weiches zum Kuscheln.',
   'Leave Dani in peace': 'Dani in Frieden lassen',
   'Dani is using the only tie as a sleeping mask.': 'Dani benutzt die einzige Krawatte als Schlafmaske.',
   'AAAH! LIGHT! Put it back! PUT IT BACK!': 'AAAH! LICHT! Tu sie wieder drauf! TU SIE WIEDER DRAUF!',
@@ -745,8 +787,8 @@ export default {
     'Friedlich. Unbeschwert. In Vollzeit bei niemandem. Ich bin neidisch.',
   'Slowly... slowly... and swap.': 'Langsam... langsam... und Tausch.',
   'Mmm. Cosy.': 'Mmm. Kuschelig.',
-  'I have a tie! And I can see colours again. Were the walls always this yellow?':
-    'Ich habe eine Krawatte! Und ich sehe wieder Farben. Waren die Wände immer schon so gelb?',
+  'I have a tie! And Dani has a captain. Everybody wins.':
+    "Ich habe eine Krawatte! Und Dani hat einen Käpt'n. Alle gewinnen.",
   "Not now. I'm a professional, somewhere.": 'Jetzt nicht. Ich bin Profi, irgendwo.',
   'The sun is back. It wants its rematch.': 'Die Sonne ist zurück. Sie will ihre Revanche.',
   "No time for views. I'm late, and the sun and I aren't speaking again.":
@@ -757,8 +799,8 @@ export default {
   'My denim jacket. My work pass should be in there somewhere.':
     'Meine Jeansjacke. Irgendwo da drin müsste mein Dienstausweis sein.',
   'Just lint now. Loyal, faithful lint.': 'Nur noch Fusseln. Treue, loyale Fusseln.',
-  "In the inside pocket. My work pass! 'Line 7, Siesta Street.'":
-    'In der Innentasche. Mein Dienstausweis! „Linie 7, Siestastraße.“',
+  "In the inside pocket. My work pass! 'Line 7, Mary Jane Street.'":
+    'In der Innentasche. Mein Dienstausweis! „Linie 7, Mary-Jane-Straße.“',
   "The rest is under ketchup. I'll find out what I do when I get there.":
     'Der Rest ist unter Ketchup. Was ich arbeite, erfahre ich, wenn ich da bin.',
   'Two missed calls from work. They whispered on both of them.':
@@ -768,7 +810,7 @@ export default {
     'Bettfrisur, Bademantel und immer noch Zweiter. Ich muss mehr nach Angestelltem aussehen.',
   "Blazer, tie, dancing shoes. From the neck down, I'm a businessman. A bankrupt one.":
     'Blazer, Krawatte, Tanzschuhe. Vom Hals abwärts bin ich Geschäftsmann. Ein bankrotter.',
-  'Lola, doing the morning shift. Two shows a day.': 'Lola, in der Frühschicht. Zwei Shows am Tag.',
+  'Naomi, doing the morning shift. Two shows a day.': 'Naomi, in der Frühschicht. Zwei Shows am Tag.',
   'Good morning! How is business?': 'Guten Morgen! Wie läuft das Geschäft?',
   "People in the morning pay me to stop. It's better money.":
     'Morgens bezahlen mich die Leute, damit ich aufhöre. Bringt mehr ein.',
@@ -777,7 +819,7 @@ export default {
   'Do you have a spare ticket?': 'Hast du ein Ticket übrig?',
   "One trip left on this one. You walked Manager, so it's yours.":
     'Auf dem hier ist noch eine Fahrt. Du warst mit Manager spazieren, also gehört es dir.',
-  'Lola, you are the best person in this tunnel.': 'Lola, du bist der beste Mensch in diesem Tunnel.',
+  'Naomi, you are the best person in this tunnel.': 'Naomi, du bist der beste Mensch in diesem Tunnel.',
   "You don't know where I work, do you?": 'Du weißt nicht zufällig, wo ich arbeite?',
   'You WORK?': 'Du ARBEITEST?',
   'Have a good shift.': 'Schöne Schicht noch.',
@@ -787,8 +829,8 @@ export default {
 
   // js/story/chapter5.js
   'On my shoulders? In THOSE shoes? Take them off.': 'Auf meine Schultern? In DEN Schuhen? Zieh sie aus.',
-  "They're Enrique's. They've seen worse. ...All right, all right.":
-    'Die sind von Enrique. Die haben Schlimmeres erlebt. ...Schon gut, schon gut.',
+  "They're Enzo's. They've seen worse. ...All right, all right.":
+    'Die sind von Enzo. Die haben Schlimmeres erlebt. ...Schon gut, schon gut.',
   'Now. Up you go. Ask me again before I change my mind.':
     'So. Hoch mit dir. Frag noch mal, bevor ich es mir anders überlege.',
   'Three, two... UP! What have you been EATING?': 'Drei, zwei... HOCH! Was hast du denn GEGESSEN?',
@@ -803,11 +845,11 @@ export default {
     'Wir brauchen Licht, Musik und was zu essen. Und Gesellschaft. Angefangen mit denen im Aufzug.',
   'His shoes. You even cleaned them.': 'Seine Schuhe. Du hast sie sogar geputzt.',
   'That was the rain.': 'Das war der Regen.',
-  "You want to know why I don't go out in the dark? Sit down. Ibiza, 1974. I was twenty-nine, and there was a power cut...":
-    'Du willst wissen, warum ich im Dunkeln nicht rausgehe? Setz dich. Ibiza, 1974. Ich war neunundzwanzig, und der Strom fiel aus...',
+  "You want to know why I don't go out in the dark? Sit down. Capri, 1974. I was twenty-nine, and there was a power cut...":
+    'Du willst wissen, warum ich im Dunkeln nicht rausgehe? Setz dich. Capri, 1974. Ich war neunundzwanzig, und der Strom fiel aus...',
   'A beach bar, a hundred people, and the lights go out. Everyone went home.':
     'Eine Strandbar, hundert Leute, und das Licht geht aus. Alle sind nach Hause gegangen.',
-  'Everyone except one sailor in very white shoes.': 'Alle außer einem Matrosen mit sehr weißen Schuhen.',
+  'Everyone except one sailor in very shiny shoes.': 'Alle außer einem Matrosen mit sehr glänzenden Schuhen.',
   'Oh. There you are.': 'Ach. Da sind Sie ja.',
   'Here I am.': 'Da bin ich.',
   "Now I can see your feet. But there's no music.": 'Jetzt sehe ich Ihre Füße. Aber es gibt keine Musik.',
@@ -827,8 +869,8 @@ export default {
   'After that, we danced in every power cut. In 1988 there were nine. What a year!':
     'Danach haben wir bei jedem Stromausfall getanzt. 1988 gab es neun. Was für ein Jahr!',
   'I have something in both eyes. Again.': 'Ich habe was in beiden Augen. Schon wieder.',
-  'And here I am, hiding from a blackout behind a door. Enrique would laugh at me.':
-    'Und jetzt verstecke ich mich vor einem Stromausfall hinter einer Tür. Enrique würde mich auslachen.',
+  'And here I am, hiding from a blackout behind a door. Enzo would laugh at me.':
+    'Und jetzt verstecke ich mich vor einem Stromausfall hinter einer Tür. Enzo würde mich auslachen.',
   "Keep the shoes on. Tonight they dance. And take my lighter, you'll need it. I'll see you on the roof!":
     'Lass die Schuhe an. Heute Nacht tanzen sie. Und nimm mein Feuerzeug, du wirst es brauchen. Wir sehen uns auf dem Dach!',
   "The lights all went out, but it wasn't my fault...": 'Das Licht ging aus, doch ich bin nicht schuld...',
@@ -871,7 +913,7 @@ export default {
   'One joint, seven people. Pass it round.': 'Ein Joint, sieben Leute. Lass ihn rumgehen.',
   'Just one. For the meat.': 'Nur einen Zug. Fürs Fleisch.',
   'For the music.': 'Für die Musik.',
-  'For Enrique.': 'Für Enrique.',
+  'For Enzo.': 'Für Enzo.',
   'Zzz... *puff* ...Zzz.': 'Zzz... *paff* ...Zzz.',
   "And back to you! Oh. There's nothing left.": 'Und wieder bei dir! Oh. Da ist nichts mehr übrig.',
   'You did all that, and you gave it away.': 'Du hast das alles gemacht und ihn dann verschenkt.',
@@ -896,8 +938,10 @@ export default {
   'The last joint in the building. What do you do?': 'Der letzte Joint im Haus. Was machst du?',
   'The End': 'Ende',
   'Try another ending': 'Ein anderes Ende ausprobieren',
-  "Alba, looking at the stars. I'm looking at Alba.": 'Alba schaut in die Sterne. Ich schaue Alba an.',
-  "Alba. Calm in a crisis. She's had practice. With me.": 'Alba. Ruhig in der Krise. Sie hat Übung. Mit mir.',
+  "Ingrid, looking at the stars. I'm looking at Ingrid.":
+    'Ingrid schaut in die Sterne. Ich schaue Ingrid an.',
+  "Ingrid. Calm in a crisis. She's had practice. With me.":
+    'Ingrid. Ruhig in der Krise. Sie hat Übung. Mit mir.',
   "Everyone's here.": 'Alle sind da.',
   "It's beautiful up here. Who else can we get?": 'Es ist wunderschön hier oben. Wen können wir noch holen?',
   'Can you lift me up to the hatch?': 'Kannst du mich zur Luke hochheben?',
@@ -917,13 +961,13 @@ export default {
   'your flat': 'eure Wohnung',
   "Home. Dani's in there, in the dark, feeling guilty.":
     'Zuhause. Dani sitzt da drin im Dunkeln und fühlt sich schuldig.',
-  "Doña Carmen's door. There's a tiny orange glow through the keyhole.":
-    'Doña Carmens Tür. Durchs Schlüsselloch glimmt es orange.',
+  "Madame Colette's door. There's a tiny orange glow through the keyhole.":
+    'Madame Colettes Tür. Durchs Schlüsselloch glimmt es orange.',
   "She's already on the roof. Eighty-one, and she took the ladder two steps at a time.":
     'Sie ist schon auf dem Dach. Einundachtzig, und sie hat immer zwei Sprossen auf einmal genommen.',
   'Knock, knock. Blackout party on the roof!': 'Klopf, klopf. Stromausfallparty auf dem Dach!',
-  "No, thank you. I don't go out in the dark. Not since Enrique.":
-    'Nein, danke. Im Dunkeln gehe ich nicht raus. Nicht seit Enrique.',
+  "No, thank you. I don't go out in the dark. Not since Enzo.":
+    'Nein, danke. Im Dunkeln gehe ich nicht raus. Nicht seit Enzo.',
   'She sounds sad. And I still have something of his.':
     'Sie klingt traurig. Und ich habe noch etwas von ihm.',
   'Empty. It did one good thing, and now it can rest.':
@@ -949,7 +993,7 @@ export default {
   "Closed. No loudspeaker tonight. He's shouting by hand.":
     'Geschlossen. Kein Lautsprecher heute Nacht. Er schreit von Hand.',
   'WE ARE CLOSED! MIND THE STEP!': 'WIR HABEN GESCHLOSSEN! VORSICHT, STUFE!',
-  "Alba's street. But Alba's in my lift.": 'Albas Straße. Aber Alba ist in meinem Aufzug.',
+  "Ingrid's street. But Ingrid's in my lift.": 'Ingrids Straße. Aber Ingrid ist in meinem Aufzug.',
   "There's nobody home. She's stuck in my lift, and that's where I'm needed.":
     'Da ist niemand zu Hause. Sie steckt in meinem Aufzug fest, und da werde ich gebraucht.',
   'The park was total darkness BEFORE the blackout.':
@@ -968,7 +1012,8 @@ export default {
   'Yusuf. Turning forty kilos of meat by hand.': 'Yusuf. Dreht vierzig Kilo Fleisch von Hand.',
   'Real fire! Tonight, everybody eats. No tokens.': 'Echtes Feuer! Heute Nacht essen alle. Ohne Marken.',
   'Do you have any scraps for a dog?': 'Hast du Reste für einen Hund?',
-  'For Manager? The best. Go and get him, and Lola too!': 'Für Manager? Die besten. Hol ihn, und Lola auch!',
+  'For Manager? The best. Go and get him, and Naomi too!':
+    'Für Manager? Die besten. Hol ihn, und Naomi auch!',
   'What happens to all that meat?': 'Was passiert mit dem ganzen Fleisch?',
   'No power, no spit. I turn it by hand. In one hour it stops being dinner and becomes a science project.':
     'Kein Strom, kein Spieß. Ich drehe ihn von Hand. In einer Stunde ist es kein Abendessen mehr, sondern ein Forschungsprojekt.',
@@ -1003,8 +1048,8 @@ export default {
     'Kein Strom. Die Revanche muss ohne sie stattfinden.',
   'An empty table. Everybody has somewhere better to be.':
     'Ein leerer Tisch. Alle sind irgendwo, wo es besser ist.',
-  "Lola. She's the only thing on this street that still works.":
-    'Lola. Das Einzige in dieser Straße, was noch funktioniert.',
+  "Naomi. She's the only thing on this street that still works.":
+    'Naomi. Das Einzige in dieser Straße, was noch funktioniert.',
   "Best stage I've ever had. No exit, but still.":
     'Beste Bühne, die ich je hatte. Kein Ausgang, aber trotzdem.',
   'Come and play on our roof! We need music.': 'Komm und spiel auf unserem Dach! Wir brauchen Musik.',
@@ -1072,7 +1117,7 @@ export default {
     'Ich habe das Karaoke eingesteckt. Dann ging die Straße aus. Dann die nächste. Dann alle. Es war wie eine La-Ola-Welle.',
   'At a concert?': 'Wie auf einem Konzert?',
   'At a very sad concert.': 'Auf einem sehr traurigen Konzert.',
-  "Lola's on the roof. The tie-breaker is ON!": 'Lola ist auf dem Dach. Das Stechen steigt DOCH!',
+  "Naomi's on the roof. The tie-breaker is ON!": 'Naomi ist auf dem Dach. Das Stechen steigt DOCH!',
   "Live music? No machine? Then I can't break anything!":
     'Livemusik? Keine Maschine? Dann kann ich ja gar nichts kaputt machen!',
   'Wait. We need the disco ball. Hold the sofa.': 'Warte. Wir brauchen die Discokugel. Halt das Sofa fest.',
@@ -1084,16 +1129,16 @@ export default {
   'Real music? Then maybe.': 'Echte Musik? Dann vielleicht.',
   "Don't touch anything.": 'Fass nichts an.',
   "I'm sitting on my hands.": 'Ich sitze auf meinen Händen.',
-  "Gomez, asleep in a deckchair. Nobody can ring his buzzer tonight. It's the best night of his life.":
-    'Gomez, schlafend im Liegestuhl. Heute Nacht kann niemand bei ihm klingeln. Es ist die schönste Nacht seines Lebens.',
+  "Novak, asleep in a deckchair. Nobody can ring his buzzer tonight. It's the best night of his life.":
+    'Novak, schlafend im Liegestuhl. Heute Nacht kann niemand bei ihm klingeln. Es ist die schönste Nacht seines Lebens.',
   "He's smiling. I've never seen his teeth before.": 'Er lächelt. Ich habe seine Zähne noch nie gesehen.',
-  "His pillow is an iron handle. If I just pull it out, he'll wake up, and then he'll be Gomez again.":
-    'Sein Kissen ist eine eiserne Kurbel. Wenn ich sie einfach rausziehe, wacht er auf, und dann ist er wieder Gomez.',
+  "His pillow is an iron handle. If I just pull it out, he'll wake up, and then he'll be Novak again.":
+    'Sein Kissen ist eine eiserne Kurbel. Wenn ich sie einfach rausziehe, wacht er auf, und dann ist er wieder Novak.',
   'Zzz. Five stars. Zzz.': 'Zzz. Fünf Sterne. Zzz.',
   'Second time this week. I should put it on my CV.':
     'Schon das zweite Mal diese Woche. Das sollte ich in den Lebenslauf schreiben.',
-  'Doña Carmen, in the dark, on a roof, tapping one foot.':
-    'Doña Carmen, im Dunkeln, auf einem Dach, wippt mit dem Fuß.',
+  'Madame Colette, in the dark, on a roof, tapping one foot.':
+    'Madame Colette, im Dunkeln, auf einem Dach, wippt mit dem Fuß.',
   'Now, THIS is a blackout.': 'Also, DAS ist mal ein Stromausfall.',
   "Lovely. Now hurry up with the rest, I'm eighty-one.":
     'Wunderbar. Und jetzt beeil dich mit dem Rest, ich bin einundachtzig.',
@@ -1134,48 +1179,48 @@ export default {
   'Brandy burns. A little of it in the lighter, perhaps?':
     'Brandy brennt. Vielleicht ein Schlückchen davon ins Feuerzeug?',
   'Fire! Now, the lantern.': 'Feuer! Jetzt die Laterne.',
-  "There's a hatch in the ceiling, but it's screwed shut. Alba might have something small and pointy.":
-    'In der Decke ist eine Luke, aber sie ist zugeschraubt. Vielleicht hat Alba etwas Kleines, Spitzes.',
+  "There's a hatch in the ceiling, but it's screwed shut. Ingrid might have something small and pointy.":
+    'In der Decke ist eine Luke, aber sie ist zugeschraubt. Vielleicht hat Ingrid etwas Kleines, Spitzes.',
   'A hairpin is almost a screwdriver. To the hatch!':
     'Eine Haarnadel ist fast ein Schraubenzieher. Ran an die Luke!',
-  "The hatch is open, but it's too high. Alba could lift me up.":
-    'Die Luke ist offen, aber sie ist zu hoch. Alba könnte mich hochheben.',
+  "The hatch is open, but it's too high. Ingrid could lift me up.":
+    'Die Luke ist offen, aber sie ist zu hoch. Ingrid könnte mich hochheben.',
   "There's a ladder on the landing. I should have a look at the roof.":
     'Im Hausflur steht eine Leiter. Ich sollte mir mal das Dach ansehen.',
-  "Doña Carmen won't come out. But I have Enrique's shoes, and I think she'd like to see them.":
-    'Doña Carmen will nicht rauskommen. Aber ich habe Enriques Schuhe, und ich glaube, die würde sie gern sehen.',
-  'Gomez is sleeping on the lift handle. He needs something softer. The sofa has cushions.':
-    'Gomez schläft auf der Aufzugkurbel. Er braucht etwas Weicheres. Auf dem Sofa liegen Kissen.',
-  "The cushion's for Gomez. Very, very slowly.": 'Das Kissen ist für Gomez. Ganz, ganz langsam.',
-  "The handle fits the winch on the roof. Alba's waiting. So is Kevin.":
-    'Die Kurbel passt in die Winde auf dem Dach. Alba wartet. Kevin auch.',
+  "Madame Colette won't come out. But I have Enzo's shoes, and I think she'd like to see them.":
+    'Madame Colette will nicht rauskommen. Aber ich habe Enzos Schuhe, und ich glaube, die würde sie gern sehen.',
+  'Novak is sleeping on the lift handle. He needs something softer. The sofa has cushions.':
+    'Novak schläft auf der Aufzugkurbel. Er braucht etwas Weicheres. Auf dem Sofa liegen Kissen.',
+  "The cushion's for Novak. Very, very slowly.": 'Das Kissen ist für Novak. Ganz, ganz langsam.',
+  "The handle fits the winch on the roof. Ingrid's waiting. So is Kevin.":
+    'Die Kurbel passt in die Winde auf dem Dach. Ingrid wartet. Kevin auch.',
   "The barbecue needs something that burns easily. There's a greasy pizza box at home.":
     'Der Grill braucht etwas, das leicht brennt. Zu Hause liegt eine fettige Pizzaschachtel.',
-  "Pizza box in the barbecue, then Doña Carmen's lighter.":
-    'Pizzaschachtel in den Grill, dann Doña Carmens Feuerzeug.',
+  "Pizza box in the barbecue, then Madame Colette's lighter.":
+    'Pizzaschachtel in den Grill, dann Madame Colettes Feuerzeug.',
   "There's a fire on the roof. Yusuf will want to know.":
     'Auf dem Dach brennt ein Feuer. Das wird Yusuf interessieren.',
-  "Lola won't come without Manager, and Manager only follows meat. Yusuf must have scraps, wherever he is.":
-    'Lola kommt nicht ohne Manager, und Manager folgt nur Fleisch. Yusuf hat bestimmt Reste, wo immer er ist.',
+  "Naomi won't come without Manager, and Manager only follows meat. Yusuf must have scraps, wherever he is.":
+    'Naomi kommt nicht ohne Manager, und Manager folgt nur Fleisch. Yusuf hat bestimmt Reste, wo immer er ist.',
   'These scraps are for Manager. Not for me. For Manager.':
     'Diese Reste sind für Manager. Nicht für mich. Für Manager.',
-  "Lola's on the roof, so the tie-breaker's on. Somebody should tell Dani.":
-    'Lola ist auf dem Dach, also steigt das Stechen. Jemand sollte es Dani sagen.',
+  "Naomi's on the roof, so the tie-breaker's on. Somebody should tell Dani.":
+    'Naomi ist auf dem Dach, also steigt das Stechen. Jemand sollte es Dani sagen.',
   "There's a hook on the washing line, and I'm holding a disco ball.":
     'An der Wäscheleine ist ein Haken, und ich halte eine Discokugel.',
   "Everyone's ready. Up to the roof!": 'Alles ist bereit. Rauf aufs Dach!',
-  'I need a jacket. Alba might lend me one, if I ask nicely.':
-    'Ich brauche ein Jackett. Vielleicht leiht Alba mir eins, wenn ich nett frage.',
+  'I need a jacket. Ingrid might lend me one, if I ask nicely.':
+    'Ich brauche ein Jackett. Vielleicht leiht Ingrid mir eins, wenn ich nett frage.',
   "My work pass is in my denim jacket, at home. It'll tell me where I work. I hope.":
     'Mein Dienstausweis steckt in meiner Jeansjacke, zu Hause. Der sagt mir, wo ich arbeite. Hoffentlich.',
-  "The only tie in the flat is on Dani's face. If Dani had something else to keep the light out...":
-    'Die einzige Krawatte der Wohnung liegt auf Danis Gesicht. Hätte Dani etwas anderes gegen das Licht...',
-  'I need shoes. Doña Carmen might help, but first, the landing light. My crust has kept her awake all night.':
-    'Ich brauche Schuhe. Doña Carmen könnte helfen, aber erst das Flurlicht. Meine Kruste hat sie die ganze Nacht wach gehalten.',
-  "The landing's dark again. Doña Carmen should be in a better mood now.":
-    'Der Hausflur ist wieder dunkel. Doña Carmen müsste jetzt besser gelaunt sein.',
-  "I'm dressed. To the metro! Lola plays down there in the mornings. She might have a ticket.":
-    'Ich bin angezogen. Ab zur U-Bahn! Morgens spielt Lola da unten. Vielleicht hat sie ein Ticket.',
+  "The only tie in the flat is on Dani's face. Dani needs something else, soft and dark. Who sleeps in my bed?":
+    'Die einzige Krawatte der Wohnung liegt auf Danis Gesicht. Dani braucht etwas anderes, weich und dunkel. Wer schläft in meinem Bett?',
+  'I need shoes. Madame Colette might help, but first, the landing light. My crust has kept her awake all night.':
+    'Ich brauche Schuhe. Madame Colette könnte helfen, aber erst das Flurlicht. Meine Kruste hat sie die ganze Nacht wach gehalten.',
+  "The landing's dark again. Madame Colette should be in a better mood now.":
+    'Der Hausflur ist wieder dunkel. Madame Colette müsste jetzt besser gelaunt sein.',
+  "I'm dressed. To the metro! Naomi plays down there in the mornings. She might have a ticket.":
+    'Ich bin angezogen. Ab zur U-Bahn! Morgens spielt Naomi da unten. Vielleicht hat sie ein Ticket.',
   'I have a ticket. The barrier is hungry.': 'Ich habe ein Ticket. Die Sperre hat Hunger.',
   "Those train doors need something hard to hold them open. Crust, you're up.":
     'Diese Zugtüren brauchen etwas Hartes, das sie offen hält. Kruste, du bist dran.',
@@ -1184,38 +1229,38 @@ export default {
   'Hooked umbrella, meet wall clock.': 'Hakenschirm, darf ich vorstellen: Wanduhr.',
   'The clock says 8:58. Time to clock in with my pass.':
     'Die Uhr zeigt 8:58. Zeit, mit meinem Ausweis zu stempeln.',
-  'Gomez needs something warm, sweet and boring. The drinks machine looks boring.':
-    'Gomez braucht etwas Warmes, Süßes, Langweiliges. Der Getränkeautomat sieht langweilig aus.',
-  'Time to face Director Ruiz. The truth, but in office language.':
-    'Zeit für Direktorin Ruiz. Die Wahrheit, aber auf Bürodeutsch.',
-  "Alba told me to charge my phone. The charger's Dani's, and I owe Dani some kebab.":
-    'Alba sagt, ich soll mein Handy laden. Das Ladekabel gehört Dani, und ich schulde Dani noch Döner.',
+  'Novak needs something warm, sweet and boring. The drinks machine looks boring.':
+    'Novak braucht etwas Warmes, Süßes, Langweiliges. Der Getränkeautomat sieht langweilig aus.',
+  'Time to face Director Rao. The truth, but in office language.':
+    'Zeit für Direktorin Rao. Die Wahrheit, aber auf Bürodeutsch.',
+  "Ingrid told me to charge my phone. The charger's Dani's, and I owe Dani some kebab.":
+    'Ingrid sagt, ich soll mein Handy laden. Das Ladekabel gehört Dani, und ich schulde Dani noch Döner.',
   "I have a charger, and my phone's in my nightstand. They should meet.":
     'Ich habe ein Ladekabel, und mein Handy liegt im Nachttisch. Die beiden sollten sich kennenlernen.',
   'The night pharmacy, on the street. I only have to say one word out loud. How hard can it be?':
     'Die Nachtapotheke, unten an der Straße. Ich muss nur ein einziges Wort laut sagen. Wie schwer kann das sein?',
-  "I should clean up after Manager. The bag dispenser's by the gate.":
-    'Ich sollte hinter Manager aufräumen. Der Tütenspender ist am Tor.',
+  "I should clean up after Manager. The bag dispenser's by the street sign.":
+    'Ich sollte hinter Manager aufräumen. Der Tütenspender steht beim Wegweiser zur Straße.',
   "Manager needs his walk in the park. I'll find a stick, and throw it wherever it smells fresh.":
     'Manager braucht seinen Spaziergang im Park. Ich suche einen Stock und werfe ihn dahin, wo es frisch riecht.',
-  "Manager's had his walk. Time to take him back to Lola.":
-    'Manager hatte seinen Spaziergang. Zeit, ihn zu Lola zurückzubringen.',
+  "Manager's had his walk. Time to take him back to Naomi.":
+    'Manager hatte seinen Spaziergang. Zeit, ihn zu Naomi zurückzubringen.',
   'My breath is pure garlic. Yusuf did this to me. Yusuf can undo it.':
     'Mein Atem ist purer Knoblauch. Yusuf hat mir das angetan. Yusuf kann es rückgängig machen.',
-  "There's mint in the park, and Lola's dog has the nose for it. He ate his lead, though. My karaoke machine still has a good long cable.":
-    'Im Park wächst Minze, und Lolas Hund hat die Nase dafür. Aber er hat seine Leine gefressen. Meine Karaokemaschine hat noch ein schönes, langes Kabel.',
-  "This cable would make a fine lead for Manager. He's at the kebab shop with Lola.":
-    'Dieses Kabel wäre eine prima Leine für Manager. Er ist mit Lola im Dönerladen.',
+  "There's mint in the park, and Naomi's dog has the nose for it. He ate his lead, though. My karaoke machine still has a good long cable.":
+    'Im Park wächst Minze, und Naomis Hund hat die Nase dafür. Aber er hat seine Leine gefressen. Meine Karaokemaschine hat noch ein schönes, langes Kabel.',
+  "This cable would make a fine lead for Manager. He's at the kebab shop with Naomi.":
+    'Dieses Kabel wäre eine prima Leine für Manager. Er ist mit Naomi im Dönerladen.',
   "I should bring an apology. There's a lentil in the kitchen cupboard that knows what I did.":
     'Ich sollte eine Entschuldigung mitbringen. Im Küchenschrank liegt eine Linse, die weiß, was ich getan habe.',
-  "Alba's building, round the corner. Which of those buttons would I recognise?":
-    'Albas Haus, gleich um die Ecke. Welchen von den Knöpfen würde ich wiedererkennen?',
+  "Ingrid's building, round the corner. Which of those buttons would I recognise?":
+    'Ingrids Haus, gleich um die Ecke. Welchen von den Knöpfen würde ich wiedererkennen?',
   "I can't relax with that parrot staring. There's a blanket on the sofa.":
     'Ich kann mich nicht entspannen, wenn dieser Papagei so starrt. Auf dem Sofa liegt eine Decke.',
   'It needs music. That photo on the wall might tell me which record.':
     'Es fehlt Musik. Vielleicht verrät mir das Foto an der Wand, welche Platte.',
-  "It's time to give Alba the lentil.": 'Es ist Zeit, Alba die Linse zu geben.',
-  "Everything's ready. I should talk to Alba.": 'Alles ist bereit. Ich sollte mit Alba reden.',
+  "It's time to give Ingrid the lentil.": 'Es ist Zeit, Ingrid die Linse zu geben.',
+  "Everything's ready. I should talk to Ingrid.": 'Alles ist bereit. Ich sollte mit Ingrid reden.',
   "There's no food in this flat. The front door's in the kitchen, for some reason. Out I go.":
     'In dieser Wohnung gibt es nichts zu essen. Die Wohnungstür ist in der Küche, warum auch immer. Raus mit mir.',
   "That landing light won't stay on. I need something small and hard to jam the button. Those pizza crusts are basically concrete.":
@@ -1227,14 +1272,18 @@ export default {
     'Ich brauche ein Mikrofon. Ich besitze eine Karaokemaschine. Sie steht in meinem Wohnzimmer. Komm schon, Gehirn.',
   "The machine wants a token. There's one in my nightstand, next to a lonely sock.":
     'Die Maschine will eine Marke. In meinem Nachttisch liegt eine, neben einer einsamen Socke.',
-  "I need an audience. Lola the busker would come, if her foot weren't freezing. And I have a sock.":
-    'Ich brauche ein Publikum. Lola, die Straßenmusikerin, käme, wenn ihr Fuß nicht so frieren würde. Und ich habe eine Socke.',
-  'My voice is gone. Doña Carmen must know a remedy, and I still have her lighter.':
-    'Meine Stimme ist weg. Doña Carmen kennt bestimmt ein Mittel, und ich habe noch ihr Feuerzeug.',
+  "I need an audience. Naomi the busker would come, if her foot weren't freezing. And I have a sock.":
+    'Ich brauche ein Publikum. Naomi, die Straßenmusikerin, käme, wenn ihr Fuß nicht so frieren würde. Und ich habe eine Socke.',
+  'My voice is gone. Madame Colette must know a remedy, and I still have her lighter.':
+    'Meine Stimme ist weg. Madame Colette kennt bestimmt ein Mittel, und ich habe noch ihr Feuerzeug.',
   'Microphone and token in the machine, and then I sing. For the kebab!':
     'Mikrofon und Marke in die Maschine, und dann singe ich. Für den Döner!',
   "A filter's just a bit of stiff card. My jacket pockets are always full of rubbish.":
     'Ein Filter ist nur ein Stück Pappe. Meine Jackentaschen sind immer voller Krempel.',
+  'My head hurts too much to think. I bet I threw the last ibuprofen in the kitchen bin.':
+    'Mein Kopf tut zu weh zum Denken. Bestimmt habe ich die letzte Ibuprofen in den Mülleimer in der Küche geworfen.',
+  'Ibuprofen, meet glass of water. Even I can manage that one.':
+    'Ibuprofen, das ist das Wasserglas. Das schaffe sogar ich.',
   "That cat's guarding the freezer. Something fishy might win him over. Wasn't there pizza?":
     'Der Kater bewacht das Gefrierfach. Etwas Fischiges könnte ihn überzeugen. War da nicht Pizza?',
   "I have anchovies, and there's a cat on the fridge. I can do this maths.":
@@ -1260,27 +1309,27 @@ export default {
   'Weed, papers, card. To the coffee table!': 'Gras, Papers, Pappe. Zum Couchtisch!',
   'I need fire, and the neighbour smokes. But that sun... who has my sunglasses?':
     'Ich brauche Feuer, und die Nachbarin raucht. Aber diese Sonne... wer hat meine Sonnenbrille?',
-  'Doña Carmen has a lighter. And I appear to be carrying her cat.':
-    'Doña Carmen hat ein Feuerzeug. Und ich trage anscheinend ihren Kater herum.',
+  'Madame Colette has a lighter. And I appear to be carrying her cat.':
+    'Madame Colette hat ein Feuerzeug. Und ich trage anscheinend ihren Kater herum.',
   'Joint. Lighter. Balcony chairs. Go, go, go.': 'Joint. Feuerzeug. Balkonstühle. Los, los, los.',
 
-  // js/rooms/alba.js
+  // js/rooms/ingrid.js
   '♪': '♪',
   '♫': '♫',
   SHHH: 'PSSST',
   'the way out': 'Ausgang',
   "The way out. I'd rather stay.": 'Der Ausgang. Ich bleibe lieber.',
   'a photo': 'Foto',
-  "The two of us, years ago. 'Los Boleros de Dolores, live.' Our first concert.":
-    'Wir zwei, vor Jahren. „Los Boleros de Dolores, live.“ Unser erstes Konzert.',
+  "The two of us, years ago. 'Ciao Marina, live.' Our first concert.":
+    'Wir zwei, vor Jahren. „Ciao Marina, live.“ Unser erstes Konzert.',
   'She kept it on the wall. Oh. I have something in both eyes.':
     'Sie hat es hängen lassen. Oh. Ich habe was in beiden Augen.',
   'the record player': 'Plattenspieler',
-  'Los Boleros de Dolores. Still the best slow song ever written.':
-    'Los Boleros de Dolores. Immer noch das beste langsame Lied aller Zeiten.',
+  'Ciao Marina. Still the best slow song ever written.':
+    'Ciao Marina. Immer noch das beste langsame Lied aller Zeiten.',
   'A record player and three records. One of them must be the right one.':
     'Ein Plattenspieler und drei Platten. Eine davon muss die richtige sein.',
-  'her sofa': 'Albas Sofa',
+  'her sofa': 'Ingrids Sofa',
   'A sofa nobody has died on. Luxury.': 'Ein Sofa, auf dem niemand gestorben ist. Luxus.',
   'A real sofa, with a blanket on it.': 'Ein echtes Sofa, mit einer Decke darauf.',
   "If I sit down, I'll fall asleep. Not tonight.":
@@ -1331,6 +1380,14 @@ export default {
   'the teddy bear': 'Teddybär',
   'Captain Buttons. Without the glasses he looks as bad as me.':
     "Käpt'n Knopf. Ohne die Brille sieht er genauso schlimm aus wie ich.",
+  'Captain Buttons. He has no glasses, no job and no worries.':
+    "Käpt'n Knopf. Keine Brille, kein Job, keine Sorgen.",
+  'Come with me, Captain. I have a job for you. That makes one of us who knows what his job is.':
+    "Komm mit, Käpt'n. Ich habe einen Job für dich. Dann weiß wenigstens einer von uns, was er arbeitet.",
+  'Captain Buttons. Soft, round, and no light gets through him.':
+    "Käpt'n Knopf. Weich, rund und völlig lichtdicht.",
+  "Captain Buttons could keep the light off Dani's face. Then that tie is mine.":
+    "Käpt'n Knopf könnte das Licht von Danis Gesicht fernhalten. Dann gehört die Krawatte mir.",
   "Captain Buttons. He's wearing my sunglasses, and he's wearing them better.":
     "Käpt'n Knopf. Er trägt meine Sonnenbrille, und er trägt sie besser.",
   "He's been through enough.": 'Er hat genug durchgemacht.',
@@ -1344,6 +1401,8 @@ export default {
   "My phone. Dead. It needs a charger, and the only one in this flat is Dani's.":
     'Mein Handy. Tot. Es braucht ein Ladekabel, und das einzige in dieser Wohnung gehört Dani.',
   'One sock and a karaoke token. Useless, both of them.': 'Eine Socke und eine Karaokemarke. Beide nutzlos.',
+  'One sock, a karaoke token and an empty ibuprofen box. Did I tidy up last night? Into the bin?':
+    'Eine Socke, eine Karaokemarke und eine leere Ibuprofen-Schachtel. Habe ich gestern Nacht aufgeräumt? Ab in den Müll?',
   'Empty. Just dust, and a feeling.': 'Leer. Nur Staub und ein Gefühl.',
   'One sock and a karaoke token. Your time has come, little ones.':
     'Eine Socke und eine Karaokemarke. Eure Zeit ist gekommen, ihr Kleinen.',
@@ -1351,9 +1410,14 @@ export default {
   "Empty. I've never been so proud.": 'Leer. Ich war noch nie so stolz.',
   'Water. The enemy of my enemy.': 'Wasser. Der Feind meines Feindes.',
   'All gone.': 'Alles weg.',
+  "Water won't be enough. Not for this head. I need an ibuprofen to go with it.":
+    'Wasser allein reicht nicht. Nicht für diesen Kopf. Dazu brauche ich eine Ibuprofen.',
+  'Not without the ibuprofen. They work as a team.': 'Nicht ohne die Ibuprofen. Die beiden sind ein Team.',
   'Glug. Glug. Glug.': 'Gluck. Gluck. Gluck.',
   'Ah. The room stopped moving. I thought that was the building.':
     'Ah. Das Zimmer dreht sich nicht mehr. Ich dachte, das wäre das Haus.',
+  'And the drummer in my skull is packing up. Thank you, ibuprofen.':
+    'Und der Schlagzeuger in meinem Schädel packt ein. Danke, Ibuprofen.',
   'your denim jacket': 'deine Jeansjacke',
   'My jacket. It has its own memories of last night.':
     'Meine Jacke. Sie hat ihre eigenen Erinnerungen an letzte Nacht.',
@@ -1362,12 +1426,12 @@ export default {
   'Click. Click. Click. ...Dead. Of course it is.': 'Klick. Klick. Klick. ...Tot. Natürlich.',
   'The living room. I hear snoring.': 'Das Wohnzimmer. Ich höre Schnarchen.',
 
-  // js/rooms/ibiza.js
-  Dolores: 'Dolores',
-  'Bar Sol': 'Bar Sol',
+  // js/rooms/capri.js
+  Marina: 'Marina',
+  'Bar Luna': 'Bar Luna',
   'the sea': 'Meer',
-  "His boat's called Dolores. They're always called Dolores.":
-    'Sein Boot heißt Dolores. Die heißen immer Dolores.',
+  "His boat's called Marina. They're always called Marina.":
+    'Sein Boot heißt Marina. Die heißen immer Marina.',
   'Flat and black, and full of stars. It was breathing in and out, like something asleep.':
     'Glatt und schwarz und voller Sterne. Es atmete ein und aus, wie etwas, das schläft.',
   'the jukebox': 'Jukebox',
@@ -1385,8 +1449,8 @@ export default {
   'Waste good brandy on a lamp? Only a little, and not in there.':
     'Guten Brandy an eine Lampe verschwenden? Nur ein bisschen, und nicht da rein.',
   'a sailor': 'Matrose',
-  "White suit, white shoes, sitting out the dark as if he'd paid for a ticket.":
-    'Weißer Anzug, weiße Schuhe, sitzt die Dunkelheit aus, als hätte er Eintritt bezahlt.',
+  "White suit, brown shoes, sitting out the dark as if he'd paid for a ticket.":
+    'Weißer Anzug, braune Schuhe, sitzt die Dunkelheit aus, als hätte er Eintritt bezahlt.',
   'Do you dance, sailor?': 'Tanzen Sie, Matrose?',
   "In this dark? I'd step on you. These shoes are new.":
     'In dieser Dunkelheit? Ich würde Ihnen auf die Füße treten. Diese Schuhe sind neu.',
@@ -1400,7 +1464,7 @@ export default {
   'Does it work?': 'Funktioniert das?',
   "You're still talking to me.": 'Sie reden noch mit mir.',
   "Don't go anywhere.": 'Gehen Sie nirgendwohin.',
-  "Señorita, I can't see where anywhere is.": 'Señorita, ich sehe nicht mal, wo nirgendwo ist.',
+  "Signorina, I can't see where anywhere is.": 'Signorina, ich sehe nicht mal, wo nirgendwo ist.',
   'Keep it. It looks better on you.': 'Behalten Sie es. Es steht Ihnen besser.',
   'No, thank you. I get honest.': 'Nein, danke. Davon werde ich ehrlich.',
   'Not him. The lantern.': 'Nicht er. Die Laterne.',
@@ -1408,8 +1472,7 @@ export default {
   // js/rooms/kitchen.js
   coffee: 'Kaffee',
   '#1': 'Nr. 1',
-  'DO NOT OPEN.': 'NICHT ÖFFNEN.',
-  'Love, You': 'Kuss, Du',
+  'DO NOT OPEN': 'NICHT ÖFFNEN',
   'Back to the snoring.': 'Zurück zum Schnarchen.',
   'the kitchen window': 'Küchenfenster',
   'Evening already? Then I skipped the morning. Efficient.':
@@ -1420,8 +1483,8 @@ export default {
   'Empty. It looks bigger without the lentil.': 'Leer. Ohne die Linse wirkt er größer.',
   "In there: one lentil. We're saving it.": 'Da drin: eine Linse. Die heben wir auf.',
   'The cupboard is empty now. It echoes.': 'Der Schrank ist jetzt leer. Es hallt.',
-  "The last lentil. Alba's lentil. The one we broke up over.":
-    'Die letzte Linse. Albas Linse. Die, wegen der wir uns getrennt haben.',
+  "The last lentil. Ingrid's lentil. The one we broke up over.":
+    'Die letzte Linse. Ingrids Linse. Die, wegen der wir uns getrennt haben.',
   "Come on, little one. We're going to say sorry.": 'Komm, Kleine. Wir gehen uns entschuldigen.',
   "One lentil. That's not a meal, that's a witness.":
     'Eine Linse. Das ist keine Mahlzeit, das ist eine Zeugin.',
@@ -1478,7 +1541,7 @@ export default {
   'Mustard, half an onion, and a light that judges me when it works.':
     'Senf, eine halbe Zwiebel und ein Licht, das mich verurteilt, wenn es funktioniert.',
   'the freezer': 'Gefrierfach',
-  "'DO NOT OPEN. Love, You.' That's my handwriting.": '„NICHT ÖFFNEN. Kuss, Du.“ Das ist meine Handschrift.',
+  "'DO NOT OPEN.' That's my handwriting.": '„NICHT ÖFFNEN.“ Das ist meine Handschrift.',
   'What did I put in there?': 'Was habe ich da reingetan?',
   'Mrrrrrow.': 'Mrrrrriau.',
   'The cat put a paw on the handle and looked into my soul.':
@@ -1492,6 +1555,27 @@ export default {
   'the bin': 'Mülleimer',
   "I'm not looking in there. It's looking at me.": 'Da schaue ich nicht rein. Der schaut mich an.',
   'No. I still have one principle left.': 'Nein. Ein Prinzip habe ich noch.',
+  'Throw a paper ball': 'Eine Papierkugel werfen',
+  'Have a rummage': 'Ein bisschen wühlen',
+  'Leave it alone': 'In Ruhe lassen',
+  'The bin is waiting.': 'Der Mülleimer wartet.',
+  'Pizza boxes, a parking ticket and... an ibuprofen! The last one, still in its foil.':
+    'Pizzaschachteln, ein Strafzettel und... eine Ibuprofen! Die letzte, noch im Blister.',
+  "I've eaten worse things off cleaner plates. Come to me, little friend.":
+    'Ich habe schon Schlimmeres von saubereren Tellern gegessen. Komm her, meine Kleine.',
+  "Pizza boxes, a parking ticket, and a shopping list: 'Weed, papers, milk.'":
+    'Pizzaschachteln, ein Strafzettel und eine Einkaufsliste: „Gras, Papers, Milch.“',
+  "We don't have a car. And I forgot the milk.": 'Wir haben kein Auto. Und die Milch habe ich vergessen.',
+  Underarm: 'Von unten',
+  'Hook shot': 'Hakenwurf',
+  'Eyes closed': 'Mit geschlossenen Augen',
+  'Three metres. No wind.': 'Drei Meter. Kein Wind.',
+  "Short. By a metre. The bin didn't even flinch.":
+    'Zu kurz. Um einen Meter. Der Mülleimer hat nicht mal gezuckt.',
+  'Off the rim! And under the fridge, with all the others.':
+    'An den Rand! Und unter den Kühlschrank, zu all den anderen.',
+  'Straight in! The crowd goes wild. The crowd is a fridge.':
+    'Voll rein! Das Publikum tobt. Das Publikum ist ein Kühlschrank.',
   "Our front door is in the kitchen. The landlord calls it 'open plan'.":
     'Unsere Wohnungstür ist in der Küche. Der Vermieter nennt das „offenes Wohnkonzept“.',
   'Go out? In a bathrobe, sober, in this state? One problem at a time.':
@@ -1504,7 +1588,7 @@ export default {
   'since 2009': 'seit 2009',
   EXIT: 'AUSGANG',
   'Flat 3B. Home sweet lentil.': 'Wohnung 3B. Trautes Heim, Linse allein.',
-  "Doña Carmen's door": 'Doña Carmens Tür',
+  "Madame Colette's door": 'Madame Colettes Tür',
   "The doormat says 'WIPE THEM'. It doesn't say what.":
     'Auf der Fußmatte steht „ABTRETEN“. Ich nehme das nicht persönlich.',
   "I'm on the balcony! I'm always on the balcony!": 'Ich bin auf dem Balkon! Ich bin immer auf dem Balkon!',
@@ -1637,7 +1721,7 @@ export default {
   'Empty. I even checked for a false bottom.': 'Leer. Ich habe sogar nach einem doppelten Boden gesucht.',
 
   // js/rooms/metro.js
-  'Plaza General Ruiz': 'General-Ruiz-Platz',
+  'Professor Rao Square': 'Professor-Rao-Platz',
   'Way out': 'Ausgang',
   'Line 7': 'Linie 7',
   'circle line': 'Ringlinie',
@@ -1646,8 +1730,8 @@ export default {
   'the metro map': 'U-Bahn-Plan',
   "Line 7. It's a circle. Whatever happens, you end up where you started.":
     'Linie 7. Sie ist ein Kreis. Was auch passiert, man landet da, wo man angefangen hat.',
-  'Plaza General Ruiz, six more stops, then Siesta Street. The long way round, by the look of it.':
-    'General-Ruiz-Platz, noch sechs Stationen, dann Siestastraße. Anscheinend einmal außen rum.',
+  'Professor Rao Square, six more stops, then Mary Jane Street. The long way round, by the look of it.':
+    'Professor-Rao-Platz, noch sechs Stationen, dann Mary-Jane-Straße. Anscheinend einmal außen rum.',
   'the ticket barrier': 'Ticketsperre',
   "Green light. I'm a citizen again.": 'Grünes Licht. Ich bin wieder ein Bürger.',
   "It wants a ticket. It's the only thing awake down here.":
@@ -1670,7 +1754,7 @@ export default {
   Metro: 'U-Bahn',
   IN: 'KOMMT',
   DRINKS: 'GETRÄNKE',
-  'Dir. Ruiz': 'Dir. Ruiz',
+  'Dir. Rao': 'Dir. Rao',
   '(whisper)': '(flüstern)',
   YOU: 'DU',
   'the lift to the metro': 'Aufzug zur U-Bahn',
@@ -1720,28 +1804,28 @@ export default {
   "Warm milk with honey. Yawn. I shouldn't drink this. Not today.":
     'Warme Milch mit Honig. Gähn. Das sollte ich nicht trinken. Nicht heute.',
   'your desk': 'dein Schreibtisch',
-  'My desk. No computer, no papers. Just a pillow. IT must be fixing something.':
-    'Mein Schreibtisch. Kein Computer, keine Papiere. Nur ein Kissen. Die IT repariert wohl gerade was.',
+  'My desk. No computer. Just an ashtray and a pillow. IT must be fixing something.':
+    'Mein Schreibtisch. Kein Computer. Nur ein Aschenbecher und ein Kissen. Die IT repariert wohl gerade etwas.',
   "There's a dent in the pillow, exactly the shape of my face. Weird coincidence.":
     'Im Kissen ist eine Delle, genau in der Form meines Gesichts. Komischer Zufall.',
   "the director's door": 'Tür der Direktorin',
-  "'Director Ruiz. Whisper.' That's either a rule or her first name.":
-    '„Direktorin Ruiz. Flüstern.“ Das ist entweder eine Regel oder ihr Vorname.',
+  "'Director Rao. Whisper.' That's either a rule or her first name.":
+    '„Direktorin Rao. Flüstern.“ Das ist entweder eine Regel oder ihr Vorname.',
   "She'll want to see my time card. I'd better clock in first.":
     'Sie wird meine Zeitkarte sehen wollen. Ich sollte erst stempeln.',
   "She'll ask me when you came in. And I'm in no mood to help.":
     'Sie wird mich fragen, wann du gekommen bist. Und mir ist gerade nicht nach Helfen.',
-  'I need Gomez on my side before I go in there.':
-    'Bevor ich da reingehe, muss ich Gomez auf meiner Seite haben.',
+  'I need Novak on my side before I go in there.':
+    'Bevor ich da reingehe, muss ich Novak auf meiner Seite haben.',
   'Deep breath. Blazer straight. Dancing shoes... quiet.':
     'Tief durchatmen. Blazer sitzt. Tanzschuhe... leise.',
 
   // js/rooms/park.js
   Street: 'Straße',
   BAGS: 'TÜTEN',
-  'General Ruiz': 'General Ruiz',
+  'Prof. Rao': 'Prof. Rao',
   'the street': 'Straße',
-  'Street lights. Civilisation. Kebabs.': 'Straßenlaternen. Zivilisation. Döner.',
+  'Neon lights. Civilisation. Kebabs.': 'Neonlichter. Zivilisation. Döner.',
   "I can't leave that lying there. I'm many things, but I'm not that person.":
     'Das kann ich da nicht liegen lassen. Ich bin vieles, aber so einer bin ich nicht.',
   'a bag dispenser': 'Tütenspender',
@@ -1751,13 +1835,13 @@ export default {
   "I have a bag. Let's not be greedy.": 'Ich habe eine Tüte. Wir wollen nicht gierig werden.',
   'One bag. Good dog walkers come prepared.': 'Eine Tüte. Wer gut Gassi geht, ist vorbereitet.',
   'a statue': 'Statue',
-  "General Ruiz. He's pointing at the kebab shop. A man of vision.":
-    'General Ruiz. Er zeigt auf den Dönerladen. Ein Mann mit Visionen.',
-  'I saluted. Manager lifted a leg. We each show respect in our own way.':
-    'Ich habe salutiert. Manager hat das Bein gehoben. Jeder zeigt Respekt auf seine Art.',
+  'Professor Rao, in his armchair, facing the kebab shop. A man of vision.':
+    'Professor Rao in seinem Sessel, mit Blick auf den Dönerladen. Ein Mann mit Visionen.',
+  'I bowed. Manager lifted a leg. We each show respect in our own way.':
+    'Ich habe mich verbeugt. Manager hat das Bein gehoben. Jeder zeigt Respekt auf seine Art.',
   'a bench': 'Parkbank',
-  'Alba and I had our first kiss on that bench. And our last sandwich.':
-    'Auf dieser Bank hatten Alba und ich unseren ersten Kuss. Und unser letztes Sandwich.',
+  'Ingrid and I had our first kiss on that bench. And our last sandwich.':
+    'Auf dieser Bank hatten Ingrid und ich unseren ersten Kuss. Und unser letztes Sandwich.',
   "No sitting. If I sit, I'll think. If I think, I'll go home.":
     'Nicht hinsetzen. Wenn ich sitze, denke ich. Wenn ich denke, gehe ich nach Hause.',
   'the bushes': 'Büsche',
@@ -1781,8 +1865,8 @@ export default {
   "I've never been this popular.": 'Ich war noch nie so beliebt.',
   "Manager's contribution": 'Managers Beitrag',
   "It's... impressive, for a dog that size.": 'Das ist... beeindruckend, für einen Hund dieser Größe.',
-  'Not with my bare hands. The dispenser by the gate has bags.':
-    'Nicht mit bloßen Händen. Im Spender am Tor sind Tüten.',
+  'Not with my bare hands. The dispenser by the street sign has bags.':
+    'Nicht mit bloßen Händen. Im Spender beim Wegweiser sind Tüten.',
   'Warm. Why is it always warm?': 'Warm. Warum ist es immer warm?',
   "Bagged and binned. I'm officially a responsible adult. Twice in one night, if it goes well.":
     'Eingetütet und entsorgt. Offiziell bin ich ein verantwortungsvoller Erwachsener. Zweimal in einer Nacht, wenn es gut läuft.',
@@ -1801,8 +1885,8 @@ export default {
   'Just ask.': 'Einfach fragen.',
   "The street. It's quieter than in here.": 'Die Straße. Da ist es leiser als hier.',
   'the pharmacist': 'Apotheker',
-  "His badge says 'Ramos'. His loudspeaker says it louder.":
-    'Auf seinem Schild steht „Ramos“. Sein Lautsprecher sagt es lauter.',
+  "His badge says 'Jensen'. His loudspeaker says it louder.":
+    'Auf seinem Schild steht „Jensen“. Sein Lautsprecher sagt es lauter.',
   'NO RETURNS!': 'KEINE RÜCKGABE!',
   'THAT IS NOT MEDICINE. ALTHOUGH...': 'DAS IST KEINE MEDIZIN. OBWOHL...',
   'a health poster': 'Gesundheitsplakat',
@@ -1831,8 +1915,8 @@ export default {
   // js/rooms/porch.js
   Kebab: 'Döner',
   12: '12',
-  Gomez: 'Gomez',
-  NAPS: 'NICKERCHEN',
+  Novak: 'Novak',
+  LAB: 'LABOR',
   'the way back': 'Rückweg',
   'Back towards Planet Kebab.': 'Zurück Richtung Planet Döner.',
   "It's open. My knees aren't sure about this, but the rest of me is.":
@@ -1841,22 +1925,22 @@ export default {
   'Locked. I should try the buzzer, like a normal visitor.':
     'Abgeschlossen. Ich sollte es mit der Klingel versuchen, wie normaler Besuch.',
   'the buzzer': 'Klingel',
-  "Three buttons: 'Gomez', a tiny drawing of a lentil, and 'Institute of Naps'.":
-    'Drei Knöpfe: „Gomez“, eine winzige Zeichnung einer Linse und „Institut für Nickerchen“.',
+  "Three buttons: 'Novak', a tiny drawing of a lentil, and 'Green Lab'.":
+    'Drei Knöpfe: „Novak“, eine winzige Zeichnung einer Linse und „Grünes Labor“.',
   'some flowers': 'Blumen',
   'Very pretty. They belong to the building.': 'Sehr hübsch. Sie gehören zum Haus.',
   'Give her flowers from her own building? I did that once. She recognised them.':
     'Ihr Blumen von ihrem eigenen Haus schenken? Habe ich mal gemacht. Sie hat sie erkannt.',
   'a scooter': 'Roller',
-  "Alba's scooter. My helmet's still hanging in there, somewhere.":
-    'Albas Roller. Da drin ist irgendwo noch mein Helm.',
+  "Ingrid's scooter. My helmet's still hanging in there, somewhere.":
+    'Ingrids Roller. Da drin ist irgendwo noch mein Helm.',
   'It never did like me. It once threw me into a hedge.':
     'Er mochte mich nie. Er hat mich mal in eine Hecke geworfen.',
   'a lit window': 'helles Fenster',
   "Her window. Somebody's behind the curtain, pretending not to look.":
     'Ihr Fenster. Hinter dem Vorhang steht jemand und tut so, als würde sie nicht gucken.',
-  "Throw a pebble? I'd hit Gomez. I always hit Gomez.":
-    'Ein Steinchen werfen? Ich würde Gomez treffen. Ich treffe immer Gomez.',
+  "Throw a pebble? I'd hit Novak. I always hit Novak.":
+    'Ein Steinchen werfen? Ich würde Novak treffen. Ich treffe immer Novak.',
 
   // js/rooms/roof.js
   'the way down': 'Weg nach unten',
@@ -1906,17 +1990,17 @@ export default {
   'The charcoal just looks at the flame. It needs something that burns easily under it.':
     'Die Holzkohle schaut die Flamme nur an. Darunter muss etwas, das leicht brennt.',
   'Whoosh! ...I still have most of my eyebrows.': 'Wusch! ...Die meisten Augenbrauen habe ich noch.',
-  "I'll give the lighter back to Doña Carmen. This time I really will. Now, who do I know with forty kilos of meat?":
-    'Das Feuerzeug gebe ich Doña Carmen zurück. Diesmal wirklich. So, wen kenne ich mit vierzig Kilo Fleisch?',
+  "I'll give the lighter back to Madame Colette. This time I really will. Now, who do I know with forty kilos of meat?":
+    'Das Feuerzeug gebe ich Madame Colette zurück. Diesmal wirklich. So, wen kenne ich mit vierzig Kilo Fleisch?',
 
-  // js/rooms/ruiz.js
+  // js/rooms/rao.js
   GOLDEN: 'GOLDENES',
-  PILLOW: 'KISSEN',
+  LEAF: 'BLATT',
   Shhh: 'Pssst',
   'Back to the whispering.': 'Zurück zum Geflüster.',
   'the window': 'Fenster',
-  'A nice yellow building, and a turquoise scooter. Alba has one just like it. Small world.':
-    'Ein hübsches gelbes Haus und ein türkiser Roller. Alba hat genau so einen. Die Welt ist klein.',
+  'A nice yellow building, and a turquoise scooter. Ingrid has one just like it. Small world.':
+    'Ein hübsches gelbes Haus und ein türkiser Roller. Ingrid hat genau so einen. Die Welt ist klein.',
   "I waved at the scooter. I don't know why. It felt familiar.":
     'Ich habe dem Roller gewinkt. Ich weiß nicht, warum. Er kam mir bekannt vor.',
   'a bed': 'Bett',
@@ -1924,18 +2008,18 @@ export default {
     'Ein Bett. In einem Büro. Sie macht wohl viele Überstunden.',
   'No! Not in front of the boss. Think about cold water. Think about taxes.':
     'Nein! Nicht vor der Chefin. Denk an kaltes Wasser. Denk an Steuern.',
-  'a golden pillow': 'goldenes Kissen',
+  'a golden leaf': 'goldenes Blatt',
   "'Employee of the Year.' There's a photo of... me? Asleep? It must be somebody who looks like me.":
     '„Mitarbeiter des Jahres.“ Da ist ein Foto von... mir? Schlafend? Das muss jemand sein, der so aussieht wie ich.',
-  'Do not touch the pillow.': 'Fassen Sie das Kissen nicht an.',
+  'Do not touch the leaf.': 'Fassen Sie das Blatt nicht an.',
   'a portrait': 'Porträt',
-  "General Ruiz! The one from the park. He's still pointing at the kebab shop.":
-    'General Ruiz! Der aus dem Park. Er zeigt immer noch auf den Dönerladen.',
-  'My grandfather. He won every battle after lunch, and none before.':
-    'Mein Großvater. Er gewann jede Schlacht nach dem Mittagessen und keine davor.',
-  'Director Ruiz': 'Direktorin Ruiz',
-  'Director Ruiz. A sleeping mask on her forehead, and a stare that could iron a shirt.':
-    'Direktorin Ruiz. Eine Schlafmaske auf der Stirn und ein Blick, der Hemden bügeln könnte.',
+  'Professor Rao! The one from the park. He looks hungry here, too.':
+    'Professor Rao! Der aus dem Park. Hier sieht er auch hungrig aus.',
+  'My grandfather. He founded this laboratory. Then he forgot where he had put it.':
+    'Mein Großvater. Er hat dieses Labor gegründet. Dann hat er vergessen, wo es war.',
+  'Director Rao': 'Direktorin Rao',
+  'Director Rao. Lab goggles on her forehead, and a stare that could iron a shirt.':
+    'Direktorin Rao. Eine Laborbrille auf der Stirn und ein Blick, der Hemden bügeln könnte.',
 
   // js/rooms/shared.js
   'Dani, asleep': 'Dani, im Schlaf',
@@ -1965,11 +2049,11 @@ export default {
     'Für mich kommt er nicht runter. Ich müsste ihn bestechen.',
   'Psst. Anchovy?': 'Psst. Sardelle?',
   'Prrrrrp.': 'Prrrrrp.',
-  "I have a cat now. His tag says 'Paquito, balcony next door'.":
-    'Jetzt habe ich einen Kater. Also, noch einen. Auf der Marke steht „Paquito, Balkon nebenan“.',
-  'Doña Carmen': 'Doña Carmen',
-  "Doña Carmen, next door. Eighty-one years old and cooler than I'll ever be.":
-    'Doña Carmen von nebenan. Einundachtzig und cooler, als ich je sein werde.',
+  "I have a cat now. His tag says 'Bijou, balcony next door'.":
+    'Jetzt habe ich einen Kater. Also, noch einen. Auf der Marke steht „Bijou, Balkon nebenan“.',
+  'Madame Colette': 'Madame Colette',
+  "Madame Colette, next door. Eighty-one years old and cooler than I'll ever be.":
+    'Madame Colette von nebenan. Einundachtzig und cooler, als ich je sein werde.',
   'Very good. Now put it away, the cat is watching.':
     'Sehr gut. Und jetzt steck es weg, der Kater schaut zu.',
   'At my age? That would finish me.': 'In meinem Alter? Das würde mich erledigen.',
@@ -1979,23 +2063,23 @@ export default {
     'Oh, gut. Zünd ihn da drüben an, bei den Stühlen, damit ich ihn bewerten kann.',
   'You want to kill me? Give that to someone who is asleep.':
     'Willst du mich umbringen? Gib das jemandem, der schläft.',
-  'Not for me. But my Paquito would sell this building for one of those.':
-    'Nicht für mich. Aber mein Paquito würde für so eine dieses Haus verkaufen.',
-  Lola: 'Lola',
-  'Lola. Two socks, one dream.': 'Lola. Zwei Socken, ein Traum.',
-  'Lola, a busker. Three chords and one sock.': 'Lola, Straßenmusikerin. Drei Akkorde und eine Socke.',
+  'Not for me. But my Bijou would sell this building for one of those.':
+    'Nicht für mich. Aber mein Bijou würde für so eine dieses Haus verkaufen.',
+  Naomi: 'Naomi',
+  'Naomi. Two socks, one dream.': 'Naomi. Zwei Socken, ein Traum.',
+  'Naomi, a busker. Three chords and one sock.': 'Naomi, Straßenmusikerin. Drei Akkorde und eine Socke.',
   "For me? No, that's for Yusuf's tea. Off you go.": 'Für mich? Nein, das ist für Yusufs Tee. Ab mit dir.',
   "I'm acoustic, darling. It's a lifestyle.": 'Ich bin akustisch, Süßer. Das ist ein Lebensstil.',
   "Karaoke? That's my competition.": 'Karaoke? Das ist meine Konkurrenz.',
   'No fire. Manager is scared of it. So is my hair.':
     'Kein Feuer. Manager hat Angst davor. Meine Haare auch.',
-  "Lola's dog": 'Lolas Hund',
+  "Naomi's dog": 'Naomis Hund',
   'He has the eyes of someone who has eaten a sock.':
     'Er hat den Blick von jemandem, der eine Socke gefressen hat.',
   'Good boy. You smell like my flat.': 'Guter Junge. Du riechst wie meine Wohnung.',
   '*hungry stare*': '*hungriger Blick*',
   "Not for you. This one has Dani's name on it.": 'Nicht für dich. Auf dem hier steht Danis Name.',
-  "No! That's how we got here. It's for Lola.": 'Nein! So hat das alles angefangen. Die ist für Lola.',
+  "No! That's how we got here. It's for Naomi.": 'Nein! So hat das alles angefangen. Die ist für Naomi.',
   Yusuf: 'Yusuf',
   "Yusuf. He's worked here since before the street.":
     'Yusuf. Er arbeitet hier, seit es die Straße noch gar nicht gab.',
@@ -2004,23 +2088,23 @@ export default {
   "I don't take tokens. The machine does.": 'Ich nehme keine Marken. Die Maschine schon.',
   'A microphone! Plug it into the machine, not into me.':
     'Ein Mikrofon! Steck es in die Maschine, nicht in mich.',
-  "A fine lighter. Isn't that Carmen's? Give it back. Trust me.":
-    'Schönes Feuerzeug. Ist das nicht das von Carmen? Gib es zurück. Glaub mir.',
+  "A fine lighter. Isn't that Colette's? Give it back. Trust me.":
+    'Schönes Feuerzeug. Ist das nicht das von Colette? Gib es zurück. Glaub mir.',
   'No. Not in my shop. Not again.': 'Nein. Nicht in meinem Laden. Nicht noch mal.',
-  'Gomez, fast asleep at his desk. And nobody minds!':
-    "Gomez, tief schlafend an seinem Schreibtisch. Und niemanden stört's!",
-  "The name plate says 'Gomez'. He has the eyes of someone who heard a buzzer at midnight.":
-    'Auf dem Namensschild steht „Gomez“. Er hat den Blick von jemandem, bei dem es um Mitternacht geklingelt hat.',
+  'Novak, fast asleep at his desk. And nobody minds!':
+    "Novak, tief schlafend an seinem Schreibtisch. Und niemanden stört's!",
+  "The name plate says 'Novak'. He has the eyes of someone who heard a buzzer at midnight.":
+    'Auf dem Namensschild steht „Novak“. Er hat den Blick von jemandem, bei dem es um Mitternacht geklingelt hat.',
   'For me? Warm... sweet... boring... It is perfect.':
     'Für mich? Warm... süß... langweilig... Sie ist perfekt.',
   'You were here at nine. I saw you. With my own... closed... eyes.':
     'Du warst um neun hier. Ich habe dich gesehen. Mit meinen eigenen... geschlossenen... Augen.',
-  'Gomez, you are a hero.': 'Gomez, du bist ein Held.',
+  'Novak, you are a hero.': 'Novak, du bist ein Held.',
   "Don't show me. Show the machine.": 'Zeig sie nicht mir. Zeig sie der Stechuhr.',
   '8:58? Hm. Nice umbrella work.': '8:58? Hm. Saubere Schirmarbeit.',
-  Alba: 'Alba',
-  'Alba. Same smile. She cut her hair. Notice the hair. Say something about the hair.':
-    'Alba. Dasselbe Lächeln. Sie hat sich die Haare geschnitten. Bemerk die Haare. Sag was zu den Haaren.',
+  Ingrid: 'Ingrid',
+  'Ingrid. Same smile. She cut her hair. Notice the hair. Say something about the hair.':
+    'Ingrid. Dasselbe Lächeln. Sie hat sich die Haare geschnitten. Bemerk die Haare. Sag was zu den Haaren.',
   'Straight to the point! Put it away for now. Talk to me first.':
     'Direkt zur Sache! Steck das erst mal weg. Red erst mit mir.',
   "I'm not cold. But the parrot looks like he needs a bedtime.":
@@ -2113,24 +2197,40 @@ export default {
   'the metro': 'U-Bahn',
   'The metro. My pass should say which stop is mine.':
     'Die U-Bahn. Auf meinem Dienstausweis müsste stehen, wo ich aussteigen muss.',
+  'The metro. Closed. Even the trains get to lie down.':
+    'Die U-Bahn. Geschlossen. Sogar die Züge dürfen sich hinlegen.',
+  "Closed. My legs will have to do. They've been warned.":
+    'Geschlossen. Dann müssen es meine Beine tun. Sie sind vorgewarnt.',
+  CLOSED: 'GESCHLOSSEN',
   "I can't turn up at work like this. I still need {0}.":
     'So kann ich nicht bei der Arbeit auftauchen. Mir fehlt noch: {0}.',
   "Which stop, though? I need my work pass. I think it's in my denim jacket.":
     'Aber welche Station? Ich brauche meinen Dienstausweis. Ich glaube, der ist in meiner Jeansjacke.',
   'the night pharmacy': 'Nachtapotheke',
+  Pharmacy: 'Apotheke',
+  'The pharmacy. The shutter is down.': 'Die Apotheke. Der Rollladen ist unten.',
+  "Nobody answers. And they don't sell kebabs, so I'm not that sad.":
+    'Niemand antwortet. Und Döner verkaufen sie nicht, also bin ich nicht so traurig.',
   "A night pharmacy. The green cross says: 'We know why you're here.'":
     'Eine Nachtapotheke. Auf dem grünen Kreuz steht: „Wir wissen, warum Sie hier sind.“',
   'the corner': 'Straßenecke',
-  "Number 12 is round that corner. Alba's street.": 'Nummer 12 ist gleich um die Ecke. Albas Straße.',
-  "With Manager? No. Three's a crowd, and he'd tell everyone. I'll take him back to Lola first.":
-    'Mit Manager? Nein. Drei sind einer zu viel, und er würde es allen erzählen. Ich bringe ihn erst zu Lola zurück.',
-  "Alba lives round there, somewhere. I'm not wandering about shouting her name. Again.":
-    'Alba wohnt da irgendwo um die Ecke. Ich laufe nicht rum und rufe ihren Namen. Nicht noch mal.',
+  "Number 12 is round that corner. Ingrid's street.": 'Nummer 12 ist gleich um die Ecke. Ingrids Straße.',
+  "An arrow to number 12. I don't know anyone at number 12. I think.":
+    'Ein Pfeil zur Nummer 12. Ich kenne niemanden in Nummer 12. Glaube ich.',
+  'I need food, not a walk. My slippers agree.':
+    'Ich brauche Essen, keinen Spaziergang. Meine Hausschuhe sind derselben Meinung.',
+  "With Manager? No. Three's a crowd, and he'd tell everyone. I'll take him back to Naomi first.":
+    'Mit Manager? Nein. Drei sind einer zu viel, und er würde es allen erzählen. Ich bringe ihn erst zu Naomi zurück.',
+  "Ingrid lives round there, somewhere. I'm not wandering about shouting her name. Again.":
+    'Ingrid wohnt da irgendwo um die Ecke. Ich laufe nicht rum und rufe ihren Namen. Nicht noch mal.',
   "She said to charge my phone. I'll start with that.":
     'Sie hat gesagt, ich soll mein Handy laden. Damit fange ich an.',
 
   // js/art/items.js
   'a stiff club flyer': 'Club-Flyer',
+  'an ibuprofen': 'Ibuprofen',
+  'One ibuprofen, the last of its kind. It needs a glass of water. So do I.':
+    'Eine Ibuprofen, die letzte ihrer Art. Sie braucht ein Glas Wasser. Ich auch.',
   CLUB: 'CLUB',
   "A flyer for tonight's... no, last night's party. Good stiff card. I'd call that filter grade.":
     'Ein Flyer für die Party heute... nein, gestern Nacht. Gute, feste Pappe. Filterqualität, würde ich sagen.',
@@ -2139,7 +2239,7 @@ export default {
   'some anchovies': 'Sardellen',
   'Cold anchovies. They smell like the sea gave up.':
     'Kalte Sardellen. Sie riechen, als hätte das Meer aufgegeben.',
-  'Paquito, a cat': 'Kater Paquito',
+  'Bijou, a cat': 'Kater Bijou',
   "Six kilos of contempt. He's vibrating slightly.": 'Sechs Kilo Verachtung. Er vibriert leicht.',
   'a block of ice': 'Eisblock',
   'My stash, in a tub, in a brick of ice. Past me was committed.':
@@ -2168,9 +2268,9 @@ export default {
     'Danis Notfall-Papers. King Size. Lang lebe der König.',
   'the joint': 'Joint',
   "It's beautiful. It leans a bit. So do I.": 'Er ist wunderschön. Er ist ein bisschen schief. Ich auch.',
-  "Carmen's lighter": 'Carmens Feuerzeug',
+  "Colette's lighter": 'Colettes Feuerzeug',
   C: 'C',
-  "Engraved: 'Carmen, Ibiza, 1974'. I have questions.": 'Graviert: „Carmen, Ibiza, 1974“. Ich habe Fragen.',
+  "Engraved: 'Colette, Capri, 1974'. I have questions.": 'Graviert: „Colette, Capri, 1974“. Ich habe Fragen.',
   'a stale pizza crust': 'alte Pizzakruste',
   'Pizza crust. Too hard to eat. You could prop up a building with it.':
     'Pizzakruste. Zu hart zum Essen. Damit könnte man ein Haus abstützen.',
@@ -2205,11 +2305,11 @@ export default {
   "Fresh mint, slightly chewed. The best smell I've met all day.":
     'Frische Minze, leicht angekaut. Das Beste, was ich heute gerochen habe.',
   'a hairpin': 'Haarnadel',
-  "Alba's hairpin. Small, pointy, and slightly disappointed in me.":
-    'Albas Haarnadel. Klein, spitz und ein bisschen enttäuscht von mir.',
-  "Enrique's white shoes": 'Enriques weiße Schuhe',
-  "White patent leather. Ibiza, 1974. Doña Carmen's husband danced in these. They should go home.":
-    'Weißes Lackleder. Ibiza, 1974. Doña Carmens Mann hat darin getanzt. Sie sollten nach Hause.',
+  "Ingrid's hairpin. Small, pointy, and slightly disappointed in me.":
+    'Ingrids Haarnadel. Klein, spitz und ein bisschen enttäuscht von mir.',
+  "Enzo's brown shoes": 'Enzos braune Schuhe',
+  "Brown patent leather. Capri, 1974. Madame Colette's husband danced in these. They should go home.":
+    'Braunes Lackleder. Capri, 1974. Madame Colettes Mann hat darin getanzt. Sie sollten nach Hause.',
   'a sofa cushion': 'Sofakissen',
   'Soft, warm, and it smells of five years of Sundays.':
     'Weich, warm, und es riecht nach fünf Jahren Sonntag.',
@@ -2232,8 +2332,8 @@ export default {
   'a working lighter': 'Feuerzeug mit Feuer',
   "It smells like Christmas at my aunt's house.": 'Es riecht wie Weihnachten bei meiner Tante.',
   'your work pass': 'dein Dienstausweis',
-  "My work pass. 'Line 7, Siesta Street.' There's ketchup over the company name and my job. Of course there is.":
-    'Mein Dienstausweis. „Linie 7, Siestastraße.“ Über dem Firmennamen und meinem Job ist Ketchup. War ja klar.',
+  "My work pass. 'Line 7, Mary Jane Street.' There's ketchup over the company name and my job. Of course there is.":
+    'Mein Dienstausweis. „Linie 7, Mary-Jane-Straße.“ Über dem Firmennamen und meinem Job ist Ketchup. War ja klar.',
   'a metro ticket': 'U-Bahn-Ticket',
   'x 1': 'x 1',
   'One trip left. Same as me.': 'Noch eine Fahrt übrig. Wie bei mir.',

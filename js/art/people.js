@@ -1,7 +1,7 @@
 // The cast.
 import { kebab } from './scenery.js';
 import { E, L, P, R, mouth } from './shapes.js';
-import { S } from '../engine/state.js';
+import { S, in4, in5 } from '../engine/state.js';
 
 // who: the name used by say(), which moves the mouth, head and arms. Parts: aa and ab arms, b body, hd head, ey eyes, hold what the hand carries.
 const person = o => `<g class="p ${o.cls || ''}" data-who="${o.who}" style="--d:-${
@@ -57,9 +57,10 @@ export const hero = (view = person) =>
     ? young(view)
     : view({
         who: 'me',
+        awake: in4() || in5(), // smiling, eyes open, from the morning after on
         skin: '#e9b28a',
         legs: '#7ea0c4',
-        feet: S.f.shoes ? '#fff' : '#e9d9a8',
+        feet: S.f.shoes ? '#7a4524' : '#e9d9a8',
         top: S.f.blazer ? '#33405e' : '#c4492f',
         shirt: '#f6ead0',
         shades: S.f.shades,
@@ -179,9 +180,9 @@ export const dani = () =>
       E(29, -226, 8, 12, '#251418'),
   });
 
-export const lola = () =>
+export const naomi = () =>
   person({
-    who: 'lola',
+    who: 'naomi',
     skin: '#d79a70',
     legs: '#4a5a3f',
     feet: '#7a3f22',
@@ -216,9 +217,9 @@ export const yusuf = () =>
     face: P('M-14-200q8-10 16-4q8-6 16 4q-8 5-16 0q-8 5-16 0z', '#2a1a12'),
   });
 
-export const alba = () =>
+export const ingrid = () =>
   person({
-    who: 'alba',
+    who: 'ingrid',
     skin: '#dfa27c',
     legs: '#33405e',
     feet: '#d9533a',
@@ -234,9 +235,9 @@ export const alba = () =>
       E(30, -190, 3, 5, '#ffc94d'),
   });
 
-export const ramos = () =>
+export const jensen = () =>
   person({
-    who: 'ramos',
+    who: 'jensen',
     skin: '#f0c6a2',
     legs: '#555',
     feet: '#222',
@@ -249,10 +250,10 @@ export const ramos = () =>
       L('M-19-218a9 9 0 1 0 18 0a9 9 0 1 0-18 0M4-218a9 9 0 1 0 18 0a9 9 0 1 0-18 0M-1-219h5', '#333', 2.5),
   });
 
-export const gomez = () =>
+export const novak = () =>
   person({
-    who: 'gomez',
-    cls: S.f.gomez ? 'shut' : '',
+    who: 'novak',
+    cls: S.f.novak ? 'shut' : '',
     skin: '#d99f78',
     legs: '#444',
     feet: '#222',
@@ -262,9 +263,9 @@ export const gomez = () =>
     hair: P('M-28-218q-2-22 8-28q4 10 20 8t20-8q10 8 8 28l-5-10q-22-8-46 0z', '#2a211c'),
   });
 
-export const ruiz = () =>
+export const rao = () =>
   person({
-    who: 'ruiz',
+    who: 'rao',
     skin: '#c99068',
     legs: '#333',
     feet: '#222',
@@ -277,13 +278,15 @@ export const ruiz = () =>
         '#cfc6c0'
       ) +
       E(0, -264, 15, 12, '#cfc6c0') +
-      P('M-28-240q28-12 56 0l-2 13q-10 6-22 0h-8q-12 6-22 0z', '#4aa3b5') +
-      L('M-19-234q6 5 12 0M7-234q6 5 12 0', '#1f4f5a', 2.5),
+      L('M-29-233H29', '#1f4f5a', 5) +
+      E(-12, -234, 10, 8, '#dff5f5', 'stroke="#4aa3b5" stroke-width="4"') +
+      E(12, -234, 10, 8, '#dff5f5', 'stroke="#4aa3b5" stroke-width="4"'),
   });
 
-export const carmen = () =>
+export const colette = hold =>
   person({
-    who: 'carmen',
+    who: 'colette',
+    hold,
     skin: '#f3c9a4',
     legs: '#f3c9a4',
     feet: '#c4263e',
@@ -327,12 +330,12 @@ const young = (view = person) =>
       E(-6, -202, 3, 4, '#ffc94d'),
   });
 
-export const enrique = () =>
+export const enzo = () =>
   person({
-    who: 'enrique',
+    who: 'enzo',
     skin: '#b97a52',
     legs: '#f4efe2',
-    feet: '#fff',
+    feet: '#7a4524',
     top: '#f4efe2',
     shirt: '#3f6fa8',
     awake: true,

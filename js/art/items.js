@@ -1,6 +1,6 @@
 // Everything that fits in your pockets: [name, drawing, what you say when you look at it].
-import { cat } from './animals.js';
-import { ball, kebab, kettle } from './scenery.js';
+import { cat, teddy } from './animals.js';
+import { ball, kebab, kettle, microphone } from './scenery.js';
 import { E, L, P, R, T } from './shapes.js';
 
 const paper = (c, t) =>
@@ -19,6 +19,15 @@ export const ITEMS = {
     paper('#7d2a8a', 'CLUB'),
     "A flyer for tonight's... no, last night's party. Good stiff card. I'd call that filter grade.",
   ],
+  pill: [
+    'an ibuprofen',
+    `<g transform="rotate(-28)">${R(-18, -9, 36, 18, '#fff', 'rx="9"')}${P('M0-9h9a9 9 0 0 1 0 18H0z', '#d9402f')}${L(
+      'M-11-4h6',
+      '#dff3ea',
+      3
+    )}</g>`,
+    'One ibuprofen, the last of its kind. It needs a glass of water. So do I.',
+  ],
   dead: [
     'a dead lighter',
     R(-8, -8, 16, 26, '#3a7bd0', 'rx="3"') + R(-7, -16, 14, 8, '#999'),
@@ -30,7 +39,7 @@ export const ITEMS = {
     'Cold anchovies. They smell like the sea gave up.',
   ],
   cat: [
-    'Paquito, a cat',
+    'Bijou, a cat',
     `<g transform="translate(-2 16) scale(.42)">${cat(0, 0)}</g>`,
     "Six kilos of contempt. He's vibrating slightly.",
   ],
@@ -84,11 +93,11 @@ export const ITEMS = {
     "It's beautiful. It leans a bit. So do I.",
   ],
   lighter: [
-    "Carmen's lighter",
+    "Colette's lighter",
     R(-10, -6, 20, 24, '#d4a53a', 'rx="2"') +
       R(-10, -16, 20, 9, '#b9882a', 'rx="2"') +
       T(0, 11, 12, '#6b3a20', 'C'),
-    "Engraved: 'Carmen, Ibiza, 1974'. I have questions.",
+    "Engraved: 'Colette, Capri, 1974'. I have questions.",
   ],
   crust: [
     'a stale pizza crust',
@@ -109,7 +118,7 @@ export const ITEMS = {
   ],
   mic: [
     'a microphone',
-    L('M-12 14L4-4', '#555', 9) + E(9, -10, 10, 10, '#8a959c') + L('M3-14l12 10M8-19l10 12', '#5a656c', 2),
+    microphone(-15, 18, 40, 0.85),
     'My own microphone. It smells of last night.',
   ],
   half: [
@@ -173,13 +182,18 @@ export const ITEMS = {
   pin: [
     'a hairpin',
     L('M-14 14L10-12q8-6 8 2L-8 17', '#ffc94d', 4),
-    "Alba's hairpin. Small, pointy, and slightly disappointed in me.",
+    "Ingrid's hairpin. Small, pointy, and slightly disappointed in me.",
+  ],
+  teddy: [
+    'the teddy bear',
+    `<g transform="scale(.46)">${teddy()}</g>`,
+    'Captain Buttons. Soft, round, and no light gets through him.',
   ],
   shoes: [
-    "Enrique's white shoes",
-    P('M-20 2q0-10 8-10l6 8 14 4q8 2 6 8h-34z', '#fff', 'stroke="#6a5a72" stroke-width="2"') +
-      P('M-8 14q0-8 6-8l6 6 12 3q7 2 5 7H-8z', '#e6e0ee', 'stroke="#6a5a72" stroke-width="2"'),
-    "White patent leather. Ibiza, 1974. Doña Carmen's husband danced in these. They should go home.",
+    "Enzo's brown shoes",
+    P('M-20 2q0-10 8-10l6 8 14 4q8 2 6 8h-34z', '#7a4524', 'stroke="#3a1d10" stroke-width="2"') +
+      P('M-8 14q0-8 6-8l6 6 12 3q7 2 5 7H-8z', '#96592f', 'stroke="#3a1d10" stroke-width="2"'),
+    "Brown patent leather. Capri, 1974. Madame Colette's husband danced in these. They should go home.",
   ],
   cushion: [
     'a sofa cushion',
@@ -229,7 +243,7 @@ export const ITEMS = {
       L('M3-4h10M3 2h10', '#888', 3) +
       E(6, 8, 8, 4, '#d9402f') +
       R(-5, -20, 10, 8, '#1f4f8a'),
-    "My work pass. 'Line 7, Siesta Street.' There's ketchup over the company name and my job. Of course there is.",
+    "My work pass. 'Line 7, Mary Jane Street.' There's ketchup over the company name and my job. Of course there is.",
   ],
   ticket: [
     'a metro ticket',

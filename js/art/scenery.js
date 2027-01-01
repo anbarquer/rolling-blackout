@@ -32,6 +32,18 @@ export const kebab = (x, y, k = 1) =>
     '#8a4a24'
   )}${L('M-12-14q5-6 9 0q5-7 10 0', '#7fb04f', 4)}${E(6, -16, 4, 4, '#d9402f')}</g>`;
 
+// Stands on the end of its handle, leaning a degrees.
+export const microphone = (x, y, a = 0, k = 1) =>
+  `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${P('M-4 0L-7-32h14L4 0z', '#2b2735')}${L(
+    'M-2-3L-4-29',
+    '#5a5470',
+    2
+  )}${R(-2, -24, 5, 8, '#d9402f', 'rx="2"')}${E(0, -45, 11, 12, '#aeb9be')}${L(
+    'M-9-51l15 15M-4-56l14 14M9-51l-15 15M4-56l-14 14',
+    '#6b777d',
+    1.5
+  )}${E(-4, -50, 3, 4, '#fff9')}${R(-9, -37, 18, 6, '#e3e8ea', 'rx="2"')}</g>`;
+
 export const scatter = n => {
   const v = Math.abs(Math.sin(n * 12.9898) * 43758.5453);
   return v - Math.floor(v);

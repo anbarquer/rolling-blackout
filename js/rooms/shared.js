@@ -4,10 +4,10 @@ import { me, talk } from '../engine/dialogue.js';
 import { drop, take } from '../engine/inventory.js';
 import { draw } from '../engine/stage.js';
 import { S, since2 } from '../engine/state.js';
-import { askCarmen, askDani, giveCat } from '../story/chapter1.js';
-import { askLola, askYusuf, giveHalf, giveLighter, giveSock } from '../story/chapter2.js';
-import { askAlba, giveLentil, giveMint, leash } from '../story/chapter3.js';
-import { askGomez } from '../story/chapter4.js';
+import { askColette, askDani, giveCat } from '../story/chapter1.js';
+import { askNaomi, askYusuf, giveHalf, giveLighter, giveSock } from '../story/chapter2.js';
+import { askIngrid, giveLentil, giveMint, leash } from '../story/chapter3.js';
+import { askNovak } from '../story/chapter4.js';
 
 export const things = {
   dani: {
@@ -71,53 +71,53 @@ export const things = {
           'cat',
           'Prrrrrp.',
           'me',
-          "I have a cat now. His tag says 'Paquito, balcony next door'."
+          "I have a cat now. His tag says 'Bijou, balcony next door'."
         );
       },
     },
   },
 
-  carmen: {
-    n: 'Doña Carmen',
+  colette: {
+    n: 'Madame Colette',
     x: 610,
-    look: "Doña Carmen, next door. Eighty-one years old and cooler than I'll ever be.",
-    use: askCarmen,
+    look: "Madame Colette, next door. Eighty-one years old and cooler than I'll ever be.",
+    use: askColette,
     on: {
-      condom: () => talk('carmen', 'Very good. Now put it away, the cat is watching.'),
-      half: () => talk('carmen', 'At my age? That would finish me.'),
+      condom: () => talk('colette', 'Very good. Now put it away, the cat is watching.'),
+      half: () => talk('colette', 'At my age? That would finish me.'),
       cat: giveCat,
-      lighter: () => (since2() ? giveLighter() : talk('carmen', 'Back already? Use it first, my love.')),
-      dead: () => talk('carmen', 'That is dead, my love. Bury it.'),
-      joint: () => talk('carmen', 'Oh, good. Light it over there, by the chairs, so I can judge it.'),
-      coffee: () => talk('carmen', 'You want to kill me? Give that to someone who is asleep.'),
-      fish: () => talk('carmen', 'Not for me. But my Paquito would sell this building for one of those.'),
+      lighter: () => (since2() ? giveLighter() : talk('colette', 'Back already? Use it first, my love.')),
+      dead: () => talk('colette', 'That is dead, my love. Bury it.'),
+      joint: () => talk('colette', 'Oh, good. Light it over there, by the chairs, so I can judge it.'),
+      coffee: () => talk('colette', 'You want to kill me? Give that to someone who is asleep.'),
+      fish: () => talk('colette', 'Not for me. But my Bijou would sell this building for one of those.'),
     },
   },
 
-  lola: {
-    n: 'Lola',
+  naomi: {
+    n: 'Naomi',
     x: () => ({ shop: 360, metro: 350 }[S.room] || 300),
-    look: () => me(S.f.crowd ? 'Lola. Two socks, one dream.' : 'Lola, a busker. Three chords and one sock.'),
-    use: askLola,
+    look: () => me(S.f.crowd ? 'Naomi. Two socks, one dream.' : 'Naomi, a busker. Three chords and one sock.'),
+    use: askNaomi,
     on: {
       sock: giveSock,
       cable: leash,
-      mint: () => talk('lola', "For me? No, that's for Yusuf's tea. Off you go."),
-      mic: () => talk('lola', "I'm acoustic, darling. It's a lifestyle."),
-      token: () => talk('lola', "Karaoke? That's my competition."),
-      lighter: () => talk('lola', 'No fire. Manager is scared of it. So is my hair.'),
+      mint: () => talk('naomi', "For me? No, that's for Yusuf's tea. Off you go."),
+      mic: () => talk('naomi', "I'm acoustic, darling. It's a lifestyle."),
+      token: () => talk('naomi', "Karaoke? That's my competition."),
+      lighter: () => talk('naomi', 'No fire. Manager is scared of it. So is my hair.'),
     },
   },
 
   dog: {
-    n: "Lola's dog",
+    n: "Naomi's dog",
     x: () => ({ shop: 360, metro: 350 }[S.room] || 560),
     look: 'He has the eyes of someone who has eaten a sock.',
     use: () => talk('dog', 'Woof.', 'me', 'Good boy. You smell like my flat.'),
     on: {
       cable: leash,
       half: () => talk('dog', '*hungry stare*', 'me', "Not for you. This one has Dani's name on it."),
-      sock: () => talk('dog', '*hungry stare*', 'me', "No! That's how we got here. It's for Lola."),
+      sock: () => talk('dog', '*hungry stare*', 'me', "No! That's how we got here. It's for Naomi."),
     },
   },
 
@@ -132,52 +132,52 @@ export const things = {
       condom: () => talk('yusuf', 'Congratulations. Not on my counter.'),
       token: () => talk('yusuf', "I don't take tokens. The machine does."),
       mic: () => talk('yusuf', 'A microphone! Plug it into the machine, not into me.'),
-      lighter: () => talk('yusuf', "A fine lighter. Isn't that Carmen's? Give it back. Trust me."),
+      lighter: () => talk('yusuf', "A fine lighter. Isn't that Colette's? Give it back. Trust me."),
       sock: () => talk('yusuf', 'No. Not in my shop. Not again.'),
     },
   },
 
-  gomez: {
-    n: 'Gomez',
+  novak: {
+    n: 'Novak',
     x: 330,
     look: () =>
       me(
-        S.f.gomez
-          ? 'Gomez, fast asleep at his desk. And nobody minds!'
-          : "The name plate says 'Gomez'. He has the eyes of someone who heard a buzzer at midnight."
+        S.f.novak
+          ? 'Novak, fast asleep at his desk. And nobody minds!'
+          : "The name plate says 'Novak'. He has the eyes of someone who heard a buzzer at midnight."
       ),
-    use: askGomez,
+    use: askNovak,
     on: {
       milk: async () => {
         drop('milk');
-        S.f.gomez = true;
+        S.f.novak = true;
         fx('drink');
         draw();
         await talk(
-          'gomez',
+          'novak',
           'For me? Warm... sweet... boring... It is perfect.',
-          'gomez',
+          'novak',
           'You were here at nine. I saw you. With my own... closed... eyes.',
           'me',
-          'Gomez, you are a hero.',
-          'gomez',
+          'Novak, you are a hero.',
+          'novak',
           'Zzz.'
         );
       },
-      badge: () => talk('gomez', "Don't show me. Show the machine."),
-      card: () => talk('gomez', '8:58? Hm. Nice umbrella work.'),
+      badge: () => talk('novak', "Don't show me. Show the machine."),
+      card: () => talk('novak', '8:58? Hm. Nice umbrella work.'),
     },
   },
 
-  alba: {
-    n: 'Alba',
+  ingrid: {
+    n: 'Ingrid',
     x: 440,
-    look: 'Alba. Same smile. She cut her hair. Notice the hair. Say something about the hair.',
-    use: askAlba,
+    look: 'Ingrid. Same smile. She cut her hair. Notice the hair. Say something about the hair.',
+    use: askIngrid,
     on: {
       lentil: giveLentil,
-      condom: () => talk('alba', 'Straight to the point! Put it away for now. Talk to me first.'),
-      blanket: () => talk('alba', "I'm not cold. But the parrot looks like he needs a bedtime."),
+      condom: () => talk('ingrid', 'Straight to the point! Put it away for now. Talk to me first.'),
+      blanket: () => talk('ingrid', "I'm not cold. But the parrot looks like he needs a bedtime."),
     },
   },
 

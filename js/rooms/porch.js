@@ -1,4 +1,4 @@
-// Alba's front door.
+// Ingrid's front door.
 import { moon, sun } from '../art/scenery.js';
 import { E, L, P, R, T, hotspot } from '../art/shapes.js';
 import { me } from '../engine/dialogue.js';
@@ -37,7 +37,7 @@ export const art = {
       T(70, 215, 13, '#ff7a9c', 'Kebab')
     ) +
     hotspot(
-      'toAlba',
+      'toIngrid',
       P('M410 392V260q0-54 70-54t70 54V392z', '#6b3020'),
       P('M422 392V262q0-44 58-44t58 44V392z', '#a8452f'),
       L('M480 218V392', '#6b3020', 4),
@@ -53,9 +53,9 @@ export const art = {
       R(592, 234, 50, 22, '#59666b'),
       L('M598 240h38M598 245h38M598 250h38', '#33464a', 2),
       ...[0, 1, 2].map(i => R(592, 264 + i * 20, 32, 14, '#fff') + E(636, 271 + i * 20, 5, 5, '#d9402f')),
-      T(608, 275, 9, '#333', 'Gomez'),
+      T(608, 275, 9, '#333', 'Novak'),
       E(608, 291, 4, 3, '#a8702f'),
-      T(608, 315, 8, '#333', 'NAPS')
+      T(608, 315, 8, '#333', 'LAB')
     ) +
     hotspot(
       'flowers',
@@ -95,9 +95,9 @@ export const art = {
 };
 
 export const things = {
-  toStreet4: { n: 'the way back', x: 70, look: 'Back towards Planet Kebab.', use: () => go('street', 476) },
+  toStreet4: { n: 'the way back', x: 70, look: 'Back towards Planet Kebab.', use: () => go('street', 180) },
 
-  toAlba: {
+  toIngrid: {
     n: 'the front door',
     x: 480,
     look: () =>
@@ -106,13 +106,13 @@ export const things = {
           ? "It's open. My knees aren't sure about this, but the rest of me is."
           : "Number 12. Locked. There's a buzzer."
       ),
-    use: () => (S.f.buzz ? go('alba', 110) : me('Locked. I should try the buzzer, like a normal visitor.')),
+    use: () => (S.f.buzz ? go('ingrid', 110) : me('Locked. I should try the buzzer, like a normal visitor.')),
   },
 
   buzzer: {
     n: 'the buzzer',
     x: 560,
-    look: "Three buttons: 'Gomez', a tiny drawing of a lentil, and 'Institute of Naps'.",
+    look: "Three buttons: 'Novak', a tiny drawing of a lentil, and 'Green Lab'.",
     use: buzz,
   },
 
@@ -126,7 +126,7 @@ export const things = {
   scooter: {
     n: 'a scooter',
     x: 700,
-    look: "Alba's scooter. My helmet's still hanging in there, somewhere.",
+    look: "Ingrid's scooter. My helmet's still hanging in there, somewhere.",
     use: () => me('It never did like me. It once threw me into a hedge.'),
   },
 
@@ -134,6 +134,6 @@ export const things = {
     n: 'a lit window',
     x: 760,
     look: "Her window. Somebody's behind the curtain, pretending not to look.",
-    use: () => me("Throw a pebble? I'd hit Gomez. I always hit Gomez."),
+    use: () => me("Throw a pebble? I'd hit Novak. I always hit Novak."),
   },
 };

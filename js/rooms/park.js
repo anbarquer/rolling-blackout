@@ -24,11 +24,10 @@ export const art = {
     E(380, 96, 70, 46, '#2f7552') +
     hotspot(
       'toStreet5',
-      R(14, 150, 14, 240, '#0f252b'),
-      R(110, 150, 14, 240, '#0f252b'),
-      P('M14 156Q69 90 124 156l-8 8Q69 112 22 164z', '#0f252b'),
-      P('M28 170H110V390H28z', '#ffd978', 'opacity=".3"'),
-      T(69, 206, 17, '#fff3c4', 'Street')
+      R(20, 282, 112, 126, 'transparent'),
+      R(76, 300, 9, 106, '#5a3a1f'),
+      P('M126 292H44l-18 18 18 18h82z', '#8a5a2e'),
+      T(82, 317, 18, '#f8e6c0', 'Street')
     ) +
     hotspot(
       'dispenser',
@@ -42,11 +41,19 @@ export const art = {
       'statue',
       R(226, 330, 110, 64, '#8d9a92'),
       R(216, 320, 130, 14, '#a9b5ad'),
-      T(281, 370, 13, '#33464a', 'General Ruiz'),
-      P('M252 320q-4-90 28-96q34 6 30 96z', '#a9b5ad'),
+      T(281, 370, 13, '#33464a', 'Prof. Rao'),
+      R(240, 224, 82, 96, '#77847c', 'rx="14"'),
+      P('M257 298q-4-70 24-74q28 4 24 74z', '#a9b5ad'),
+      L('M260 242q-13 20-9 38M302 242q13 20 9 38', '#a9b5ad', 11),
+      R(236, 280, 19, 40, '#8d9a92', 'rx="5"'),
+      R(307, 280, 19, 40, '#8d9a92', 'rx="5"'),
+      R(258, 284, 21, 34, '#bac5bd', 'rx="8"'),
+      R(283, 284, 21, 34, '#bac5bd', 'rx="8"'),
+      E(267, 318, 12, 5, '#8d9a92'),
+      E(295, 318, 12, 5, '#8d9a92'),
       E(281, 206, 19, 22, '#a9b5ad'),
-      P('M256 194q25-26 50 0l8 6h-66z', '#8d9a92'),
-      P('M304 240l48-34 6 8-46 42z', '#a9b5ad'),
+      P('M262 192q0-26 19-26t19 26z', '#8d9a92'),
+      E(281, 192, 36, 6, '#8d9a92'),
       E(275, 206, 2.5, 3, '#33464a'),
       E(289, 206, 2.5, 3, '#33464a')
     ) +
@@ -108,11 +115,11 @@ export const things = {
   toStreet5: {
     n: 'the street',
     x: 90,
-    look: 'Street lights. Civilisation. Kebabs.',
+    look: 'Neon lights. Civilisation. Kebabs.',
     use: () =>
       S.f.poop === 1
         ? me("I can't leave that lying there. I'm many things, but I'm not that person.")
-        : go('street', 530),
+        : go('street', 300),
   },
 
   dispenser: {
@@ -131,14 +138,14 @@ export const things = {
   statue: {
     n: 'a statue',
     x: 380,
-    look: "General Ruiz. He's pointing at the kebab shop. A man of vision.",
-    use: () => me('I saluted. Manager lifted a leg. We each show respect in our own way.'),
+    look: 'Professor Rao, in his armchair, facing the kebab shop. A man of vision.',
+    use: () => me('I bowed. Manager lifted a leg. We each show respect in our own way.'),
   },
 
   bench: {
     n: 'a bench',
     x: 565,
-    look: 'Alba and I had our first kiss on that bench. And our last sandwich.',
+    look: 'Ingrid and I had our first kiss on that bench. And our last sandwich.',
     use: () => me("No sitting. If I sit, I'll think. If I think, I'll go home."),
   },
 
@@ -189,7 +196,7 @@ export const things = {
     n: "Manager's contribution",
     x: 380,
     look: "It's... impressive, for a dog that size.",
-    use: () => me('Not with my bare hands. The dispenser by the gate has bags.'),
+    use: () => me('Not with my bare hands. The dispenser by the street sign has bags.'),
     on: {
       bag: async () => {
         drop('bag');

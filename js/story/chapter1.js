@@ -1,4 +1,4 @@
-// Chapter 1, The Joint.
+// Chapter 1, Smoke in the Morning.
 import { fx } from '../engine/audio.js';
 import { card } from '../engine/card.js';
 import { chat, choose, me, say, talk } from '../engine/dialogue.js';
@@ -55,17 +55,17 @@ export const finish = async () => {
   await talk(
     'me',
     'Oh, that is worth every single step.',
-    'carmen',
+    'colette',
     [
       'Well rolled, child. Boring, but well rolled.',
-      'A tulip! I had one like that in Ibiza. I married him.',
+      'A tulip! I had one like that in Capri. I married him.',
       'What is that? It looks like a sick bird. Pass it here.',
     ][S.f.style || 0],
     'dani',
     "Didn't you give a speech last night about quitting?",
     'me',
     "I did. That's why it was in the ice.",
-    'carmen',
+    'colette',
     'So you quit tomorrow, then.',
     'dani',
     "That's what they said yesterday.",
@@ -78,7 +78,7 @@ export const finish = async () => {
   stand();
   draw();
   card(
-    'The Munchies',
+    'Rebooting the System',
     [
       'Chapter one took you {0} actions. Now your stomach is making demands, and the kitchen contains one lentil.',
       n,
@@ -124,7 +124,7 @@ export const askDani = async () => {
               : talk('dani', 'Maybe. Did somebody promise me a bite of kebab?'),
         ],
         [
-          'What do you think about Alba?',
+          'What do you think about Ingrid?',
           () =>
             talk(
               'dani',
@@ -208,7 +208,7 @@ export const askDani = async () => {
         () =>
           talk(
             'dani',
-            'Paquito. He came for the pizza and stayed on the fridge.',
+            'Bijou. He came for the pizza and stayed on the fridge.',
             'dani',
             "He won't let anyone near the freezer. He'd sell his soul for an anchovy, though."
           ),
@@ -219,31 +219,31 @@ export const askDani = async () => {
   );
 };
 
-export const askCarmen = async () => {
+export const askColette = async () => {
   if (since3()) {
     return chat(
       () => [
         [
-          "I'm seeing Alba tonight.",
-          () => talk('carmen', 'The lentil girl! I liked her. She laughed like a broken trumpet.'),
+          "I'm seeing Ingrid tonight.",
+          () => talk('colette', 'The lentil girl! I liked her. She laughed like a broken trumpet.'),
         ],
         [
           'Any advice?',
           () =>
             talk(
-              'carmen',
+              'colette',
               'Listen more than you talk. And protection, my love, always. Wait, I have one here from 1974.',
               'me',
-              "Carmen, that's an antique.",
-              'carmen',
+              "Colette, that's an antique.",
+              'colette',
               'It was expensive!',
               'me',
               "They expire! I'll go to the pharmacy."
             ),
         ],
-        ['Goodnight, Carmen.', null],
+        ['Goodnight, Colette.', null],
       ],
-      ['carmen', "Goodnight. I'll want to hear everything. Well, not everything."]
+      ['colette', "Goodnight. I'll want to hear everything. Well, not everything."]
     );
   }
   if (since2()) {
@@ -253,9 +253,9 @@ export const askCarmen = async () => {
           'Have you got anything to eat?',
           () =>
             talk(
-              'carmen',
+              'colette',
               "At this hour? The kitchen's closed, and I'm in rollers.",
-              'carmen',
+              'colette',
               "Go down to Yusuf. It's Monday, he does the karaoke."
             ),
         ],
@@ -263,31 +263,31 @@ export const askCarmen = async () => {
           'My throat is destroyed. Any remedy?',
           () =>
             S.f.voice
-              ? talk('carmen', 'Another spoonful? No. The last man who had two is still in Ibiza.')
-              : talk('carmen', 'For you, always. First, my lighter. I counted it.'),
+              ? talk('colette', 'Another spoonful? No. The last man who had two is still in Capri.')
+              : talk('colette', 'For you, always. First, my lighter. I counted it.'),
         ],
         ['Go back to resting.', null],
       ],
-      ['carmen', "I'm not resting. I'm supervising the street."]
+      ['colette', "I'm not resting. I'm supervising the street."]
     );
   }
   return chat(
     () => [
       [
-        'Good morning, Carmen.',
-        () => talk('carmen', "It's ten to seven, my love. In the evening.", 'me', 'Good evening, Carmen.'),
+        'Good morning, Colette.',
+        () => talk('colette', "It's ten to seven, my love. In the evening.", 'me', 'Good evening, Colette.'),
       ],
       [
         'Could I borrow your lighter?',
         () =>
           S.f.lighter
-            ? talk('carmen', 'You have it already. Look in your pockets, angel.')
+            ? talk('colette', 'You have it already. Look in your pockets, angel.')
             : talk(
-                'carmen',
+                'colette',
                 "My lighter? This lighter has seen things. I don't lend it to just anyone.",
-                'carmen',
-                "But my Paquito has been missing since your concert began. He can't stand power ballads.",
-                'carmen',
+                'colette',
+                "But my Bijou has been missing since your concert began. He can't stand power ballads.",
+                'colette',
                 "Bring him home and we'll talk. He'll follow anyone with an anchovy."
               ),
       ],
@@ -295,17 +295,17 @@ export const askCarmen = async () => {
         'How bad was the singing?',
         () =>
           talk(
-            'carmen',
+            'colette',
             'Your friend, not so bad. You? I turned my hearing aid off.',
             'me',
             'You wear a hearing aid?',
-            'carmen',
+            'colette',
             'I bought it so I could turn it off.'
           ),
       ],
       ['I should go.', null],
     ],
-    ['carmen', 'Drink some water, you look like a boiled sock.']
+    ['colette', 'Drink some water, you look like a boiled sock.']
   );
 };
 
@@ -315,11 +315,11 @@ export const giveCat = async () => {
   take('lighter');
   draw();
   await talk(
-    'carmen',
-    'PAQUITO! My emperor! You smell of anchovies and bad decisions.',
+    'colette',
+    'BIJOU! My emperor! You smell of anchovies and bad decisions.',
     'me',
     'He smells like that because of me. Sorry.',
-    'carmen',
+    'colette',
     "Take the lighter. And bring it back, or I'll sing."
   );
 };

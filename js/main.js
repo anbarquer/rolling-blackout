@@ -63,7 +63,7 @@ scene.onclick = e => {
     Math.max(
       60,
       Math.min(
-        { balcony: 620, landing: 680, metro: S.f.pass ? 900 : 360 }[S.room] || 900,
+        { balcony: 620, landing: 680, metro: S.f.pass ? 900 : 410 }[S.room] || 900,
         ((e.clientX - b.left) / b.width) * 960
       )
     ),

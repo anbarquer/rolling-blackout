@@ -1,10 +1,12 @@
 // The landing, outside your flat.
+import { ITEMS } from '../art/items.js';
+import { colette } from '../art/people.js';
 import { E, L, NOP, P, R, T, door, hotspot } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
 import { me, talk } from '../engine/dialogue.js';
 import { drop } from '../engine/inventory.js';
 import { draw, go } from '../engine/stage.js';
-import { S, in4, in5 } from '../engine/state.js';
+import { S, in4, in5, ui } from '../engine/state.js';
 import { everyoneUp, finale } from '../story/chapter5.js';
 
 export const art = {
@@ -24,8 +26,10 @@ export const art = {
     R(76, 122, 28, 16, '#ffc94d', `rx="2" ${NOP}`) +
     T(90, 135, 13, '#5a2020', '3B', NOP) +
     hotspot(
-      'carmenDoor',
+      'coletteDoor',
       R(222, 92, 116, 284, '#6b3020'),
+      ui.visit ? R(230, 100, 100, 276, '#ffd9a0') + R(230, 300, 100, 76, '#e0a070') : '',
+      `<g class="leaf ${ui.visit?.[0]}">`,
       R(230, 100, 100, 276, '#c9566f'),
       R(244, 116, 72, 104, '#6b3020', 'opacity=".4" rx="4"'),
       R(244, 236, 72, 124, '#6b3020', 'opacity=".4" rx="4"'),
@@ -35,6 +39,7 @@ export const art = {
       E(294, 160, 4, 4, '#ffc94d'),
       E(284, 186, 4, 4, '#ffc94d'),
       E(318, 246, 6, 6, '#ffc94d'),
+      '</g>',
       P('M222 378h116l12 16H210z', '#5f4a2a'),
       T(280, 391, 11, '#f8e6c0', 'WIPE THEM')
     ) +
@@ -66,6 +71,11 @@ export const art = {
       T(835, 150, 22, '#f8e6c0', 'EXIT')
     ) +
     (S.f.light ? '' : R(0, 0, 960, 480, '#0d0a1a', `opacity="${in4() ? 0.4 : in5() ? 0.5 : 0.72}" ${NOP}`)) +
+    (ui.visit
+      ? `<g class="visit ${ui.visit[1]}" ${NOP}><g transform="translate(284 424)">${colette(
+          ui.visit[2] && `<g transform="translate(48 -82)">${ITEMS.shoes[1]}</g>`
+        )}</g></g>`
+      : '') +
     (in5()
       ? hotspot(
           'toRoof',
@@ -91,11 +101,11 @@ export const art = {
 export const things = {
   toKitchen2: { n: 'your flat', x: 90, look: 'Flat 3B. Home sweet lentil.', use: () => go('kitchen', 880) },
 
-  carmenDoor: {
-    n: "Doña Carmen's door",
+  coletteDoor: {
+    n: "Madame Colette's door",
     x: 280,
     look: "The doormat says 'WIPE THEM'. It doesn't say what.",
-    use: () => talk('me', 'Knock, knock.', 'carmen', "I'm on the balcony! I'm always on the balcony!"),
+    use: () => talk('me', 'Knock, knock.', 'colette', "I'm on the balcony! I'm always on the balcony!"),
   },
 
   lift: {

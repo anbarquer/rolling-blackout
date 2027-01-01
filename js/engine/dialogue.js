@@ -7,39 +7,40 @@ import { $, S, calm, in5, leashed, ui } from './state.js';
 const WHO = {
   me: ['#ffd873'],
   dani: ['#7ff0e2', 520, 160],
-  carmen: ['#ffb3c8', 800, 112],
+  colette: ['#ffb3c8', 800, 112],
   cat: ['#ffffff', 760, 34],
   yusuf: ['#ffc48a', 730, 136],
-  lola: ['#ffb08f'],
+  naomi: ['#ffb08f'],
   dog: ['#ffffff'],
-  alba: ['#ffc2b0', 560, 170],
-  ramos: ['#a6ffd6', 640, 150],
+  ingrid: ['#ffc2b0', 560, 170],
+  jensen: ['#a6ffd6', 640, 150],
   parrot: ['#ff9a8a', 716, 170],
   pigeon: ['#dfe9ef', 470, 226],
-  gomez: ['#ffe08a', 450, 160],
-  ruiz: ['#ffc6d6', 680, 136],
+  novak: ['#ffe08a', 450, 160],
+  rao: ['#ffc6d6', 680, 136],
   tannoy: ['#bfe0ff', 560, 90],
   young: ['#ffb3c8'],
-  enrique: ['#bfe0ff', 650, 170],
+  enzo: ['#bfe0ff', 650, 170],
 };
 
 // Where people stand in the last chapter.
 const PLACES5 = {
-  lift: { alba: [610, 170], parrot: [735, 230] },
+  lift: { ingrid: [610, 170], parrot: [735, 230] },
   roof: {
-    alba: [572, 150],
-    carmen: [480, 146],
-    lola: [662, 150],
+    ingrid: [572, 150],
+    colette: [480, 146],
+    naomi: [662, 150],
     yusuf: [765, 136],
     dani: [862, 160],
     parrot: [880, 240],
-    gomez: [250, 236],
+    novak: [250, 236],
     cat: [480, 410],
     dog: [600, 370],
     pigeon: [700, 300],
   },
-  ibiza: { enrique: [650, 164] },
-  landing: { alba: [565, 220], parrot: [565, 220] },
+  capri: { enzo: [650, 164] },
+  landing: { ingrid: [565, 220], parrot: [565, 220] },
+  street: { jensen: [414, 160] },
 };
 
 // People who are not always in the same place.
@@ -48,19 +49,19 @@ const moved = w =>
     ? PLACES5[S.room][w]
     : w === 'dani' && S.f.end
     ? [S.f.end === 2 ? 350 : 420, 180]
-    : w === 'carmen' && S.room === 'landing'
+    : w === 'colette' && S.room === 'landing'
     ? [280, 100]
-    : w === 'lola'
+    : w === 'naomi'
     ? [{ shop: 250, metro: 240 }[S.room] || 400, 170]
     : w === 'dog'
     ? leashed()
       ? [S.x - ui.face * 88, 340]
       : [S.room === 'shop' ? 170 : S.room === 'park' ? 440 : S.room === 'metro' ? 150 : 486, 340]
-    : w === 'alba' && S.room !== 'alba'
-    ? S.room === 'ruiz'
+    : w === 'ingrid' && S.room !== 'ingrid'
+    ? S.room === 'rao'
       ? [110, 170]
       : [S.room === 'porch' ? 617 : S.x, 196]
-    : w === 'alba' && (S.f.end || S.f.morning)
+    : w === 'ingrid' && (S.f.end || S.f.morning)
     ? [S.f.morning ? 640 : 850, 170]
     : null;
 

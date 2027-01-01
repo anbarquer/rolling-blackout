@@ -1,4 +1,4 @@
-// The cat, the dog, the pigeon and Kevin the parrot.
+// The cat, the dog, the pigeon, Kevin the parrot and the teddy bear.
 import { E, L, P } from './shapes.js';
 
 export const cat = (x, y, k = 1) =>
@@ -93,3 +93,16 @@ export const bird =
 
 export const kevin = (x, y) =>
   `<g transform="translate(${x - 716} ${y - 376})">${L('M716 374V350M690 376h52', '#c9a24e', 7)}${bird}</g>`;
+
+// Captain Buttons, with or without the sunglasses.
+export const teddy = shades =>
+  E(0, 16, 24, 25, '#a9713c') +
+  E(0, 22, 14, 16, '#c9935a') +
+  E(0, -20, 20, 18, '#a9713c') +
+  E(-16, -34, 8, 8, '#a9713c') +
+  E(16, -34, 8, 8, '#a9713c') +
+  E(0, -13, 9, 7, '#d9ab74') +
+  E(0, -16, 3, 2.5, '#2a1510') +
+  (shades
+    ? P('M-18-29h16l-2 10h-12zM2-29h16l-2 10h-12z', '#14090d') + L('M-20-29h40', '#14090d', 3)
+    : E(-7, -24, 2.5, 3, '#2a1510') + E(7, -24, 2.5, 3, '#2a1510'));

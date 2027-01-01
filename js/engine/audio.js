@@ -6,7 +6,6 @@ let ac = null,
   bus,
   music,
   muffle,
-  echo,
   hum,
   muted = false,
   voice = null,
@@ -46,12 +45,6 @@ export const wake = () => {
     muffle.type = 'lowpass';
     muffle.connect(end);
     music = gain(0.3, muffle);
-    const d = ac.createDelay(1);
-    d.delayTime.value = 0.23;
-    d.connect(gain(0.45, d));
-    d.connect(end);
-    echo = gain(0, d);
-    bus.connect(echo);
     hum = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
     const a = hum.getChannelData(0);
     for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
@@ -236,28 +229,28 @@ export const fx = n => {
 
 const hush = g => {
   if (g) {
-    g.gain.cancelScheduledValues(0);
-    g.gain.value = 0;
+    g.gain.setTargetAtTime(0, ac.currentTime, 0.008); // a sudden stop would pop
     setTimeout(() => g.disconnect(), 50);
   }
   return null;
 };
 
-// Voices are babble: one wave and one pitch per person. [wave, note, volume]
+// Voices are babble: one wave and one pitch per person. [wave, note, volume, cutoff]
+// Low sawtooth and square waves crackle. A cutoff, in Hz, rounds them off and makes their syllables longer.
 const VOICE = {
   me: ['triangle', 52, 0.3],
-  dani: ['square', 59, 0.17],
-  carmen: ['sawtooth', 64, 0.2],
-  yusuf: ['sawtooth', 43, 0.26],
-  lola: ['triangle', 66, 0.25],
-  alba: ['triangle', 62, 0.3],
-  ramos: ['square', 46, 0.2],
+  dani: ['square', 59, 0.17, 900],
+  colette: ['sawtooth', 64, 0.2],
+  yusuf: ['sawtooth', 45, 0.26, 600],
+  naomi: ['triangle', 66, 0.25],
+  ingrid: ['triangle', 62, 0.3],
+  jensen: ['square', 50, 0.2, 800],
   parrot: ['sawtooth', 80, 0.14],
-  gomez: ['sawtooth', 47, 0.2],
-  ruiz: ['triangle', 59, 0.2],
+  novak: ['sawtooth', 48, 0.2, 600],
+  rao: ['triangle', 59, 0.2],
   tannoy: ['square', 55, 0.14],
   young: ['triangle', 68, 0.26],
-  enrique: ['triangle', 48, 0.3],
+  enzo: ['triangle', 48, 0.3],
 };
 
 const SONG = [69, 72, 74, 76, 76, 74, 72, 74, 76, 79, 76, 74, 72, 69, 72];
@@ -278,9 +271,16 @@ export const speak = (who, text, shown) => {
   const f = NOISES.find(n => n[0].test(text));
   if (f) return fx(f[1]);
   if (!VOICE[who]) return fx(who === 'cat' ? 'meow' : 'woof');
-  const [type, note, vol] = VOICE[who],
+  const [type, note, vol, cutoff] = VOICE[who],
     t = ac.currentTime + 0.02;
-  voice = gain(1, bus);
+  let out = bus;
+  if (cutoff) {
+    out = ac.createBiquadFilter();
+    out.type = 'lowpass';
+    out.frequency.value = cutoff;
+    out.connect(bus);
+  }
+  voice = gain(1, out);
   if (text[0] === '♪')
     return repeat(Math.min(15, shown.split(' ').length + 3), i =>
       tone(SONG[i] - (who === 'me' ? 5 : 0), t + i * 0.2, 0.24, 0.2, 'sawtooth', voice)
@@ -289,7 +289,7 @@ export const speak = (who, text, shown) => {
   for (const w of shown.split(' ').slice(0, 26)) {
     repeat(Math.ceil(w.length / 3), () => {
       const n = note + Math.random() * 6 - (/[.,]$/.test(w) ? 3 : 0) + (/\?/.test(w) ? 5 : 0);
-      tone(n, at, 0.075, vol, type, voice, n - 1.5);
+      tone(n, at, cutoff ? 0.16 : 0.075, vol, type, voice, n - 1.5);
       at += 0.085;
     });
     at += /[.,!?]/.test(w) ? 0.16 : 0.035;
@@ -314,8 +314,9 @@ export const steps = (gap, at, ms) => {
   }
 };
 
-// One loop per room: tempo, style, one chord per bar, then a tune of eight steps per bar (digits are notes of the scale, dots are rests).
-const CHORD = {
+// One song per room: tempo, style, scale, then two parts, A and B. A part is one chord per bar and a tune of eight steps per bar
+// (digits are notes of the scale, dots are rests). FORM is the order the parts are played in, over and over.
+export const CHORD = {
   Am: [57, 60, 64],
   C: [48, 64, 67],
   D: [50, 66, 69],
@@ -329,99 +330,218 @@ const CHORD = {
 const MINOR = [69, 72, 74, 76, 79, 81, 84],
   MAJOR = [67, 69, 71, 74, 76, 79, 81];
 
-const TUNES = {
-  bed: [63, 'pad', ['Am', 'F', 'Dm', 'E'], MINOR, ['3..2..1.', '....1.2.', '3...4.3.', '2.......']],
+export const TUNES = {
+  bed: [
+    63,
+    'pad',
+    MINOR,
+    [['Am', 'F', 'Dm', 'E'], ['3..2..1.', '....1.2.', '3...4.3.', '2.......']],
+    [['C', 'G', 'F', 'E'], ['4...3.1.', '2...4...', '1..0..1.', '3.......']],
+  ],
   living: [
     76,
     'skank',
-    ['Am', 'Dm', 'G', 'C'],
     MINOR,
-    ['0.2.3...', '..3.2.1.', '2..2.1..', '1.......', '0.2.3.4.', '5..4.3..', '2.3.2.1.', '0.......'],
+    [
+      ['Am', 'Dm', 'G', 'C'],
+      ['0.2.3...', '..3.2.1.', '2..2.1..', '1.......', '0.2.3.4.', '5..4.3..', '2.3.2.1.', '0.......'],
+    ],
+    [['F', 'G', 'Am', 'Am'], ['1.0.1...', '2.4..2..', '3..5.3.1', '0.......']],
   ],
-  kitchen: [92, 'skank', ['C', 'Am', 'F', 'G'], MINOR, ['1.3.4.3.', '3.2.0...', '1.2.3.5.', '4..2....']],
+  kitchen: [
+    92,
+    'skank',
+    MINOR,
+    [['C', 'Am', 'F', 'G'], ['1.3.4.3.', '3.2.0...', '1.2.3.5.', '4..2....']],
+    [['Dm', 'G', 'C', 'Am'], ['2.5..2..', '4.2.4...', '3.4.1.3.', '0..1.3..']],
+  ],
   balcony: [
     72,
     'pad',
-    ['F', 'C', 'Dm', 'Am'],
     MINOR,
-    ['5...4.3.', '4.......', '3...2.1.', '3.......', '6...5.4.', '5.......', '3.2.1.2.', '0.......'],
+    [
+      ['F', 'C', 'Dm', 'Am'],
+      ['5...4.3.', '4.......', '3...2.1.', '3.......', '6...5.4.', '5.......', '3.2.1.2.', '0.......'],
+    ],
+    [['Am', 'G', 'F', 'C'], ['3...1...', '2..4....', '5...1.0.', '1.......']],
   ],
-  landing: [56, 'pad', ['Am', 'Am', 'Dm', 'E'], MINOR, ['........', '3.......', '........', '2.......']],
-  street: [96, 'pluck', ['G', 'D', 'C', 'C'], MAJOR, ['........', '....4.3.', '2...1...', '0.......']],
-  pharmacy: [84, 'skank', ['C', 'F', 'Dm', 'G'], MINOR, ['1.2.3.2.', '4...3...', '2.3.4.3.', '5...4...']],
-  park: [88, 'pluck', ['C', 'G', 'Am', 'F'], MINOR, ['..3...2.', '1...2...', '0..1.2..', '....3...']],
-  metro: [96, 'pluck', ['G', 'D', 'C', 'C'], MAJOR, ['4...3...', '....4.3.', '2...1...', '0..1.2..']],
-  office: [54, 'pad', ['C', 'F', 'C', 'G'], MINOR, ['4...3...', '2.......', '1...2...', '........']],
-  ruiz: [58, 'pad', ['Am', 'F', 'C', 'G'], MINOR, ['3.......', '2...1...', '4.......', '2.......']],
-  lift: [60, 'pad', ['Am', 'E', 'Am', 'E'], MINOR, ['0...0...', '4.......', '0...0...', '3.......']],
-  roof: [84, 'skank', ['C', 'G', 'Am', 'F'], MINOR, ['1.2.3...', '4...3.2.', '3.4.5...', '4..3.2..']],
-  ibiza: [74, 'pluck', ['Am', 'G', 'F', 'E'], MINOR, ['3...4.3.', '2...1...', '0..1.2..', '1.......']],
-  porch: [66, 'pad', ['Dm', 'Am', 'F', 'E'], MINOR, ['4...3...', '3.2.....', '2...1...', '2.......']],
-  alba: [
+  landing: [
+    56,
+    'pad',
+    MINOR,
+    [['Am', 'Am', 'Dm', 'E'], ['........', '3.......', '........', '2.......']],
+    [['Dm', 'Am', 'E', 'Am'], ['2.......', '..1.....', '3.......', '0.......']],
+  ],
+  street: [
+    96,
+    'pluck',
+    MAJOR,
+    [['G', 'D', 'C', 'C'], ['........', '....4.3.', '2...1...', '0.......']],
+    [['Em', 'C', 'G', 'D'], ['4...2...', '4.5.4...', '3...2...', '1.......']],
+  ],
+  pharmacy: [
+    84,
+    'skank',
+    MINOR,
+    [['C', 'F', 'Dm', 'G'], ['1.2.3.2.', '4...3...', '2.3.4.3.', '5...4...']],
+    [['Am', 'F', 'Dm', 'G'], ['3.1.3.5.', '5...1...', '2.0.2.5.', '4...2...']],
+  ],
+  park: [
+    88,
+    'pluck',
+    MINOR,
+    [['C', 'G', 'Am', 'F'], ['..3...2.', '1...2...', '0..1.2..', '....3...']],
+    [['F', 'C', 'Dm', 'G'], ['5...1...', '..4.3...', '2..0..2.', '4.......']],
+  ],
+  metro: [
+    96,
+    'pluck',
+    MAJOR,
+    [['G', 'D', 'C', 'C'], ['4...3...', '....4.3.', '2...1...', '0..1.2..']],
+    [['C', 'G', 'Am', 'D'], ['5..4....', '3...2...', '1...4...', '3.1.....']],
+  ],
+  office: [
+    54,
+    'pad',
+    MINOR,
+    [['C', 'F', 'C', 'G'], ['4...3...', '2.......', '1...2...', '........']],
+    [['F', 'Am', 'Dm', 'G'], ['1...0...', '3.......', '2...5...', '4.......']],
+  ],
+  rao: [
+    58,
+    'pad',
+    MINOR,
+    [['Am', 'F', 'C', 'G'], ['3.......', '2...1...', '4.......', '2.......']],
+    [['Dm', 'Am', 'F', 'E'], ['5...2...', '3.......', '1..0....', '3.......']],
+  ],
+  lift: [
+    60,
+    'pad',
+    MINOR,
+    [['Am', 'E', 'Am', 'E'], ['0...0...', '4.......', '0...0...', '3.......']],
+    [['Dm', 'Am', 'E', 'Am'], ['2...2...', '1.......', '3...3...', '0.......']],
+  ],
+  roof: [
+    84,
+    'skank',
+    MINOR,
+    [['C', 'G', 'Am', 'F'], ['1.2.3...', '4...3.2.', '3.4.5...', '4..3.2..']],
+    [['F', 'G', 'C', 'Am'], ['5.5.1...', '4.2.4...', '3.4.6...', '5..3.1..']],
+  ],
+  capri: [
+    74,
+    'pluck',
+    MINOR,
+    [['Am', 'G', 'F', 'E'], ['3...4.3.', '2...1...', '0..1.2..', '1.......']],
+    [['Dm', 'G', 'C', 'E'], ['5..2..0.', '4...2...', '4..3..1.', '3.......']],
+  ],
+  porch: [
+    66,
+    'pad',
+    MINOR,
+    [['Dm', 'Am', 'F', 'E'], ['4...3...', '3.2.....', '2...1...', '2.......']],
+    [['F', 'C', 'Dm', 'E'], ['1...5...', '4.3.....', '2...0...', '3.......']],
+  ],
+  ingrid: [
     69,
     'skank',
-    ['Am', 'Dm', 'E', 'Am'],
     MINOR,
-    ['3..4.3..', '4..5.6..', '5..4.2..', '3.......', '0..2.3..', '4..3.2..', '2..1.2..', '0.......'],
+    [
+      ['Am', 'Dm', 'E', 'Am'],
+      ['3..4.3..', '4..5.6..', '5..4.2..', '3.......', '0..2.3..', '4..3.2..', '2..1.2..', '0.......'],
+    ],
+    [['F', 'C', 'Dm', 'E'], ['5..1.0..', '3..4.6..', '5..2.0..', '3.......']],
   ],
-  shop: [116, 'disco', ['Am', 'F', 'C', 'G'], MINOR, ['3.3.23..', '3.3.45..', '4.4.3.1.', '2.2.1.2.']],
+  shop: [
+    116,
+    'disco',
+    MINOR,
+    [['Am', 'F', 'C', 'G'], ['3.3.23..', '3.3.45..', '4.4.3.1.', '2.2.1.2.']],
+    [['F', 'G', 'Am', 'Am'], ['1.1.01..', '2.2.42..', '3.5.3.1.', '0.0.13..']],
+  ],
 };
 
-let beat = 0,
-  due = 0,
+// solo: part A with a new tune made up each time. rest: part A without a tune or drums.
+const FORM = ['A', 'solo', 'B', 'A', 'rest', 'B', 'solo'];
+const RHYTHMS = ['x..x..x.', 'x...x.x.', '..x.x...', 'x.x...x.', 'x.......', '..x...x.', 'x.xx..x.'];
+const any = list => list[Math.floor(Math.random() * list.length)];
+
+let rhythm = RHYTHMS[0],
+  last = 3; // the note the solo is on
+export const solo = (scale, chord, k) => {
+  if (k === 0) rhythm = any(RHYTHMS);
+  if (rhythm[k] === '.') return '.';
+  // no note a semitone away from the chord, and no big jumps
+  const fits = [...scale.keys()].filter(i => !chord.some(m => [1, 11].includes(Math.abs(scale[i] - m) % 12)));
+  const near = fits.filter(i => i !== last && Math.abs(i - last) <= 2);
+  return (last = any(near.length ? near : fits));
+};
+
+const songs = {}; // how far each room's song has got
+let due = 0,
   playing = '';
 
 const band = () => {
   if (!live() || ac.state !== 'running' || !$('card').hidden) return;
   if (playing !== S.room) {
     playing = S.room;
-    beat = 0;
+    // Coming back goes on to the next part, so short visits don't always hear the same bars.
+    const song = (songs[S.room] ??= { part: -1 });
+    song.part++;
+    song.beat = 0;
   }
-  if (S.room === 'roof' && !S.f.lolaUp) return; // no power, so no music until Lola comes up
-  if (S.room === 'alba' && !S.f.record) return; // her record player is the music
+  if (S.room === 'roof' && !S.f.naomiUp) return; // no power, so no music until Naomi comes up
+  if (S.room === 'ingrid' && !S.f.record) return; // her record player is the music
   if (due < ac.currentTime) due = ac.currentTime + 0.05;
-  // Until you drink some water, you hear the music through a hangover.
+  // Until you take the ibuprofen, you hear the music through a hangover.
   muffle.frequency.setTargetAtTime(S.room === 'landing' ? 800 : S.f.water ? 6500 : 480, ac.currentTime, 0.3);
-  echo.gain.value = S.room === 'landing' ? 0.5 : 0;
   while (due < ac.currentTime + 0.25) {
-    const [bpm, kind, bars, scale, tune] = TUNES[S.room],
-      n = beat >> 3,
-      k = beat % 8,
+    const song = songs[S.room],
+      part = FORM[song.part % FORM.length],
+      [bpm, kind, scale, a, b] = TUNES[S.room],
+      [bars, tune] = part === 'B' ? b : a,
+      n = song.beat >> 3,
+      k = song.beat % 8,
       t = due,
       len = 30 / bpm,
       c = CHORD[bars[n % bars.length]];
-    const style = S.room === 'street' && S.f.crowd ? 'pad' : kind; // the street guitar is Lola's: it leaves with her
+    const style = S.room === 'street' && S.f.crowd ? 'pad' : kind; // the street guitar is Naomi's: it leaves with her
     const root = c[0] - 12;
     if (style === 'disco') tone(root + (k % 2 ? 12 : 0), t, len * 0.8, 0.3, 'sawtooth', music);
     else if ([0, 3, 6].includes(k) && (style !== 'pad' || k === 0))
       tone(root, t, len * (style === 'pad' ? 6 : 2), 0.5, 'triangle', music);
     if (style === 'pad' && k === 0) c.forEach(m => tone(m, t, len * 8, 0.13, 'triangle', music));
+    if (style === 'pad' && part !== 'A' && k % 2)
+      tone(c[[0, 1, 2, 1][k >> 1]] + (k === 1 ? 24 : 12), t, len * 2, 0.06, 'triangle', music);
     if (style === 'skank' && k % 2)
       c.forEach(m => tone(m + (m < 57 ? 12 : 0), t, 0.1, 0.09, 'square', music));
     if (style === 'pluck')
       tone(c[[0, 1, 2, 1, 0, 2, 1, 2][k]] + (k === 0 ? 0 : 12), t, 0.5, 0.3, 'triangle', music);
     if (style === 'disco' && k % 2) c.forEach(m => tone(m + 12, t, 0.12, 0.06, 'sawtooth', music));
-    if (style === 'skank') {
+    if (style === 'skank' && part !== 'rest') {
       if (k === 4) tone(45, t, 0.16, 0.8, 'sine', music, 26);
       hiss(t, 0.03, k % 2 ? 0.16 : 0.08, 7000, 'highpass', music);
     }
-    if (style === 'disco') {
+    if (style === 'disco' && part !== 'rest') {
       if (k % 2 === 0) tone(48, t, 0.14, 0.8, 'sine', music, 26);
       else hiss(t, 0.05, 0.2, 7000, 'highpass', music);
       if (k % 4 === 2) hiss(t, 0.12, 0.3, 1900, 'bandpass', music);
     }
-    const d = tune[n % tune.length][k];
+    const d = part === 'rest' ? '.' : part === 'solo' ? solo(scale, c, k) : tune[n][k];
     if (d !== '.')
       tone(
-        scale[+d],
+        scale[d],
         t,
         len * 1.7,
         style === 'disco' ? 0.09 : 0.2,
-        style === 'disco' ? 'square' : 'sine',
+        style === 'disco' ? 'square' : part === 'B' ? 'triangle' : 'sine',
         music
       );
     due += len;
-    beat++;
+    if (++song.beat === tune.length * 8) {
+      song.beat = 0;
+      song.part++;
+    }
   }
 };
 

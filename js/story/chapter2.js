@@ -1,4 +1,4 @@
-// Chapter 2, The Munchies.
+// Chapter 2, Rebooting the System.
 import { fx } from '../engine/audio.js';
 import { card } from '../engine/card.js';
 import { chat, choose, me, say, talk } from '../engine/dialogue.js';
@@ -35,7 +35,7 @@ const VERSE = [
 
 const HECKLE = [
   ['yusuf', "The crowd is two, and one is a dog. You've lost both."],
-  ['lola', "Booo! That didn't rhyme! Even I rhyme!"],
+  ['naomi', "Booo! That didn't rhyme! Even I rhyme!"],
   ['dog', 'Awoooo.'],
 ];
 
@@ -79,7 +79,7 @@ export const sing = async () => {
   }
   fx('cheer');
   await talk(
-    'lola',
+    'naomi',
     'WOOOOO! ENCORE!',
     'dog',
     'AWOOOOOO!',
@@ -121,7 +121,7 @@ export const sing = async () => {
   stand();
   draw();
   card(
-    'The Ex',
+    'Reliving the Past',
     [
       'Two chapters, {0} actions, and a full stomach. It could end here. But someone was listening when you sang.',
       n,
@@ -135,15 +135,15 @@ export const giveLighter = async () => {
   S.f.voice = true;
   draw();
   await talk(
-    'carmen',
+    'colette',
     "You brought it back! Nobody ever brings it back. But that voice, my love, it's gravel.",
-    'carmen',
-    'Honey, lemon, and something a sailor gave me in Ibiza. Open.',
+    'colette',
+    'Honey, lemon, and something a sailor gave me in Capri. Open.',
     'me',
     'Glk. HHHAAA. I can see through time.',
     'me',
     "La la laaa. Oh! I'm a nightingale!",
-    'carmen',
+    'colette',
     "You're a pigeon. But a loud one."
   );
 };
@@ -215,55 +215,55 @@ export const askYusuf = async () => {
   );
 };
 
-export const askLola = async () => {
+export const askNaomi = async () => {
   if (since3()) {
     if (S.f.dog)
       return S.f.mint
         ? bringBack()
-        : talk('lola', "Back already? Look at that tail. He hasn't had his walk yet.");
+        : talk('naomi', "Back already? Look at that tail. He hasn't had his walk yet.");
     return chat(
       () => [
         [
           'What did she say, exactly?',
           () =>
             talk(
-              'lola',
+              'naomi',
               "She had kind eyes, that girl. And she knew all the words. She said: 'Tell the bathrobe to charge its phone.'"
             ),
         ],
         S.f.walked
           ? [
               'How is Manager?',
-              () => talk('lola', 'Asleep on his feet. You have a gift.', 'dog', 'Zzz. Woof.'),
+              () => talk('naomi', 'Asleep on his feet. You have a gift.', 'dog', 'Zzz. Woof.'),
             ]
           : [
               'Can I take Manager for a walk?',
               () =>
                 talk(
-                  'lola',
+                  'naomi',
                   "Would you? He's been cooped up all night, and I've got a second set to play.",
-                  'lola',
+                  'naomi',
                   "One problem. He ate his lead. Find me something long and strong, and he's all yours."
                 ),
             ],
-        ['Goodnight, Lola.', null],
+        ['Goodnight, Naomi.', null],
       ],
-      ['lola', 'Goodnight, bathrobe.']
+      ['naomi', 'Goodnight, bathrobe.']
     );
   }
-  if (S.f.crowd) return talk('lola', 'Go on, sing! My foot and I are ready.');
+  if (S.f.crowd) return talk('naomi', 'Go on, sing! My foot and I are ready.');
   return chat(
     () => [
-      ['Nice song.', () => talk('lola', "It's three chords. I'm saving up for a fourth.")],
+      ['Nice song.', () => talk('naomi', "It's three chords. I'm saving up for a fourth.")],
       [
         'Would you come and watch me sing?',
         () =>
           talk(
-            'lola',
+            'naomi',
             "I'd love to. But my dog ate my left sock, and I can't feel that foot.",
             'dog',
             'Burp.',
-            'lola',
+            'naomi',
             "I'm not walking anywhere until this foot is dressed."
           ),
       ],
@@ -271,30 +271,30 @@ export const askLola = async () => {
         "What's your dog called?",
         () =>
           talk(
-            'lola',
+            'naomi',
             'Manager. He takes twenty percent.',
             'me',
             'Of the money?',
-            'lola',
+            'naomi',
             'Of the sandwiches.'
           ),
       ],
       ['See you later.', null],
     ],
-    ['lola', 'Mind the pigeon. He holds grudges.']
+    ['naomi', 'Mind the pigeon. He holds grudges.']
   );
 };
 
 export const giveSock = async () => {
   drop('sock');
   await talk(
-    'lola',
+    'naomi',
     "A sock! It doesn't match the other one at all. It's perfect.",
-    'lola',
+    'naomi',
     "I owe you one. Where's warm around here?",
     'me',
     'The kebab shop. There might be a show later. I might be the show.',
-    'lola',
+    'naomi',
     "Manager, get your coat. We're an audience."
   );
   S.f.crowd = true;
@@ -310,8 +310,8 @@ export const giveHalf = async () => {
     'dani',
     'You saved me half? HALF? I take back everything I wrote on your forehead.',
     'me',
-    'I need your charger. Alba left me a message.',
+    'I need your charger. Ingrid left me a message.',
     'dani',
-    'Lentil Alba? Take it. Take anything. Go!'
+    'Lentil Ingrid? Take it. Take anything. Go!'
   );
 };

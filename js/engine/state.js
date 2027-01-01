@@ -55,7 +55,7 @@ export const chapter3 = (n = 0) => ({
 });
 
 export const chapter4 = (n = 0) => ({
-  room: 'alba',
+  room: 'ingrid',
   x: 450,
   inv: [],
   n,
@@ -118,15 +118,15 @@ export const ui = {
   skip: null, // ends the line being said
   turn: 0, // goes up with each click, so an old walk knows it was interrupted
   face: 1, // 1 right, -1 left
+  visit: null, // Madame Colette at her door: [how the door moves, how she moves, whether she holds the shoes]
 };
 
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s && s.f && !s.f.end) {
     load(s);
-    // Older saves can hold a second pair of glasses, or be past the barrier without a ticket.
-    if (S.f.tie) S.f.shades = false;
-    if (S.room === 'metro' && !S.f.pass) S.x = Math.min(S.x, 360);
+    // Older saves can be past the barrier without a ticket.
+    if (S.room === 'metro' && !S.f.pass) S.x = Math.min(S.x, 410);
   }
 } catch {}
 
@@ -135,8 +135,6 @@ export const since3 = () => S.f.ex; // chapter 3 and later: the ex
 export const in4 = () => S.f.work; // chapter 4 only: late for work, the next morning
 export const in5 = () => S.f.dark; // chapter 5: the blackout, Tuesday night
 export const isNight = () => since2() && !in4(); // night outside
-
-export const bare = () => S.f.shades || S.f.tie; // the bear has lost his glasses: you wear them, or Dani does since you swapped them for the tie
 
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const leashed = () => S.f.dog && S.room !== 'park'; // in the park Manager is off the lead

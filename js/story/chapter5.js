@@ -7,7 +7,7 @@ import { draw, go, stand } from '../engine/stage.js';
 import { S, save, ui, wait } from '../engine/state.js';
 
 export const everyoneUp = () =>
-  ['albaUp', 'carmenUp', 'lolaUp', 'daniUp', 'yusufUp', 'ball', 'fire'].every(f => S.f[f]);
+  ['ingridUp', 'coletteUp', 'naomiUp', 'daniUp', 'yusufUp', 'ball', 'fire'].every(f => S.f[f]);
 
 export const together = () => (everyoneUp() ? finale() : undefined);
 
@@ -18,20 +18,20 @@ export const climb = async () => {
     stand();
     draw();
     return talk(
-      'alba',
+      'ingrid',
       'On my shoulders? In THOSE shoes? Take them off.',
       'me',
-      "They're Enrique's. They've seen worse. ...All right, all right.",
-      'alba',
+      "They're Enzo's. They've seen worse. ...All right, all right.",
+      'ingrid',
       'Now. Up you go. Ask me again before I change my mind.'
     );
   }
   await talk(
-    'alba',
+    'ingrid',
     'Three, two... UP! What have you been EATING?',
     'me',
     'You know exactly what. Wait there!',
-    'alba',
+    'ingrid',
     'Where would I GO?'
   );
   S.f.out5 = true;
@@ -48,20 +48,20 @@ const remember = async () => {
   drop('shoes');
   draw();
   await talk(
-    'carmen',
+    'colette',
     'His shoes. You even cleaned them.',
     'me',
     'That was the rain.',
-    'carmen',
-    "You want to know why I don't go out in the dark? Sit down. Ibiza, 1974. I was twenty-nine, and there was a power cut..."
+    'colette',
+    "You want to know why I don't go out in the dark? Sit down. Capri, 1974. I was twenty-nine, and there was a power cut..."
   );
   S.f.past = true;
   S.f.bag = S.inv;
   S.inv = [];
-  go('ibiza', 250);
+  go('capri', 250);
   await me(
     'A beach bar, a hundred people, and the lights go out. Everyone went home.',
-    'Everyone except one sailor in very white shoes.'
+    'Everyone except one sailor in very shiny shoes.'
   );
 };
 
@@ -71,11 +71,11 @@ export const dance = async () => {
   fx('flick');
   draw();
   await talk(
-    'enrique',
+    'enzo',
     'Oh. There you are.',
     'me',
     'Here I am.',
-    'enrique',
+    'enzo',
     "Now I can see your feet. But there's no music."
   );
   for (;;) {
@@ -83,10 +83,10 @@ export const dance = async () => {
       ['Then hum something, sailor.', 'Listen. The sea keeps time.', 'We could talk about boats.'],
       "There's no music."
     );
-    if (k === 0) await talk('enrique', 'Hmmm hmm HMMMM...', 'me', 'Stop. Please. A dog just left the beach.');
+    if (k === 0) await talk('enzo', 'Hmmm hmm HMMMM...', 'me', 'Stop. Please. A dog just left the beach.');
     else if (k === 2)
       await talk(
-        'enrique',
+        'enzo',
         'Well! The thing about a good anchor...',
         'me',
         'Forty minutes later, he was still on anchors.'
@@ -101,28 +101,28 @@ export const dance = async () => {
   fx('wave');
   await wait(1500);
   await talk(
-    'enrique',
+    'enzo',
     'One, two, three. One, two, three.',
     'me',
     'He danced like a wardrobe falling down the stairs. It was perfect.',
-    'enrique',
+    'enzo',
     "Keep the lighter. Then I'll always find you in the dark."
   );
   S.f.past = false;
   S.inv = S.f.bag;
   delete S.f.bag;
   S.f.shoes = true;
-  S.f.carmenUp = true;
+  S.f.coletteUp = true;
   take('lighter');
   go('landing', 280);
   await talk(
-    'carmen',
+    'colette',
     'After that, we danced in every power cut. In 1988 there were nine. What a year!',
     'me',
     'I have something in both eyes. Again.',
-    'carmen',
-    'And here I am, hiding from a blackout behind a door. Enrique would laugh at me.',
-    'carmen',
+    'colette',
+    'And here I am, hiding from a blackout behind a door. Enzo would laugh at me.',
+    'colette',
     "Keep the shoes on. Tonight they dance. And take my lighter, you'll need it. I'll see you on the roof!"
   );
 };
@@ -141,17 +141,17 @@ export const finale = async () => {
   stand();
   draw();
   await talk(
-    'alba',
+    'ingrid',
     'Look up.',
     'me',
     '...Wow. Were they always there?',
-    'carmen',
+    'colette',
     'Always. We just leave the lights on.',
     'me',
     'On Monday I needed four things. Something to smoke, papers, a filter and fire. All for me.',
     'me',
     'Tonight it was light, music, food and company.',
-    'carmen',
+    'colette',
     'Same recipe. Better party.',
     'dani',
     'THE TIE-BREAKER! One verse each. Kevin is the judge.',
@@ -175,7 +175,7 @@ export const finale = async () => {
     'A draw? In a TIE-breaker?',
     'me',
     'So we need another tie-breaker.',
-    'alba',
+    'ingrid',
     'He needs another tie.',
     'dani',
     "Oh! I found this down the back of the sofa. It's the last one in the building. You take it.",
@@ -196,16 +196,16 @@ const ENDINGS = [
       'Ahhh...',
       'me',
       "You know what? It's... fine. It's just a joint.",
-      'carmen',
+      'colette',
       'It always was, child.'
     );
     S.f.lit = true;
     fx('power');
     draw();
     await talk(
-      'alba',
+      'ingrid',
       'Oh. The lights are back.',
-      'lola',
+      'naomi',
       'Booo!',
       'yusuf',
       'Turn it off!',
@@ -226,19 +226,19 @@ const ENDINGS = [
       'One joint, seven people. Pass it round.',
       'yusuf',
       'Just one. For the meat.',
-      'lola',
+      'naomi',
       'For the music.',
-      'carmen',
-      'For Enrique.',
-      'gomez',
+      'colette',
+      'For Enzo.',
+      'novak',
       'Zzz... *puff* ...Zzz.',
       'dani',
       "And back to you! Oh. There's nothing left.",
-      'alba',
+      'ingrid',
       'You did all that, and you gave it away.',
       'me',
       'Best joint I never smoked.',
-      'alba',
+      'ingrid',
       'Come here, bathrobe.'
     );
     fx('cheer');
@@ -266,9 +266,9 @@ const ENDINGS = [
       'Cooooooo.',
       'parrot',
       'I CAN SEE THE LENTIL!',
-      'gomez',
+      'novak',
       'Zzz. Hee hee. Zzz.',
-      'alba',
+      'ingrid',
       'You got the whole neighbourhood high.',
       'me',
       "I've never quit so hard in my life."
@@ -288,20 +288,20 @@ export const lastChoice = async () => {
   card('The End', text, 'Try another ending', true);
 };
 
-const needScraps = () => !S.f.lolaUp && !has('scrap'); // Yusuf may leave the shop before you ask him
+const needScraps = () => !S.f.naomiUp && !has('scrap'); // Yusuf may leave the shop before you ask him
 
 export const things5 = {
-  alba: {
+  ingrid: {
     x: () => (S.room === 'roof' ? 500 : 520),
     look: () =>
       me(
         S.room === 'roof'
-          ? "Alba, looking at the stars. I'm looking at Alba."
-          : "Alba. Calm in a crisis. She's had practice. With me."
+          ? "Ingrid, looking at the stars. I'm looking at Ingrid."
+          : "Ingrid. Calm in a crisis. She's had practice. With me."
       ),
     use: () =>
       S.room === 'roof'
-        ? talk('alba', everyoneUp() ? "Everyone's here." : "It's beautiful up here. Who else can we get?")
+        ? talk('ingrid', everyoneUp() ? "Everyone's here." : "It's beautiful up here. Who else can we get?")
         : chat(
             () =>
               [
@@ -316,21 +316,21 @@ export const things5 = {
                       'Do you have something small and pointy?',
                       () => {
                         if (has('pin'))
-                          return talk('alba', "You have my hairpin. That's all the pointy I've got.");
+                          return talk('ingrid', "You have my hairpin. That's all the pointy I've got.");
                         take('pin');
                         draw();
                         return talk(
-                          'alba',
+                          'ingrid',
                           'A hairpin. My hair will never be the same.',
                           'me',
                           'Your hair is heroic.'
                         );
                       },
                     ],
-                ['Are you scared?', () => talk('alba', 'Of the dark? No. Of Kevin in a small space? Yes.')],
+                ['Are you scared?', () => talk('ingrid', 'Of the dark? No. Of Kevin in a small space? Yes.')],
                 ["We'll be fine.", null],
               ].filter(() => !S.f.out5),
-            ['alba', 'Said the person who got lost on a landing.']
+            ['ingrid', 'Said the person who got lost on a landing.']
           ),
   },
   parrot: {
@@ -347,16 +347,16 @@ export const things5 = {
     look: "Home. Dani's in there, in the dark, feeling guilty.",
     use: () => go('living', 850),
   },
-  carmenDoor: {
-    look: "Doña Carmen's door. There's a tiny orange glow through the keyhole.",
+  coletteDoor: {
+    look: "Madame Colette's door. There's a tiny orange glow through the keyhole.",
     use: () =>
-      S.f.carmenUp
+      S.f.coletteUp
         ? me("She's already on the roof. Eighty-one, and she took the ladder two steps at a time.")
         : talk(
             'me',
             'Knock, knock. Blackout party on the roof!',
-            'carmen',
-            "No, thank you. I don't go out in the dark. Not since Enrique.",
+            'colette',
+            "No, thank you. I don't go out in the dark. Not since Enzo.",
             'me',
             'She sounds sad. And I still have something of his.'
           ),
@@ -365,19 +365,19 @@ export const things5 = {
   lift: {
     look: () =>
       me(
-        S.f.albaUp
+        S.f.ingridUp
           ? 'Empty. It did one good thing, and now it can rest.'
           : 'The doors are shut, and the lift is stuck just below. I can hear Kevin.'
       ),
     use: () =>
-      S.f.albaUp
+      S.f.ingridUp
         ? me("I think we'll all take the stairs for a few years.")
         : talk(
             'me',
             'Are you two all right in there?',
             'parrot',
             'NO!',
-            'alba',
+            'ingrid',
             'There must be a way to wind this thing up by hand. Try the roof!'
           ),
   },
@@ -401,10 +401,10 @@ export const things5 = {
   },
   toPharmacy: {
     look: "Closed. No loudspeaker tonight. He's shouting by hand.",
-    use: () => talk('ramos', 'WE ARE CLOSED! MIND THE STEP!'),
+    use: () => talk('jensen', 'WE ARE CLOSED! MIND THE STEP!'),
   },
   corner: {
-    look: "Alba's street. But Alba's in my lift.",
+    look: "Ingrid's street. But Ingrid's in my lift.",
     use: () => me("There's nobody home. She's stuck in my lift, and that's where I'm needed."),
   },
   toPark: {
@@ -436,7 +436,7 @@ export const things5 = {
           'me',
           'Do you have any scraps for a dog?',
           'yusuf',
-          'For Manager? The best. Go and get him, and Lola too!'
+          'For Manager? The best. Go and get him, and Naomi too!'
         );
       }
       return chat(
@@ -477,7 +477,7 @@ export const things5 = {
                       "A cold barbecue is just a sad table. Light it, and I'll bring the whole spit."
                     ),
                 ],
-            S.f.lolaUp
+            S.f.naomiUp
               ? [
                   "Nice night, isn't it?",
                   () => talk('yusuf', 'First time I see stars from this door. I thought they closed.'),
@@ -519,31 +519,31 @@ export const things5 = {
     use: () => me('No power. The rematch will have to happen without it.'),
   },
   table2: { look: 'An empty table. Everybody has somewhere better to be.' },
-  lola: {
+  naomi: {
     x: () => (S.room === 'roof' ? 700 : 360),
-    look: "Lola. She's the only thing on this street that still works.",
+    look: "Naomi. She's the only thing on this street that still works.",
     use: () =>
       S.room === 'roof'
-        ? talk('lola', "Best stage I've ever had. No exit, but still.")
+        ? talk('naomi', "Best stage I've ever had. No exit, but still.")
         : chat(
             () => [
               [
                 'Come and play on our roof! We need music.',
                 () =>
                   talk(
-                    'lola',
+                    'naomi',
                     "A roof, in a blackout? I'd love to. But Manager's afraid of dark stairs, and I don't leave without Manager.",
-                    'lola',
+                    'naomi',
                     "He'd only follow you for one thing, and it's on that spit."
                   ),
               ],
               [
                 'Where did everyone go?',
-                () => talk('lola', 'Home, to look for candles. They left their chips. Manager handled that.'),
+                () => talk('naomi', 'Home, to look for candles. They left their chips. Manager handled that.'),
               ],
               ['Stay here.', null],
             ],
-            ['lola', "Where would I go? The metro's stopped in a circle."]
+            ['naomi', "Where would I go? The metro's stopped in a circle."]
           ),
     on: {},
   },
@@ -562,10 +562,10 @@ export const things5 = {
         await talk(
           'dog',
           'WOOF! *munch* WOOF!',
-          'lola',
+          'naomi',
           "He's off! Up the stairs! Wait for me, you fluffy traitor!"
         );
-        S.f.lolaUp = true;
+        S.f.naomiUp = true;
         fx('door');
         draw();
       },
@@ -652,9 +652,9 @@ export const things5 = {
                       'At a very sad concert.'
                     ),
                 ],
-                S.f.lolaUp
+                S.f.naomiUp
                   ? [
-                      "Lola's on the roof. The tie-breaker is ON!",
+                      "Naomi's on the roof. The tie-breaker is ON!",
                       async () => {
                         await talk(
                           'dani',
@@ -689,14 +689,14 @@ export const things5 = {
           ),
     on: {},
   },
-  gomez: {
+  novak: {
     x: 400,
-    look: "Gomez, asleep in a deckchair. Nobody can ring his buzzer tonight. It's the best night of his life.",
+    look: "Novak, asleep in a deckchair. Nobody can ring his buzzer tonight. It's the best night of his life.",
     use: () =>
       me(
         S.f.crank
           ? "He's smiling. I've never seen his teeth before."
-          : "His pillow is an iron handle. If I just pull it out, he'll wake up, and then he'll be Gomez again."
+          : "His pillow is an iron handle. If I just pull it out, he'll wake up, and then he'll be Novak again."
       ),
     on: {
       cushion: async () => {
@@ -707,7 +707,7 @@ export const things5 = {
         await talk(
           'me',
           'Slowly... slowly... and swap.',
-          'gomez',
+          'novak',
           'Zzz. Five stars. Zzz.',
           'me',
           'Second time this week. I should put it on my CV.'
@@ -715,12 +715,12 @@ export const things5 = {
       },
     },
   },
-  carmen: {
+  colette: {
     x: 420,
-    look: 'Doña Carmen, in the dark, on a roof, tapping one foot.',
+    look: 'Madame Colette, in the dark, on a roof, tapping one foot.',
     use: () =>
       talk(
-        'carmen',
+        'colette',
         everyoneUp() ? 'Now, THIS is a blackout.' : "Lovely. Now hurry up with the rest, I'm eighty-one."
       ),
     on: {},

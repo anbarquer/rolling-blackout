@@ -1,10 +1,11 @@
 // The night pharmacy.
 import { pigeon } from '../art/animals.js';
-import { ramos } from '../art/people.js';
+import { jensen } from '../art/people.js';
 import { E, L, NOP, P, R, T, hotspot } from '../art/shapes.js';
 import { me, talk } from '../engine/dialogue.js';
 import { go } from '../engine/stage.js';
-import { askRamos } from '../story/chapter3.js';
+import { S } from '../engine/state.js';
+import { askJensen } from '../story/chapter3.js';
 
 export const art = {
   back: () =>
@@ -45,17 +46,19 @@ export const art = {
       R(370, 70, 520, 120, '#fff'),
       ...[0, 1].map(j => R(370, 122 + j * 62, 520, 8, '#b9d3c8')),
       ...Array.from({ length: 26 }, (_, i) =>
-        R(
-          380 + (i % 13) * 39,
-          (i < 13 ? 84 : 146) + ((i * 7) % 3) * 4,
-          28,
-          38 - ((i * 7) % 3) * 4,
-          ['#4aa3b5', '#ffb8c6', '#22b573', '#ffd27a', '#e8705a'][(i * 3) % 5],
-          'rx="2"'
-        )
+        i === 12 && S.f.condom // the third pink box on the top shelf is the one you got
+          ? ''
+          : R(
+              380 + (i % 13) * 39,
+              (i < 13 ? 84 : 146) + ((i * 7) % 3) * 4,
+              28,
+              38 - ((i * 7) % 3) * 4,
+              ['#4aa3b5', '#ffb8c6', '#22b573', '#ffd27a', '#e8705a'][(i * 3) % 5],
+              'rx="2"'
+            )
       )
     ) +
-    hotspot('ramos', `<g transform="translate(640 412)">${ramos()}</g>`) +
+    hotspot('jensen', `<g transform="translate(640 412)">${jensen()}</g>`) +
     R(440, 176, 410, 110, '#bfeeff', `opacity=".28" ${NOP}`) +
     L('M440 176V284M850 176V284M440 176H850', '#8fb5ad', 6, NOP) +
     P('M460 270L540 184h30L490 270z', '#fff', `opacity=".35" ${NOP}`) +
@@ -72,22 +75,24 @@ export const art = {
     hotspot('pigeon2', pigeon(470, 257)),
 };
 
+const choosing = () => S.f.boxes && !S.f.condom; // the pharmacist is waiting to hear which box
+
 export const things = {
   toStreet3: {
     n: 'the street',
     x: 90,
     look: "The street. It's quieter than in here.",
-    use: () => go('street', 350),
+    use: () => go('street', 414),
   },
 
-  ramos: {
+  jensen: {
     n: 'the pharmacist',
     x: 500,
-    look: "His badge says 'Ramos'. His loudspeaker says it louder.",
-    use: askRamos,
+    look: "His badge says 'Jensen'. His loudspeaker says it louder.",
+    use: askJensen,
     on: {
-      condom: () => talk('ramos', 'NO RETURNS!'),
-      half: () => talk('ramos', 'THAT IS NOT MEDICINE. ALTHOUGH...'),
+      condom: () => talk('jensen', 'NO RETURNS!'),
+      half: () => talk('jensen', 'THAT IS NOT MEDICINE. ALTHOUGH...'),
     },
   },
 
@@ -95,20 +100,35 @@ export const things = {
     n: 'a health poster',
     x: 240,
     look: "'HEALTH WEEK. Free condoms. Just ask.' Just ask. As if it were that easy.",
-    use: () => me("I'll leave it there. Somebody shy might need it. Somebody else shy."),
+    use: () =>
+      me(
+        choosing()
+          ? 'The packet on the poster is pink. For once, I hope the advert is telling the truth.'
+          : "I'll leave it there. Somebody shy might need it. Somebody else shy."
+      ),
   },
 
   scale: {
     n: 'the scales',
     x: 300,
     look: 'The kind that prints your weight and your fortune.',
-    use: () => me("It says: 'One kebab heavier. Love is near. Speak clearly.'"),
+    use: () =>
+      me(
+        choosing()
+          ? "It says: 'Well spoken. Now aim for the top shelf.' These scales know too much."
+          : "It says: 'One kebab heavier. Love is near. Speak clearly.'"
+      ),
   },
 
   shelves: {
     n: 'the shelves',
     x: 480,
-    look: "Something for every problem. Nothing for 'said it was only a lentil'.",
+    look: () =>
+      me(
+        choosing()
+          ? 'Two shelves, five colours and no labels. One of those boxes is mine.'
+          : "Something for every problem. Nothing for 'said it was only a lentil'."
+      ),
     use: () => me("They're behind the glass. So is my dignity."),
   },
 
@@ -116,13 +136,16 @@ export const things = {
     n: 'the loudspeaker',
     x: 700,
     look: "It's pointed at the street. Why is it pointed at the street?",
-    use: () => talk('ramos', 'DO NOT TOUCH THE LOUDSPEAKER!'),
+    use: () => talk('jensen', 'DO NOT TOUCH THE LOUDSPEAKER!'),
   },
 
   pigeon2: {
     n: 'the pigeon',
     x: 440,
     look: "The same pigeon. He's following my life like a series.",
-    use: () => talk('pigeon', 'Coo.', 'me', "He's judging me. In a pharmacy. He's a pigeon."),
+    use: () =>
+      choosing()
+        ? talk('pigeon', 'Coo. Coo. Coo.', 'me', 'Three coos, staring at the pink boxes. Is he... helping me?')
+        : talk('pigeon', 'Coo.', 'me', "He's judging me. In a pharmacy. He's a pigeon."),
   },
 };

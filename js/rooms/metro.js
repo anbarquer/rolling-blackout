@@ -1,6 +1,6 @@
 // The metro station.
 import { dog } from '../art/animals.js';
-import { lola } from '../art/people.js';
+import { naomi } from '../art/people.js';
 import { E, L, P, R, T, hotspot } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
 import { me, talk } from '../engine/dialogue.js';
@@ -21,9 +21,9 @@ export const art = {
       3
     ) +
     R(0, 0, 960, 60, '#1f4f8a') +
-    T(300, 40, 26, '#fff', 'Plaza General Ruiz') +
+    T(300, 40, 26, '#fff', 'Professor Rao Square') +
     P('M0 372H960V480H0z', '#7f8c90') +
-    L('M0 420H400M150 372l-30 108M330 372l-20 108', '#6b787c', 3) +
+    L('M0 420H450M150 372l-30 108M330 372l-20 108', '#6b787c', 3) +
     hotspot(
       'toStreet6',
       R(12, 96, 110, 280, '#33464a'),
@@ -50,8 +50,9 @@ export const art = {
       T(225, 151, 16, '#d9402f', 'Line 7'),
       T(225, 195, 11, '#333', 'circle line')
     ) +
-    hotspot('lola', `<g transform="translate(240 424)">${lola()}</g>`) +
+    hotspot('naomi', `<g transform="translate(240 424)">${naomi()}</g>`) +
     hotspot('dog', dog(150, 432)) +
+    '<g transform="translate(50 0)">' +
     hotspot(
       'train',
       R(500, 104, 470, 276, '#d9533a', 'rx="18"'),
@@ -89,10 +90,11 @@ export const art = {
             P('M420 222L484 250V264L420 236z', '#33464a') +
             E(452, 302, 20, 27, '#d9402f') +
             P('M437 292L467 305V314L437 301z', '#fff')
-    ),
+    ) +
+    '</g>',
   // ...and behind this, the near side, which reaches the bottom of the screen.
   front: () =>
-    `<g data-h="gate">${
+    `<g data-h="gate" transform="translate(50 0)">${
       E(450, 480, 74, 10, '#0005') +
       R(388, 356, 124, 136, '#c9d0d2', 'rx="8"') +
       P('M388 366q0-10 10-10h104q10 0 10 10v12H388z', '#eef2f2') +
@@ -109,7 +111,7 @@ export const things = {
     n: 'the way out',
     x: 100,
     look: 'Up to the street. Away from responsibility.',
-    use: () => go('street', 530),
+    use: () => go('street', 500),
   },
 
   map: {
@@ -117,12 +119,12 @@ export const things = {
     x: 230,
     look: "Line 7. It's a circle. Whatever happens, you end up where you started.",
     use: () =>
-      me('Plaza General Ruiz, six more stops, then Siesta Street. The long way round, by the look of it.'),
+      me('Professor Rao Square, six more stops, then Mary Jane Street. The long way round, by the look of it.'),
   },
 
   gate: {
     n: 'the ticket barrier',
-    x: 360,
+    x: 410,
     look: () =>
       me(
         S.f.pass
@@ -145,7 +147,7 @@ export const things = {
 
   train: {
     n: 'the train',
-    x: () => (S.f.pass ? 690 : 360),
+    x: () => (S.f.pass ? 740 : 410),
     look: "Line 7. The doors open for one second, then slam. It's a very ambitious train.",
     use: takeTrain,
     on: {

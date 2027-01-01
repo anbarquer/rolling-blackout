@@ -1,5 +1,6 @@
 // The living room.
-import { dim } from '../art/scenery.js';
+import { teddy } from '../art/animals.js';
+import { dim, microphone } from '../art/scenery.js';
 import { E, L, NOP, P, R, T, door, hotspot, mouth } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
 import { me } from '../engine/dialogue.js';
@@ -52,7 +53,12 @@ export const art = {
       E(216, 336, 14, 13, '#57508a'),
       R(180, 278, 72, 20, S.f.unplug ? '#1b1830' : '#4a3a6e'),
       T(216, 293, 13, '#ff8ab0', 'SING!'),
-      S.f.mic ? '' : L('M250 268l26-26', '#bbb', 5) + E(280, 238, 9, 9, '#555'),
+      S.f.mic
+        ? ''
+        : L('M238 264q38-6 38 24t-22 30', '#111', 3) +
+          E(254, 318, 4, 4, '#bbb') +
+          R(226, 260, 22, 9, '#111', 'rx="3"') +
+          microphone(236, 264, 14),
       S.f.cable
         ? ''
         : S.f.unplug
@@ -110,7 +116,7 @@ export const art = {
           P('M584 326q26-22 32 2q2 14-14 16h-18z', '#a96c47'),
           in4()
             ? S.f.tie
-              ? P('M350 300l12 2-2 9-10-2zM365 303l11 2-2 9-9-2z', '#14090d')
+              ? `<g transform="translate(364 298) rotate(82) scale(.66)">${teddy()}</g>`
               : P('M340 299l38 7-2 12-38-7z', '#d9402f') +
                 L('M348 301l-2 11M358 303l-2 11M368 305l-2 11', '#ffc94d', 3)
             : '',

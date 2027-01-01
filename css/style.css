@@ -540,6 +540,44 @@ main.menu {
     opacity: 0;
   }
 }
+.leaf {
+  transform-origin: 230px 0;
+}
+.leaf.open,
+.leaf.opening {
+  transform: scaleX(0.16);
+}
+.leaf.opening {
+  animation: leaf 0.5s;
+}
+.leaf.closing {
+  animation: leaf 0.5s 0.35s reverse both;
+}
+@keyframes leaf {
+  from {
+    transform: none;
+  }
+  to {
+    transform: scaleX(0.16);
+  }
+}
+.visit.enter {
+  animation: visit 0.45s 0.35s both;
+}
+.visit.leave {
+  opacity: 0;
+  animation: visit 0.4s reverse;
+}
+@keyframes visit {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .zz {
   animation: zz 3s infinite ease-in-out;
 }

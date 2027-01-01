@@ -1,5 +1,5 @@
-// Ibiza, 1974.
-import { enrique } from '../art/people.js';
+// Capri, 1974.
+import { enzo } from '../art/people.js';
 import { gloom, stars } from '../art/scenery.js';
 import { E, L, NOP, P, R, T, hotspot, placeAt } from '../art/shapes.js';
 import { chat, me, talk } from '../engine/dialogue.js';
@@ -20,7 +20,7 @@ export const art = {
       P('M60 286h170l-22 30H84z', '#8a3f2a'),
       L('M140 286V196', '#d9a05a', 5),
       P('M146 200l58 74h-58z', '#f4efe2'),
-      T(146, 308, 13, '#f4efe2', 'Dolores')
+      T(146, 308, 13, '#f4efe2', 'Marina')
     ) +
     P('M0 340Q300 318 620 342T960 332V480H0z', S.f.lamp ? '#d9a56a' : '#8a6a5a') +
     R(690, 120, 270, 22, '#6b4a1e') +
@@ -28,7 +28,7 @@ export const art = {
     R(716, 172, 14, 210, '#6b4a1e') +
     R(700, 278, 260, 18, '#c98a5a') +
     R(712, 296, 248, 92, '#7a3f2a') +
-    T(836, 346, 26, '#ffc94d', 'Bar Sol') +
+    T(836, 346, 26, '#ffc94d', 'Bar Luna') +
     R(760, 196, 180, 8, '#6b4a1e') +
     [0, 1, 3, 4]
       .map(i =>
@@ -63,8 +63,8 @@ export const art = {
         ? P('M554 214q-10-12 0-28q10 16 0 28z', '#ff8a2a', 'class="fl" style="transform-origin:554px 214px"')
         : ''
     ) +
-    (S.f.dance ? '' : hotspot('enrique', placeAt(650, enrique, 430), R(0, 0, 1, 1, 'none'))) +
-    (S.f.dance ? placeAt(390, enrique, 446) : '') +
+    (S.f.dance ? '' : hotspot('enzo', placeAt(650, enzo, 430), R(0, 0, 1, 1, 'none'))) +
+    (S.f.dance ? placeAt(390, enzo, 446) : '') +
     (S.f.lamp ? '' : gloom(0.3)),
 };
 
@@ -72,7 +72,7 @@ export const things = {
   sea: {
     n: 'the sea',
     x: 200,
-    look: "His boat's called Dolores. They're always called Dolores.",
+    look: "His boat's called Marina. They're always called Marina.",
     use: () => me('Flat and black, and full of stars. It was breathing in and out, like something asleep.'),
   },
 
@@ -107,10 +107,10 @@ export const things = {
     },
   },
 
-  enrique: {
+  enzo: {
     n: 'a sailor',
     x: 560,
-    look: "White suit, white shoes, sitting out the dark as if he'd paid for a ticket.",
+    look: "White suit, brown shoes, sitting out the dark as if he'd paid for a ticket.",
     use: () =>
       chat(
         () => [
@@ -118,11 +118,11 @@ export const things = {
             'Do you dance, sailor?',
             () =>
               talk(
-                'enrique',
+                'enzo',
                 "In this dark? I'd step on you. These shoes are new.",
                 'me',
                 "They're very white.",
-                'enrique',
+                'enzo',
                 "They're for dancing. I've never dared."
               ),
           ],
@@ -130,26 +130,26 @@ export const things = {
             'Do you have a light?',
             () => {
               if (has('dry') || has('flame'))
-                return talk('enrique', 'You already have my lighter. Next you will want my boat.');
+                return talk('enzo', 'You already have my lighter. Next you will want my boat.');
               take('dry');
               draw();
               return talk(
-                'enrique',
+                'enzo',
                 "I have a lighter, but it's empty. I carry it to look interesting.",
                 'me',
                 'Does it work?',
-                'enrique',
+                'enzo',
                 "You're still talking to me."
               );
             },
           ],
           ["Don't go anywhere.", null],
         ],
-        ['enrique', "Señorita, I can't see where anywhere is."]
+        ['enzo', "Signorina, I can't see where anywhere is."]
       ),
     on: {
-      dry: () => talk('enrique', 'Keep it. It looks better on you.'),
-      brandy: () => talk('enrique', 'No, thank you. I get honest.'),
+      dry: () => talk('enzo', 'Keep it. It looks better on you.'),
+      brandy: () => talk('enzo', 'No, thank you. I get honest.'),
       flame: () => me('Not him. The lantern.'),
     },
   },

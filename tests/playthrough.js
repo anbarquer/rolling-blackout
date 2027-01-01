@@ -74,6 +74,9 @@ export default async () => {
 
     await h('jacket');
     want('flyer', 'dead');
+    await h('water'); // not without the pill
+    await h('nightstand');
+    no('pill'); // the box is empty
     await h('toLiving');
     await h('toBalcony');
     if (!$('[data-h="toBalcony"]')) throw Error('balcony should need sunglasses');
@@ -81,6 +84,12 @@ export default async () => {
     await h('pizza');
     want('fish');
     await h('toKitchen');
+    await h('bin');
+    await say('paper ball');
+    await say('Eyes closed');
+    await h('bin');
+    await say('Have a rummage');
+    want('pill');
     await h('freezer');
     no('ice');
     await use('fish', 'cat');
@@ -118,7 +127,8 @@ export default async () => {
     await h('toBed');
     await h('mirror');
     await h('teddy');
-    await h('water');
+    await use('pill', 'water');
+    no('pill');
     await h('toLiving');
     await h('dani');
     await say('rolling papers');
@@ -132,11 +142,11 @@ export default async () => {
     await h('toBalcony');
     await h('chairs');
     want('joint'); // no fire yet
-    await use('cat', 'carmen');
+    await use('cat', 'colette');
     want('lighter');
     no('cat', 'dead');
     await join('joint', 'lighter');
-    if ($('#card').hidden || $('#ct').textContent !== tr('The Munchies'))
+    if ($('#card').hidden || $('#ct').textContent !== tr('Rebooting the System'))
       throw Error('chapter 1 has no ending');
 
     if ($('#two').disabled) throw Error('chapter 2 should be open now');
@@ -149,10 +159,10 @@ export default async () => {
     await h('toKitchen');
     await h('toLanding');
     await h('toStreet');
-    if ($('[data-h="lola"]')) throw Error('dark stairs should block the way');
+    if ($('[data-h="naomi"]')) throw Error('dark stairs should block the way');
     await h('switch');
     await h('toStreet');
-    if ($('[data-h="lola"]')) throw Error('light should not stay on');
+    if ($('[data-h="naomi"]')) throw Error('light should not stay on');
     await h('toKitchen2');
     await h('toLiving2');
     await h('pizza');
@@ -170,7 +180,7 @@ export default async () => {
     await use('crust', 'switch');
     no('crust');
     await h('toStreet');
-    await h('lola');
+    await h('naomi');
     await say('watch me');
     await say('later');
     await h('toShop');
@@ -183,7 +193,7 @@ export default async () => {
     await h('machine');
     if (!$('#opts').hidden) throw Error('should need an audience');
     await h('toStreet2');
-    await use('sock', 'lola');
+    await use('sock', 'naomi');
     no('sock');
     await h('toShop');
     await h('machine');
@@ -193,7 +203,7 @@ export default async () => {
     await h('toKitchen2');
     await h('toLiving2');
     await h('toBalcony');
-    await use('lighter', 'carmen');
+    await use('lighter', 'colette');
     no('lighter');
     await h('toLiving3');
     await h('toKitchen');
@@ -205,7 +215,7 @@ export default async () => {
     await say('bathrobe on');
     await say('looking back');
     await say('roll it up');
-    if ($('#card').hidden || $('#ct').textContent !== tr('The Ex')) throw Error('chapter 2 has no ending');
+    if ($('#card').hidden || $('#ct').textContent !== tr('Reliving the Past')) throw Error('chapter 2 has no ending');
 
     // chapter 3
     const here = id => !!$(`[data-h="${id}"]`);
@@ -215,7 +225,7 @@ export default async () => {
     await h('yusuf');
     await say('strip paint');
     await say('Goodnight');
-    await h('lola');
+    await h('naomi');
     await say('for a walk');
     await say('Goodnight');
     await h('toStreet2');
@@ -224,7 +234,7 @@ export default async () => {
     await h('toPark');
     if (here('statue')) throw Error('park should need the dog');
     await h('toPharmacy');
-    await h('ramos');
+    await h('jensen');
     no('condom');
     await h('toStreet3');
     await h('toLanding2');
@@ -246,24 +256,35 @@ export default async () => {
     await h('toStreet');
     await h('corner');
     await h('buzzer');
-    await say('Gomez');
+    await say('Novak');
     await h('buzzer');
     await say('lentil');
-    await h('toAlba');
-    if (here('alba')) throw Error('door should need a condom and fresh breath');
+    await h('toIngrid');
+    if (here('ingrid')) throw Error('door should need a condom and fresh breath');
     await h('toStreet4');
     await h('toPharmacy');
-    await h('ramos');
+    await h('jensen');
     await say('special evening');
     await say('raincoat');
     await say('CONDOMS');
+    no('condom');
+    await h('campaign');
+    await h('scale');
+    await h('pigeon2');
+    await h('jensen');
+    await say('Blue'); // wrong box
+    no('condom');
+    await h('jensen');
+    await say('Pink');
+    await say('Top shelf');
+    await say('The third one');
     want('condom');
     await h('toStreet3');
     await h('corner');
     await h('buzzer');
     await say('lentil');
-    await h('toAlba');
-    if (here('alba')) throw Error('door should need fresh breath');
+    await h('toIngrid');
+    if (here('ingrid')) throw Error('door should need fresh breath');
     await h('toStreet4');
     await h('toShop');
     await use('cable', 'dog');
@@ -271,7 +292,7 @@ export default async () => {
     if (here('dog')) throw Error('dog should be on the lead');
     await h('toStreet2');
     await h('corner');
-    if (here('buzzer')) throw Error('dog should not come to Alba');
+    if (here('buzzer')) throw Error('dog should not come to Ingrid');
     await h('toPark');
     await h('stick');
     await use('stick', 'dog2');
@@ -288,7 +309,7 @@ export default async () => {
     want('mint');
     await h('toStreet5');
     await h('toShop');
-    await h('lola');
+    await h('naomi');
     if (!here('dog')) throw Error('dog should be back');
     await use('mint', 'yusuf');
     no('mint');
@@ -296,26 +317,26 @@ export default async () => {
     await h('corner');
     await h('buzzer');
     await say('lentil');
-    await h('toAlba');
-    await h('alba');
+    await h('toIngrid');
+    await h('ingrid');
     await say('wrong');
     await say('moment');
     await h('player');
-    await say('Boleros');
+    await say('Ciao Marina');
     await h('sofa2');
     await use('blanket', 'parrot');
-    await use('lentil', 'alba');
+    await use('lentil', 'ingrid');
     no('lentil');
-    await h('alba');
+    await h('ingrid');
     no('condom');
-    if ($('#card').hidden || $('#ct').textContent !== tr('Late for Work'))
+    if ($('#card').hidden || $('#ct').textContent !== tr('Get a Life'))
       throw Error('chapter 3 has no ending');
 
     // chapter 4
     $('#go').click();
     await settle();
     await h('bedroomDoor');
-    await h('alba');
+    await h('ingrid');
     await say('jacket');
     await say('tonight');
     await h('bedroomDoor');
@@ -327,23 +348,24 @@ export default async () => {
     await h('toShop');
     if (here('yusuf')) throw Error('kebab shop should be closed');
     await h('toLanding2');
-    await h('carmenDoor');
+    await h('coletteDoor');
     await h('switch');
     want('crust');
-    await h('carmenDoor');
+    await h('coletteDoor');
     await h('toKitchen2');
     await h('toLiving2');
     await h('dani');
     await say('pull the tie');
     await h('dani');
-    await say('Swap');
+    await say('my sunglasses'); // you keep those
     await h('toBalcony');
-    if (here('carmen')) throw Error('balcony should be closed');
+    if (here('colette')) throw Error('balcony should be closed');
     await h('toBed');
     await h('teddy');
-    if (JSON.parse(localStorage.getItem('rolling-blackout')).f.shades)
-      throw Error('the bear gave out a second pair of glasses');
+    want('teddy');
     await h('toLiving');
+    await use('teddy', 'dani');
+    no('teddy');
     await h('toKitchen');
     await h('toLanding');
     await h('toStreet');
@@ -365,10 +387,10 @@ export default async () => {
       new MouseEvent('click', { bubbles: true, clientX: box.left + box.width * 0.9, clientY: box.top + 2 })
     );
     await settle();
-    if (JSON.parse(localStorage.getItem('rolling-blackout')).x !== 360)
+    if (JSON.parse(localStorage.getItem('rolling-blackout')).x !== 410)
       throw Error('walked through the barrier without a ticket');
     await h('train');
-    await h('lola');
+    await h('naomi');
     await say('spare ticket');
     await say('good shift');
     want('ticket');
@@ -385,7 +407,7 @@ export default async () => {
     await h('train'); // there and back again
     await use('badge', 'punch');
     no('card');
-    await h('toRuiz');
+    await h('toRao');
     if (here('portrait')) throw Error('should need a card');
     await h('umbrella');
     await use('umbrella', 'clock');
@@ -396,9 +418,9 @@ export default async () => {
     await h('toMetro'); // leaving after clocking in must not lock you out
     if (!here('train')) throw Error('locked out of the metro');
     await h('train');
-    await h('toRuiz');
-    if (here('portrait')) throw Error('should need Gomez');
-    await h('gomez');
+    await h('toRao');
+    if (here('portrait')) throw Error('should need Novak');
+    await h('novak');
     await say('at nine');
     await say('Hang in');
     await h('coffee3');
@@ -406,9 +428,9 @@ export default async () => {
     no('milk');
     await h('coffee3');
     await say('milk');
-    await use('milk', 'gomez');
-    await h('toRuiz');
-    await h('ruiz');
+    await use('milk', 'novak');
+    await h('toRao');
+    await h('rao');
     await say('Nothing.'); // wrong answer: same question again
     await say('prototype');
     await say('encore');
@@ -422,20 +444,20 @@ export default async () => {
     await settle();
     await h('panel');
     await h('hatch');
-    await h('alba');
+    await h('ingrid');
     await say('pointy');
     await say('fine');
     await use('pin', 'hatch');
     no('pin');
-    await h('alba');
+    await h('ingrid');
     await say('lift me');
     want('shoes');
     await say('lift me');
     if (!here('toRoof')) throw Error('should be on the landing');
     await h('lift');
-    await h('carmenDoor');
+    await h('coletteDoor');
     await h('toRoof');
-    await h('gomez');
+    await h('novak');
     no('crank');
     await h('winch');
     await h('toLanding3');
@@ -456,12 +478,12 @@ export default async () => {
     await say('barbecue');
     await say('scraps');
     await say('Keep turning');
-    await h('lola');
+    await h('naomi');
     await say('music');
     await say('Stay');
     await use('scrap', 'dog');
     no('scrap');
-    if (here('lola')) throw Error('Lola should have left');
+    if (here('naomi')) throw Error('Naomi should have left');
     await h('toStreet2');
     await h('toLanding2');
     await h('toKitchen2');
@@ -471,17 +493,17 @@ export default async () => {
     if (here('dani')) throw Error('Dani should have left');
     await h('toKitchen');
     await h('toRoof');
-    await use('cushion', 'gomez');
+    await use('cushion', 'novak');
     want('crank');
     await use('crank', 'winch');
-    if (!here('alba')) throw Error('Alba should be free');
+    if (!here('ingrid')) throw Error('Ingrid should be free');
     await use('disco', 'wire');
     await use('box', 'bbq');
     await h('toLanding3');
-    await use('shoes', 'carmenDoor');
-    if (!here('lantern')) throw Error('should be in Ibiza');
+    await use('shoes', 'coletteDoor');
+    if (!here('lantern')) throw Error('should be in Capri');
     no('shoes');
-    await h('enrique');
+    await h('enzo');
     await say('dance');
     await say('light');
     await say('go anywhere');
@@ -519,18 +541,18 @@ export default async () => {
     if (new Set(endings).size !== 3) throw Error('endings should differ');
     const result = $('#cp').textContent;
 
-    // chapter 5 again, with Yusuf leaving before Lola: both ways to get the scraps afterwards
+    // chapter 5 again, with Yusuf leaving before Naomi: both ways to get the scraps afterwards
     for (const from of ['spit', 'yusuf']) {
       await chapter('#five');
-      await h('alba');
+      await h('ingrid');
       await say('pointy');
       await say('fine');
       await use('pin', 'hatch');
-      await h('alba');
+      await h('ingrid');
       await say('lift me');
       await say('lift me');
-      await use('shoes', 'carmenDoor');
-      await h('enrique');
+      await use('shoes', 'coletteDoor');
+      await h('enzo');
       await say('light');
       await say('go anywhere');
       await h('bottle');
@@ -562,7 +584,7 @@ export default async () => {
         await h('toShop');
       }
       await use('scrap', 'dog');
-      if (here('lola')) throw Error('Lola should have left');
+      if (here('naomi')) throw Error('Naomi should have left');
     }
     console.log('PASS', result);
     return 'PASS: ' + result;
