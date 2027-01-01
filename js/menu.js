@@ -1,0 +1,141 @@
+// The main menu, and how each chapter opens.
+import { run } from './engine/actions.js';
+import { card } from './engine/card.js';
+import { me, talk } from './engine/dialogue.js';
+import { clean } from './engine/language.js';
+import { draw, pan, stand } from './engine/stage.js';
+import { $, S, in4, in5, load, since2, since3, ui } from './engine/state.js';
+import { forgetWalk } from './engine/walk.js';
+import { lastChoice } from './story/chapter5.js';
+
+const INTRO = clean($('cp'));
+
+export const menu = () =>
+  in5()
+    ? card(
+        'Lights Out',
+        'The whole city is dark, and everyone you like is stuck somewhere in it.',
+        'Keep going',
+        true
+      )
+    : in4()
+    ? card(
+        'Late for Work',
+        'It is Tuesday, you are late, and you have no idea where you work.',
+        'Keep going',
+        true
+      )
+    : since3()
+    ? card('The Ex', 'Someone was listening when you sang, and your phone is dead.', 'Keep going', true)
+    : since2()
+    ? card(
+        'The Munchies',
+        'Your stomach is making demands, and the kitchen contains one lentil.',
+        'Keep going',
+        true
+      )
+    : card('Rolling Blackout', INTRO, S.n ? 'Keep going' : 'Get out of bed', true);
+
+export const begin = state => {
+  if (state) {
+    load(state);
+    ui.sel = null;
+    ui.looking = false;
+    ui.face = 1;
+    ui.turn++;
+    forgetWalk();
+  }
+  $('card').hidden = true;
+  $('game').classList.remove('menu');
+  $('stage').inert = false;
+  if (S.f.end === 5) {
+    S.f.end = 0;
+    S.f.smoke = S.f.haze = S.f.lit = false;
+  } // back to the last choice
+  draw();
+  stand();
+  pan(S.x);
+  if (S.f.finale) return run(lastChoice);
+  if (in5()) {
+    if (!S.f.ran) {
+      S.f.ran = true;
+      run(() =>
+        talk(
+          'me',
+          'Who turned off the lights?',
+          'alba',
+          'Everything stopped. The lift, the lights, the whole street.',
+          'parrot',
+          'THIS IS THE END! GOODNIGHT!',
+          'me',
+          'Out of order since 2009. It worked for one minute. ONE.',
+          'alba',
+          "And Dani's karaoke tie-breaker was about to start. You even wore a tie.",
+          'me',
+          "It's a TIE-breaker. You wear a tie.",
+          'alba',
+          'Get us out of here, bathrobe.'
+        )
+      );
+    }
+  } else if (in4()) {
+    if (!S.f.ran) {
+      S.f.ran = true;
+      run(() =>
+        talk(
+          'me',
+          "I'm late! I'm late for... for...",
+          'me',
+          'What do I actually do for a living?',
+          'alba',
+          "Don't look at me.",
+          'me',
+          "My work pass will know. It's in my denim jacket, at home.",
+          'me',
+          "And I can't go in a bathrobe. I need a jacket, a tie and proper shoes. By now, basically."
+        )
+      );
+    }
+  } else if (since3()) {
+    if (!S.f.told) {
+      S.f.told = true;
+      run(() =>
+        talk(
+          'lola',
+          'Hey, bathrobe! A girl was at the window while you sang. Laughing. Then crying. Then laughing.',
+          'lola',
+          "She said: 'Tell the bathrobe to charge its phone.'",
+          'me',
+          '...Alba.',
+          'yusuf',
+          'The ex?',
+          'me',
+          "The ex. And my phone's in my nightstand, dead since yesterday.",
+          'me',
+          "Dani's gone home to lie down. I kept half the kebab, because a promise is a promise."
+        )
+      );
+    }
+  } else if (since2()) {
+    if (!S.f.hungry) {
+      S.f.hungry = true;
+      run(() =>
+        talk(
+          'me',
+          'I have never been this hungry. I could eat the sofa.',
+          'dani',
+          "I'm on the sofa.",
+          'me',
+          'I need real food. Hot, wrapped, and bad for me. And I have no money at all.'
+        )
+      );
+    }
+  } else if (!S.n)
+    run(() =>
+      me(
+        'Ow. Ow. Ow. Who put a drum kit in my skull?',
+        'I need a joint. For that I need weed, papers, a filter and fire.',
+        'I have... let me check... none of those.'
+      )
+    );
+};

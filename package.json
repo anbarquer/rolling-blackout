@@ -1,0 +1,14 @@
+{
+  "name": "rolling-blackout",
+  "version": "1.0.0",
+  "description": "A short comic point-and-click adventure about a hangover, a kebab and a blackout",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8437",
+    "test": "node tests/walk.js && node tests/saves.js && node tests/dead-ends.js && node tests/languages.js"
+  }
+}

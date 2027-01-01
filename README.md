@@ -1,0 +1,101 @@
+# Rolling Blackout
+
+A short comic point-and-click adventure in the spirit of Monkey Island and Broken Sword. You wake up with a hangover and want one joint, and you own absolutely none of it. Five chapters, seventeen rooms and three endings later, you are throwing a rooftop party in the dark.
+
+In English, Spanish, French, Brazilian Portuguese and German.
+
+Humour for adults: drugs, a condom and a closed door. Nothing explicit.
+
+![The main menu](docs/screenshots/menu.png)
+
+## The chapters
+
+| | |
+| --- | --- |
+| **1. The Joint.** Weed, papers, a filter and fire. You have none of them.<br>![Chapter 1](docs/screenshots/chapter-1.png) | **2. The Munchies.** You need a kebab. You have a lentil and a karaoke token.<br>![Chapter 2](docs/screenshots/chapter-2.png) |
+| **3. The Ex.** Walk the dog, find a mint, and ring the right buzzer.<br>![Chapter 3](docs/screenshots/chapter-3.png) | **4. Late for Work.** You are late, and you have no idea where you work.<br>![Chapter 4](docs/screenshots/chapter-4.png) |
+| **5. Lights Out.** The whole city is dark, and everyone you like is stuck somewhere in it.<br>![Chapter 5](docs/screenshots/chapter-5.png) | **On a phone** you swipe the room sideways.<br><img src="docs/screenshots/phone.png" alt="The game on a phone" height="330"> |
+
+## Play
+
+The game is plain HTML, CSS and JavaScript, with nothing to install or build. Browsers only load JavaScript modules from a web server, so double-clicking `index.html` won't work. With Python 3:
+
+```bash
+npm start
+```
+
+Then open <http://localhost:8437>. To put it online, any static host works, including GitHub Pages served from the root of the repository.
+
+| To | Do this |
+| --- | --- |
+| Use something | Click it |
+| Look at something | Right-click it, or press **Look** and click it |
+| Use an item | Click it in your pockets, then click what to use it on |
+| Hurry | Click a door twice |
+| Skip a line | Click, or press Enter, Space or Escape |
+| Get a hint | Press **Think** |
+
+Progress is saved in the browser. A chapter can be picked in the menu once you have reached it; if that would lose your progress, the button asks first. The game starts in the browser's language, and the menu has the others.
+
+## How the code is organised
+
+```
+index.html          the page
+css/style.css       layout, and the animations of the characters
+css/fonts/          the two fonts, and their licence
+js/main.js          starts the game and connects the mouse, keyboard and buttons
+js/menu.js          the main menu, and how each chapter opens
+js/engine/          saved game, speech, walking, pockets, sound, drawing the screen
+js/art/             the cast, the animals, the items and the shapes they are drawn with
+js/rooms/           one file per room: its drawing, and everything you can click in it
+js/story/           one file per chapter: its conversations and scenes
+js/languages/       one file per translation
+tests/              see below
+```
+
+Three things to know before changing something:
+
+- **The story is a set of flags.** `S.f` in `js/engine/state.js` records everything that has happened, such as `S.f.tie`. Drawings, lines and puzzles all read it, so setting a flag and calling `draw()` updates the screen. Call `stand()` too if the player looks different.
+- **There are no image or sound files.** Drawings are SVG written with five short helpers (`R`, `P`, `L`, `E`, `T`, in `js/art/shapes.js`), and sound is synthesised in `js/engine/audio.js`.
+- **Chapters 4 and 5 change old things.** `things4` and `things5`, in those chapters' files, replace what a thing from `js/rooms/` says or does.
+
+A thing in a room looks like this:
+
+```js
+plant: {
+  n: 'a dead plant',                          // its name
+  x: 240,                                     // where the player stands to use it
+  look: 'It was basil. Honestly.',            // a line, or a function
+  use: () => me('Too late.'),                 // a click
+  on: { water: () => me('Far too late.') },   // using an item on it
+},
+```
+
+To appear, it also needs a `hotspot('plant', ...)` in the room's drawing.
+
+## Languages
+
+The code is written in English. Each file in `js/languages/` is a list of `'English text': 'translation'`, with the English exactly as it stands in the code.
+
+- **New or changed text:** write it in English where it belongs, then add or update it in every language file. `npm test` names most of the texts you forgot. A forgotten text shows in English.
+- **Text with a changing part:** pass a list, `me(['I still need {0}.', what])`. The translation keeps the `{0}`.
+- **New language:** copy a file in `js/languages/`, translate it, and add the language to `LANGUAGES` in `js/engine/language.js`.
+
+## Tests
+
+```bash
+npm test
+```
+
+This needs Node 22.15 or later and takes about 15 seconds. It checks four things:
+
+- `tests/dead-ends.js` visits every situation a player can reach and fails if any of them can't reach the end of the chapter. Run it after changing a puzzle.
+- `tests/walk.js` fails if the player's feet slide while walking.
+- `tests/saves.js` fails if a save with an unknown room or item blocks the game, or if a slow language file replaces the one picked last.
+- `tests/languages.js` compares the translations with the texts in the code.
+
+`tests/playthrough.js` plays the whole game through real clicks, with all three endings, in the language chosen in the menu. It runs in the browser console on the game's page, and replaces your saved game:
+
+```js
+(await import('/tests/playthrough.js')).default()
+```

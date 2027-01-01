@@ -1,0 +1,267 @@
+// Everything that fits in your pockets: [name, drawing, what you say when you look at it].
+import { cat } from './animals.js';
+import { ball, kebab, kettle } from './scenery.js';
+import { E, L, P, R, T } from './shapes.js';
+
+const paper = (c, t) =>
+  `<g transform="rotate(-8)">${R(-19, -13, 38, 26, c, 'rx="2"')}${T(0, 5, 12, '#fff', t)}</g>`;
+
+const kettleWith = w => `<g transform="translate(3 17) scale(.72)">${kettle}</g>${w}`;
+
+const mugWith = c =>
+  R(-15, -12, 26, 28, '#fff', 'rx="3" stroke="#a93622" stroke-width="2"') +
+  L('M11-6q12 6 0 14', '#a93622', 4) +
+  (c ? E(-2, -11, 11, 4, c) : '');
+
+export const ITEMS = {
+  flyer: [
+    'a stiff club flyer',
+    paper('#7d2a8a', 'CLUB'),
+    "A flyer for tonight's... no, last night's party. Good stiff card. I'd call that filter grade.",
+  ],
+  dead: [
+    'a dead lighter',
+    R(-8, -8, 16, 26, '#3a7bd0', 'rx="3"') + R(-7, -16, 14, 8, '#999'),
+    'Out of gas. We have that in common.',
+  ],
+  fish: [
+    'some anchovies',
+    L('M-14-4q10-9 22 0l8-6v12l-8-6q-12 9-22 0z', '#48616f', 3) + L('M-12 10q12-8 24 0', '#48616f', 5),
+    'Cold anchovies. They smell like the sea gave up.',
+  ],
+  cat: [
+    'Paquito, a cat',
+    `<g transform="translate(-2 16) scale(.42)">${cat(0, 0)}</g>`,
+    "Six kilos of contempt. He's vibrating slightly.",
+  ],
+  ice: [
+    'a block of ice',
+    P('M-18 14l4-28h28l5 28z', '#8fd8ea') + R(-8, -6, 17, 13, '#5f9f52', 'opacity=".8"'),
+    'My stash, in a tub, in a brick of ice. Past me was committed.',
+  ],
+  kettle: ['an empty kettle', kettleWith(''), 'A kettle. Empty, like my wallet.'],
+  kettleFull: [
+    'a kettle of cold water',
+    kettleWith(E(0, 0, 5, 7, '#3a9bd0')),
+    'Full of cold water. It needs its base, and some electricity.',
+  ],
+  kettleHot: [
+    'a kettle of boiling water',
+    kettleWith(L('M-10-20q-4-4 0-8M2-20q-4-4 0-8M14-20q-4-4 0-8', '#d9492c', 3)),
+    "Boiling hot. I'm legally not awake enough to carry this.",
+  ],
+  mug: ['a mug', mugWith(''), "It says 'World's #1 Tenant'. We printed it ourselves."],
+  mugCoffee: [
+    'a mug with coffee powder',
+    mugWith('#8a5a34'),
+    'Instant coffee, dry. Just needs boiling water.',
+  ],
+  coffee: [
+    'a hot coffee',
+    mugWith('#3f1d10') + L('M-8-18q-3-4 0-7M3-18q-3-4 0-7', '#a93622', 2),
+    'Hot, black and brutal. This could wake the dead. Or Dani.',
+  ],
+  weed: [
+    'a small tub of weed',
+    R(-15, -8, 30, 22, '#bfe3d0', 'rx="4" stroke="#2f7d74" stroke-width="2"') +
+      R(-17, -13, 34, 7, '#2f7d74', 'rx="2"') +
+      E(-4, 4, 7, 5, '#5f9f52') +
+      E(5, 5, 6, 5, '#4a8442'),
+    'There you are. Slightly damp, but among friends.',
+  ],
+  papers: [
+    'rolling papers',
+    paper('#c4391f', 'paper'),
+    "Dani's emergency papers. King size. Long live the king.",
+  ],
+  joint: [
+    'the joint',
+    `<g transform="rotate(-35)">${P(
+      'M-20-2L16-5v10L-20 3z',
+      '#fffaf0',
+      'stroke="#8a6a4a" stroke-width="1.5"'
+    )}${R(-22, -2, 8, 5, '#7d2a8a')}</g>`,
+    "It's beautiful. It leans a bit. So do I.",
+  ],
+  lighter: [
+    "Carmen's lighter",
+    R(-10, -6, 20, 24, '#d4a53a', 'rx="2"') +
+      R(-10, -16, 20, 9, '#b9882a', 'rx="2"') +
+      T(0, 11, 12, '#6b3a20', 'C'),
+    "Engraved: 'Carmen, Ibiza, 1974'. I have questions.",
+  ],
+  crust: [
+    'a stale pizza crust',
+    L('M-16 8q16-26 32-6', '#b9742f', 11) + L('M-14 5q15-20 28-6', '#e2a75a', 4),
+    'Pizza crust. Too hard to eat. You could prop up a building with it.',
+  ],
+  sock: [
+    'one sock',
+    P('M-8-18h15v20l10 8q4 8-6 8h-10q-9-2-9-12z', '#7ff0e2') +
+      R(-8, -18, 15, 6, '#c4391f') +
+      P('M7 2l10 8q4 8-6 8l-3-6z', '#c4391f'),
+    'One sock, clean-ish. Its twin went out for milk and never came back.',
+  ],
+  token: [
+    'a karaoke token',
+    E(0, 0, 16, 16, '#ffc94d', 'stroke="#b9882a" stroke-width="3"') + T(0, 6, 17, '#8a5a14', 'K'),
+    "A karaoke token. 'Good for one song. No refunds, no dignity.'",
+  ],
+  mic: [
+    'a microphone',
+    L('M-12 14L4-4', '#555', 9) + E(9, -10, 10, 10, '#8a959c') + L('M3-14l12 10M8-19l10 12', '#5a656c', 2),
+    'My own microphone. It smells of last night.',
+  ],
+  half: [
+    'half a kebab',
+    `<g transform="translate(0 -6)">${kebab(0, 0, 0.95)}</g>`,
+    "Half a kebab. I promised Dani a bite, and I'm a person of honour. Mostly.",
+  ],
+  charger: [
+    "Dani's charger",
+    R(-14, -16, 18, 18, '#fff', 'rx="3" stroke="#59666b" stroke-width="2"') +
+      L('M-9-16v-7M-1-16v-7', '#59666b', 3) +
+      L('M-5 2q0 16 12 10q12-6 12 8', '#59666b', 3) +
+      R(15, 16, 8, 8, '#59666b'),
+    "Dani's charger. There's tape on it. The tape has tape on it.",
+  ],
+  lentil: [
+    'the lentil',
+    E(0, 0, 8, 5, '#a8702f') + E(-2, -1.5, 4, 2, '#d99a4f'),
+    'One lentil. It was never just a lentil.',
+  ],
+  condom: [
+    'a condom',
+    `<g transform="rotate(-10)">${R(-17, -17, 34, 34, '#4aa3b5', 'rx="3"')}${L(
+      'M-17-11h34M-17 11h34',
+      '#d8f4f8',
+      2
+    )}${T(0, 5, 11, '#fff', 'SAFE')}</g>`,
+    "One condom. Sealed, and in date. I checked twice, because I'm a grown-up now.",
+  ],
+  cable: [
+    'the karaoke cable',
+    L('M-14 14q-8-26 8-26t10 16t12 0t0-18', '#222', 5) + R(8, -22, 12, 9, '#8a959c'),
+    'Three metres of cable. It once blacked out a flat. Now it wants to be useful.',
+  ],
+  stick: [
+    'a good stick',
+    L('M-18 12L18-10M2-1l4-13', '#6b4226', 7),
+    "An excellent stick. I'd fetch it myself.",
+  ],
+  bag: [
+    'a dog bag',
+    P('M-13-12h26l4 28q-17 8-34 0z', '#22a0a0') + L('M-8-12q8-12 16 0', '#1f5a55', 4),
+    'One small bag, for one small duty.',
+  ],
+  mint: [
+    'fresh mint',
+    L('M0 18V-14', '#3a8a56', 4) +
+      [
+        [-1, -14, 0],
+        [-1, -4, 1],
+        [-1, 6, 1],
+      ]
+        .map(
+          ([x, y]) =>
+            E(x - 8, y, 9, 5, '#59c26a', 'transform="rotate(24 ' + (x - 8) + ' ' + y + ')"') +
+            E(x + 10, y, 9, 5, '#59c26a', 'transform="rotate(-24 ' + (x + 10) + ' ' + y + ')"')
+        )
+        .join(''),
+    "Fresh mint, slightly chewed. The best smell I've met all day.",
+  ],
+  pin: [
+    'a hairpin',
+    L('M-14 14L10-12q8-6 8 2L-8 17', '#ffc94d', 4),
+    "Alba's hairpin. Small, pointy, and slightly disappointed in me.",
+  ],
+  shoes: [
+    "Enrique's white shoes",
+    P('M-20 2q0-10 8-10l6 8 14 4q8 2 6 8h-34z', '#fff', 'stroke="#6a5a72" stroke-width="2"') +
+      P('M-8 14q0-8 6-8l6 6 12 3q7 2 5 7H-8z', '#e6e0ee', 'stroke="#6a5a72" stroke-width="2"'),
+    "White patent leather. Ibiza, 1974. Doña Carmen's husband danced in these. They should go home.",
+  ],
+  cushion: [
+    'a sofa cushion',
+    P('M-20-14q20 6 40 0q-6 14 0 28q-20-6-40 0q6-14 0-28z', '#3fa7a0'),
+    'Soft, warm, and it smells of five years of Sundays.',
+  ],
+  crank: [
+    'an iron handle',
+    L('M-18 12H0V-10H18', '#d9a05a', 7) + E(18, -10, 4, 6, '#8a5a2e'),
+    'Heavy, square at one end. Something somewhere is missing this.',
+  ],
+  scrap: [
+    'some kebab scraps',
+    P('M-16 6q6-16 16-8q12-10 16 6q-4 12-16 10t-16-8z', '#8a4a24') +
+      L('M-8 4q6-6 10 0M4 2q4-4 8 2', '#c9793a', 3),
+    "Yusuf's finest scraps. I'm not going to eat them. I'm NOT going to eat them.",
+  ],
+  disco: [
+    'the disco ball',
+    ball(0, 0, 0.6),
+    "Four kilos of pure elegance. Don't drop it. Don't drop it. Don't drop it.",
+  ],
+  box: [
+    'an empty pizza box',
+    P('M-20 12L-14-8H14L20 12z', '#e8d5ae') + T(0, 7, 10, '#c4391f', 'PIZZA'),
+    "Dry cardboard and old grease. It isn't rubbish, it's a firelighter.",
+  ],
+  dry: [
+    'an empty lighter',
+    R(-10, -6, 20, 24, '#d4a53a', 'rx="2"') + R(-10, -16, 20, 9, '#b9882a', 'rx="2"'),
+    'Brass. Handsome. Completely empty. Like most sailors.',
+  ],
+  brandy: [
+    'a bottle of brandy',
+    P('M-8 18V-2l4-6v-10h8v10l4 6v20z', '#b5651d') + R(-8, 0, 16, 10, '#f8e6c0'),
+    'It burns on the way down. Perhaps it burns in other ways.',
+  ],
+  flame: [
+    'a working lighter',
+    R(-10, -6, 20, 24, '#d4a53a', 'rx="2"') + P('M0-8q-8-8 0-18q8 10 0 18z', '#ff8a2a'),
+    "It smells like Christmas at my aunt's house.",
+  ],
+  badge: [
+    'your work pass',
+    R(-18, -12, 36, 26, '#fff', 'rx="3" stroke="#1f4f8a" stroke-width="3"') +
+      E(-8, -1, 6, 7, '#e9b28a') +
+      L('M3-4h10M3 2h10', '#888', 3) +
+      E(6, 8, 8, 4, '#d9402f') +
+      R(-5, -20, 10, 8, '#1f4f8a'),
+    "My work pass. 'Line 7, Siesta Street.' There's ketchup over the company name and my job. Of course there is.",
+  ],
+  ticket: [
+    'a metro ticket',
+    `<g transform="rotate(-8)">${R(-20, -10, 40, 20, '#ffc94d', 'rx="2"')}${T(
+      0,
+      5,
+      13,
+      '#8d2c1b',
+      'x 1'
+    )}</g>`,
+    'One trip left. Same as me.',
+  ],
+  umbrella: [
+    'an umbrella',
+    L('M-14 16L12-12q8-8 10 0', '#5a2a1a', 4) + P('M-16 18l6-16 16-14 8 8-14 16z', '#d9402f'),
+    'A long umbrella with a hooked handle. For reaching things that should stay out of reach.',
+  ],
+  card: [
+    'a stamped time card',
+    R(-14, -19, 28, 38, '#f8e6c0', 'stroke="#8d4f2c" stroke-width="2"') +
+      T(0, -4, 11, '#d9402f', '8:58') +
+      L('M-8 4h16M-8 10h16', '#8d4f2c', 2),
+    "'Arrived 8:58.' The clock said so, and clocks don't lie. People with umbrellas do.",
+  ],
+  milk: [
+    'warm milk with honey',
+    mugWith('#fff6e2') + L('M-8-18q-3-4 0-7M3-18q-3-4 0-7', '#ffc94d', 2),
+    "Warm milk with honey. I'm getting sleepy just holding it.",
+  ],
+  blanket: [
+    'a blanket',
+    R(-19, -14, 38, 28, '#f2c56c', 'rx="4"') + L('M-19-5h38M-19 5h38', '#2f7d74', 4),
+    'A soft blanket. Exactly one parrot wide.',
+  ],
+};

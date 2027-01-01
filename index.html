@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rolling Blackout</title>
+    <meta
+      name="claude:search"
+      content="Rolling Blackout is a short comic point and click adventure game in the spirit of Monkey Island and Broken Sword. You wake up hungover in a flat with no power and explore seventeen illustrated rooms in five chapters: put together one joint, win a kebab at karaoke, make up with your ex, bluff your way through work, and throw a rooftop party in a blackout. Three endings. Humour for adults, nothing explicit. In English, Spanish, French, Portuguese and German. Flat cartoon art, music and sound effects, inventory, dialogue choices and hints."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main id="game">
+      <div id="stage">
+        <div id="inner">
+          <svg data-t id="scene" viewBox="0 0 960 480" role="group" aria-label="Game scene">
+            <g id="back"></g>
+            <g id="me" pointer-events="none"></g>
+            <g id="front"></g>
+          </svg>
+          <div id="say" role="status"></div>
+        </div>
+      </div>
+      <div id="panel">
+        <div id="line"></div>
+        <div id="opts" hidden></div>
+        <div id="row">
+          <div data-t id="inv" aria-label="Your pockets"></div>
+          <div id="tools">
+            <button data-t id="look" aria-pressed="false">Look</button>
+            <button data-t id="think">Think</button>
+            <button data-t id="again">Menu</button>
+            <button id="mute">Mute</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="card">
+        <h1 id="ct">Rolling Blackout</h1>
+        <div>
+          <p id="cp">
+            You wake up. It's late. Your head is a construction site. You want one joint, and you own
+            absolutely none of it.
+          </p>
+          <p data-t id="ch">
+            Click to use things, right-click or Look to examine them. Click an item in your pockets, then
+            click what to use it on. Click a door twice to hurry.
+          </p>
+          <p data-t id="swipe">On a phone, swipe the room sideways to see the rest of it.</p>
+          <button id="go">Get out of bed</button>
+        </div>
+        <div id="picker">
+          <h2 data-t>Start a chapter</h2>
+          <div id="chapters">
+            <button data-t id="fresh">1. The Joint</button>
+            <button data-t id="two">2. The Munchies</button>
+            <button data-t id="three">3. The Ex</button>
+            <button data-t id="four">4. Late for Work</button>
+            <button data-t id="five">5. Lights Out</button>
+          </div>
+          <div id="languages" role="group" aria-label="Language" data-t></div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

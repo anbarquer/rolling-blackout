@@ -1,0 +1,179 @@
+// What the Think button says: the first line whose condition is true.
+import { has } from '../engine/inventory.js';
+import { S, in4, in5, since2, since3 } from '../engine/state.js';
+
+export const HINTS = [
+  [
+    () => S.f.past && !has('flame') && !has('dry'),
+    'That lantern only needs a flame. Perhaps the sailor has a light.',
+  ],
+  [
+    () => S.f.past && !has('flame') && !has('brandy'),
+    "The lighter's empty. It needs something that burns, and there's a bar right there.",
+  ],
+  [() => S.f.past && !has('flame'), 'Brandy burns. A little of it in the lighter, perhaps?'],
+  [() => S.f.past, 'Fire! Now, the lantern.'],
+  [
+    () => in5() && !S.f.out5 && !S.f.hatch && !has('pin'),
+    "There's a hatch in the ceiling, but it's screwed shut. Alba might have something small and pointy.",
+  ],
+  [() => in5() && !S.f.out5 && !S.f.hatch, 'A hairpin is almost a screwdriver. To the hatch!'],
+  [() => in5() && !S.f.out5, "The hatch is open, but it's too high. Alba could lift me up."],
+  [() => in5() && !S.f.seen, "There's a ladder on the landing. I should have a look at the roof."],
+  [
+    () => in5() && !S.f.carmenUp,
+    "Doña Carmen won't come out. But I have Enrique's shoes, and I think she'd like to see them.",
+  ],
+  [
+    () => in5() && !S.f.albaUp && !S.f.cushion && !S.f.crank,
+    'Gomez is sleeping on the lift handle. He needs something softer. The sofa has cushions.',
+  ],
+  [() => in5() && !S.f.albaUp && !S.f.crank, "The cushion's for Gomez. Very, very slowly."],
+  [() => in5() && !S.f.albaUp, "The handle fits the winch on the roof. Alba's waiting. So is Kevin."],
+  [
+    () => in5() && !S.f.fire && !S.f.coal && !has('box'),
+    "The barbecue needs something that burns easily. There's a greasy pizza box at home.",
+  ],
+  [() => in5() && !S.f.fire, "Pizza box in the barbecue, then Doña Carmen's lighter."],
+  [() => in5() && !S.f.yusufUp, "There's a fire on the roof. Yusuf will want to know."],
+  [
+    () => in5() && !S.f.lolaUp && !has('scrap'),
+    "Lola won't come without Manager, and Manager only follows meat. Yusuf must have scraps, wherever he is.",
+  ],
+  [() => in5() && !S.f.lolaUp, 'These scraps are for Manager. Not for me. For Manager.'],
+  [() => in5() && !S.f.daniUp, "Lola's on the roof, so the tie-breaker's on. Somebody should tell Dani."],
+  [() => in5() && !S.f.ball, "There's a hook on the washing line, and I'm holding a disco ball."],
+  [() => in5(), "Everyone's ready. Up to the roof!"],
+  [() => in4() && !S.f.blazer, 'I need a jacket. Alba might lend me one, if I ask nicely.'],
+  [
+    () => in4() && !S.f.badge,
+    "My work pass is in my denim jacket, at home. It'll tell me where I work. I hope.",
+  ],
+  [
+    () => in4() && !S.f.tie,
+    "The only tie in the flat is on Dani's face. If Dani had something else to keep the light out...",
+  ],
+  [
+    () => in4() && !S.f.shoes && S.f.light,
+    'I need shoes. Doña Carmen might help, but first, the landing light. My crust has kept her awake all night.',
+  ],
+  [() => in4() && !S.f.shoes, "The landing's dark again. Doña Carmen should be in a better mood now."],
+  [
+    () => in4() && !S.f.pass && !S.f.ticket,
+    "I'm dressed. To the metro! Lola plays down there in the mornings. She might have a ticket.",
+  ],
+  [() => in4() && !S.f.pass, 'I have a ticket. The barrier is hungry.'],
+  [() => in4() && !S.f.wedge, "Those train doors need something hard to hold them open. Crust, you're up."],
+  [
+    () => in4() && !S.f.clock && !has('umbrella'),
+    'The machine trusts the clock, and the clock is too high. There were umbrellas by the wall.',
+  ],
+  [() => in4() && !S.f.clock, 'Hooked umbrella, meet wall clock.'],
+  [() => in4() && !has('card'), 'The clock says 8:58. Time to clock in with my pass.'],
+  [
+    () => in4() && !S.f.gomez,
+    'Gomez needs something warm, sweet and boring. The drinks machine looks boring.',
+  ],
+  [() => in4(), 'Time to face Director Ruiz. The truth, but in office language.'],
+  [
+    () => since3() && !S.f.charger,
+    "Alba told me to charge my phone. The charger's Dani's, and I owe Dani some kebab.",
+  ],
+  [() => since3() && !S.f.msg, "I have a charger, and my phone's in my nightstand. They should meet."],
+  [
+    () => since3() && !S.f.condom,
+    'The night pharmacy, on the street. I only have to say one word out loud. How hard can it be?',
+  ],
+  [() => since3() && S.f.poop === 1, "I should clean up after Manager. The bag dispenser's by the gate."],
+  [
+    () => since3() && S.f.dog && !S.f.mint,
+    "Manager needs his walk in the park. I'll find a stick, and throw it wherever it smells fresh.",
+  ],
+  [() => since3() && S.f.dog, "Manager's had his walk. Time to take him back to Lola."],
+  [
+    () => since3() && !S.f.fresh && (has('mint') || !S.f.needMint),
+    'My breath is pure garlic. Yusuf did this to me. Yusuf can undo it.',
+  ],
+  [
+    () => since3() && !S.f.fresh && !S.f.cable,
+    "There's mint in the park, and Lola's dog has the nose for it. He ate his lead, though. My karaoke machine still has a good long cable.",
+  ],
+  [
+    () => since3() && !S.f.fresh,
+    "This cable would make a fine lead for Manager. He's at the kebab shop with Lola.",
+  ],
+  [
+    () => since3() && !S.f.lentil,
+    "I should bring an apology. There's a lentil in the kitchen cupboard that knows what I did.",
+  ],
+  [
+    () => since3() && !S.f.buzz,
+    "Alba's building, round the corner. Which of those buttons would I recognise?",
+  ],
+  [() => since3() && !S.f.cover, "I can't relax with that parrot staring. There's a blanket on the sofa."],
+  [() => since3() && !S.f.record, 'It needs music. That photo on the wall might tell me which record.'],
+  [() => since3() && !S.f.sorry, "It's time to give Alba the lentil."],
+  [() => since3(), "Everything's ready. I should talk to Alba."],
+  [
+    () => since2() && !S.f.light && !S.f.tried,
+    "There's no food in this flat. The front door's in the kitchen, for some reason. Out I go.",
+  ],
+  [
+    () => since2() && !S.f.light && !has('crust'),
+    "That landing light won't stay on. I need something small and hard to jam the button. Those pizza crusts are basically concrete.",
+  ],
+  [() => since2() && !S.f.light, 'Pizza crust, meet light switch.'],
+  [
+    () => since2() && !S.f.contest,
+    'Planet Kebab, down on the street. I should talk to Yusuf about eating without money.',
+  ],
+  [
+    () => since2() && !S.f.mic,
+    "I need a microphone. I own a karaoke machine. It's in my living room. Come on, brain.",
+  ],
+  [
+    () => since2() && !S.f.drawer,
+    "The machine wants a token. There's one in my nightstand, next to a lonely sock.",
+  ],
+  [
+    () => since2() && !S.f.crowd,
+    "I need an audience. Lola the busker would come, if her foot weren't freezing. And I have a sock.",
+  ],
+  [
+    () => since2() && !S.f.voice,
+    'My voice is gone. Doña Carmen must know a remedy, and I still have her lighter.',
+  ],
+  [() => since2(), 'Microphone and token in the machine, and then I sing. For the kebab!'],
+  [
+    () => !has('flyer') && !has('joint'),
+    "A filter's just a bit of stiff card. My jacket pockets are always full of rubbish.",
+  ],
+  [
+    () => !S.f.cat && !S.f.fish,
+    "That cat's guarding the freezer. Something fishy might win him over. Wasn't there pizza?",
+  ],
+  [() => !S.f.cat, "I have anchovies, and there's a cat on the fridge. I can do this maths."],
+  [
+    () => !S.f.unplug,
+    'No power. The fuse keeps tripping, so I should unplug whatever big stupid thing is doing it.',
+  ],
+  [() => !S.f.power, 'The karaoke machine is unplugged. Time to try the fuse box again.'],
+  [() => !S.f.ice && !has('ice'), "The cat's off the fridge. I want to know what's in that freezer."],
+  [() => has('ice'), 'I should put this ice in the kitchen sink before it drips down my leg.'],
+  [
+    () => (!S.f.melted || !S.f.brewed) && !has('kettleHot'),
+    'I need boiling water. Kettle, sink, kettle base. In that order.',
+  ],
+  [() => !S.f.melted, 'Boiling water, meet ice in the sink.'],
+  [() => !S.f.brewed, 'Coffee for Dani: mug, coffee jar, then boiling water.'],
+  [() => !S.f.awake, 'This coffee is for Dani. Poor Dani.'],
+  [
+    () => !S.f.papers && !S.f.mirror,
+    "Dani wants to know who won the karaoke. Why did people keep staring at my forehead? There's a mirror in my room.",
+  ],
+  [() => !S.f.papers, 'Dani won the karaoke. I should admit it, and get those papers.'],
+  [() => !has('joint'), 'Weed, papers, card. To the coffee table!'],
+  [() => !S.f.shades, 'I need fire, and the neighbour smokes. But that sun... who has my sunglasses?'],
+  [() => !S.f.lighter, 'Doña Carmen has a lighter. And I appear to be carrying her cat.'],
+  [() => true, 'Joint. Lighter. Balcony chairs. Go, go, go.'],
+];

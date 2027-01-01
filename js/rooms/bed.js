@@ -1,0 +1,214 @@
+// Your bedroom.
+import { E, L, NOP, P, R, T, door, hotspot } from '../art/shapes.js';
+import { fx } from '../engine/audio.js';
+import { me } from '../engine/dialogue.js';
+import { has, take } from '../engine/inventory.js';
+import { draw, go, stand } from '../engine/stage.js';
+import { S, bare, isNight, since2, since3 } from '../engine/state.js';
+import { readPhone } from '../story/chapter3.js';
+
+export const art = {
+  back: () =>
+    R(0, 0, 960, 480, '#1d5358') +
+    R(0, 0, 960, 40, '#184549') +
+    P('M0 372H960V480H0z', '#6b3a2a') +
+    L('M0 400H960M0 436H960', '#542b1f', 3) +
+    R(0, 362, 960, 12, '#123a3e') +
+    hotspot(
+      'window',
+      R(62, 56, 216, 176, '#0f3336'),
+      R(72, 66, 196, 156, isNight() ? '#17404f' : '#ffb03b'),
+      ...Array.from({ length: 9 }, (_, i) => R(70, 66 + i * 18, 200, 11, '#e8d3a0')),
+      L('M250 66V262', '#e8d3a0', 3),
+      E(250, 266, 5, 8, '#e8d3a0')
+    ) +
+    hotspot(
+      'poster',
+      `<g transform="rotate(-3 440 130)">`,
+      R(380, 52, 120, 156, '#f1d9a6'),
+      R(388, 60, 104, 140, '#d9492c'),
+      E(440, 122, 34, 20, '#e9b56a'),
+      P('M408 116q32-34 64 0q-6 8-32 8t-32-8z', '#f7cf8c'),
+      E(428, 108, 3, 3, '#8a3f20'),
+      E(446, 104, 3, 3, '#8a3f20'),
+      T(440, 84, 14, '#fff', 'THE ROLLING'),
+      T(440, 176, 24, '#fff', 'Scones'),
+      '</g>'
+    ) +
+    hotspot(
+      'mirror',
+      E(700, 150, 46, 64, '#d49a35'),
+      E(700, 150, 38, 56, '#8fc4c0'),
+      P('M676 176L716 108l12 8-42 74z', '#fff', 'opacity=".35"')
+    ) +
+    hotspot(
+      'bed',
+      R(330, 238, 14, 150, '#7a3f22'),
+      P('M334 238q0-26 24-26h30v90h-54z', '#8f4d2a'),
+      R(340, 316, 290, 56, '#6a3520'),
+      P('M346 300q0-18 18-18h250q18 0 18 18v36H346z', '#f0dcc0'),
+      P('M440 286q40-30 90-10q56-18 104 14v62q-50 14-100 2q-60 14-94-6z', '#e0703a'),
+      P(
+        'M470 300q30 30 20 52M560 290q-20 30 4 62',
+        'none',
+        'stroke="#b04f22" stroke-width="5" stroke-linecap="round"'
+      ),
+      R(622, 330, 12, 56, '#7a3f22'),
+      E(384, 282, 40, 18, '#fff4dd')
+    ) +
+    hotspot(
+      'teddy',
+      E(404, 262, 24, 25, '#a9713c'),
+      E(404, 268, 14, 16, '#c9935a'),
+      E(404, 226, 20, 18, '#a9713c'),
+      E(388, 212, 8, 8, '#a9713c'),
+      E(420, 212, 8, 8, '#a9713c'),
+      E(404, 233, 9, 7, '#d9ab74'),
+      E(404, 230, 3, 2.5, '#2a1510'),
+      bare()
+        ? E(397, 222, 2.5, 3, '#2a1510') + E(411, 222, 2.5, 3, '#2a1510')
+        : P('M386 217h16l-2 10h-12zM406 217h16l-2 10h-12z', '#14090d') + L('M384 217h40', '#14090d', 3)
+    ) +
+    hotspot(
+      'nightstand',
+      R(654, 300, 92, 80, '#7a3f22'),
+      R(648, 292, 104, 12, '#96532e'),
+      R(664, 314, 72, 24, '#5f2e18'),
+      R(664, 344, 72, 24, '#5f2e18'),
+      E(700, 326, 4, 4, '#ffc94d'),
+      E(700, 356, 4, 4, '#ffc94d')
+    ) +
+    hotspot(
+      'water',
+      R(676, 250, 34, 46, 'transparent'),
+      P('M680 256h26l-3 36h-20z', '#dff5f5', 'opacity=".55"'),
+      S.f.water ? '' : P('M682 268h22l-2 23h-18z', '#8fd8ea')
+    ) +
+    hotspot(
+      'jacket',
+      R(96, 308, 8, 80, '#3a1d14'),
+      R(196, 308, 8, 80, '#3a1d14'),
+      R(92, 300, 116, 14, '#5a2e1f'),
+      R(98, 212, 8, 92, '#3a1d14'),
+      R(194, 212, 8, 92, '#3a1d14'),
+      P('M94 214q56-24 112 0l10 88q-26 12-34-2l-4 34q-28 10-56 0l-4-34q-10 14-34 2z', '#3f64a0'),
+      L('M150 206v124M122 262h18v18h-18zM162 262h18v18h-18z', '#26406c', 3),
+      P('M128 208l22 18 22-18-8-6h-28z', '#e7c9a0')
+    ) +
+    door('toLiving', 830, '#c98a4b', '#8f5729') +
+    (isNight() ? '' : P('M72 232L268 232L520 480L190 480z', '#ffc75a', `opacity=".16" ${NOP}`)),
+};
+
+export const things = {
+  window: {
+    n: 'the blinds',
+    x: 210,
+    look: () =>
+      me(
+        since2()
+          ? "It's night. I beat the sun. It'll want a rematch."
+          : "Behind those blinds is the sun. We're not speaking."
+      ),
+    use: () => me("Open them? Do I look like I'm ready for that?"),
+  },
+
+  poster: {
+    n: 'a band poster',
+    x: 440,
+    look: 'The Rolling Scones. Tribute band. Half music, half bakery.',
+    use: () => me("It's covering a hole. The hole has a story. The story is also about karaoke."),
+  },
+
+  mirror: {
+    n: 'the mirror',
+    x: 640,
+    look: () => things.mirror.use(),
+    use: async () => {
+      S.f.mirror = true;
+      await me(
+        "Oh no. There's marker on my forehead.",
+        "It says: '2ND PLACE. Dani 2, You 1.' With a little trophy."
+      );
+    },
+  },
+
+  bed: {
+    n: 'your bed',
+    x: 520,
+    look: 'The last place I was happy.',
+    use: () => me("If I lie down again, it'll be Thursday."),
+  },
+
+  teddy: {
+    n: 'the teddy bear',
+    x: 440,
+    look: () =>
+      bare()
+        ? me('Captain Buttons. Without the glasses he looks as bad as me.')
+        : me("Captain Buttons. He's wearing my sunglasses, and he's wearing them better."),
+    use: async () => {
+      if (bare()) return me("He's been through enough.");
+      S.f.shades = true;
+      draw();
+      stand();
+      await me('Sorry, Captain. I need these more than you.', "Oh, that's better. The world has a dimmer.");
+    },
+  },
+
+  nightstand: {
+    n: 'the nightstand',
+    x: 650,
+    look: "Phone: dead. Charger: Dani's. Dignity: not found.",
+    use: async () => {
+      if (since3())
+        return me(
+          S.f.msg
+            ? "The message is still there. I've read it nine times. Ten, now."
+            : "My phone. Dead. It needs a charger, and the only one in this flat is Dani's."
+        );
+      if (!since2()) return me('One sock and a karaoke token. Useless, both of them.');
+      if (S.f.drawer) return me('Empty. Just dust, and a feeling.');
+      S.f.drawer = true;
+      take('sock');
+      take('token');
+      draw();
+      await me('One sock and a karaoke token. Your time has come, little ones.');
+    },
+    on: { charger: readPhone },
+  },
+
+  water: {
+    n: 'a glass of water',
+    x: 660,
+    look: () => (S.f.water ? me("Empty. I've never been so proud.") : me('Water. The enemy of my enemy.')),
+    use: async () => {
+      if (S.f.water) return me('All gone.');
+      S.f.water = true;
+      fx('drink');
+      draw();
+      await me('Glug. Glug. Glug.', 'Ah. The room stopped moving. I thought that was the building.');
+    },
+  },
+
+  jacket: {
+    n: 'your denim jacket',
+    x: 170,
+    look: 'My jacket. It has its own memories of last night.',
+    use: async () => {
+      if (has('flyer') || has('joint') || since2()) return me('The pockets are empty now. And a bit sticky.');
+      take('flyer');
+      take('dead');
+      draw();
+      await me('One stiff club flyer. And my lighter!');
+      fx('flick');
+      await me('Click. Click. Click. ...Dead. Of course it is.');
+    },
+  },
+
+  toLiving: {
+    n: 'the living room',
+    x: 850,
+    look: 'The living room. I hear snoring.',
+    use: () => go('living', 150),
+  },
+};
