@@ -808,6 +808,8 @@ export default {
   'A dog after my own heart.': 'Esse cachorro me entende.',
 
   // js/story/chapter5.js
+  'Capri, 1974. The lights went out, and everybody went home. Everybody except one sailor in very shiny shoes.':
+    'Capri, 1974. As luzes se apagaram, e todo mundo foi pra casa. Todo mundo, menos um marinheiro de sapatos muito brilhantes.',
   'On my shoulders? In THOSE shoes? Take them off.': 'Nos meus ombros? Com ESSES sapatos? Tira.',
   "They're Enzo's. They've seen worse. ...All right, all right.":
     'São do Enzo. Já pisaram em coisa pior. ...Tá bom, tá bom.',
@@ -826,28 +828,6 @@ export default {
     'Vamos precisar de luz, música e alguma coisa pra comer. E companhia. A começar por quem está naquele elevador.',
   'His shoes. You even cleaned them.': 'Os sapatos dele. Você até limpou.',
   'That was the rain.': 'Isso foi a chuva.',
-  "You want to know why I don't go out in the dark? Sit down. Capri, 1974. I was twenty-nine, and there was a power cut...":
-    'Quer saber por que eu não saio no escuro? Senta. Capri, 1974. Eu tinha vinte e nove anos, e faltou luz...',
-  'A beach bar, a hundred people, and the lights go out. Everyone went home.':
-    'Um bar na praia, cem pessoas, e a luz acaba. Todo mundo foi pra casa.',
-  'Everyone except one sailor in very shiny shoes.':
-    'Todo mundo, menos um marinheiro de sapatos muito brilhantes.',
-  'Oh. There you are.': 'Ah. Aí está você.',
-  'Here I am.': 'Aqui estou.',
-  "Now I can see your feet. But there's no music.": 'Agora consigo ver seus pés. Mas não tem música.',
-  'Then hum something, sailor.': 'Então cantarole alguma coisa, marinheiro.',
-  'Listen. The sea keeps time.': 'Escute. O mar marca o compasso.',
-  'We could talk about boats.': 'Podíamos falar de barcos.',
-  "There's no music.": 'Não tem música.',
-  'Hmmm hmm HMMMM...': 'Hmmm hmm HMMMM...',
-  'Stop. Please. A dog just left the beach.': 'Pare. Por favor. Um cachorro acabou de ir embora da praia.',
-  'Well! The thing about a good anchor...': 'Bom! O segredo de uma boa âncora...',
-  'Forty minutes later, he was still on anchors.': 'Quarenta minutos depois, ele ainda estava nas âncoras.',
-  'One, two, three. One, two, three.': 'Um, dois, três. Um, dois, três.',
-  'He danced like a wardrobe falling down the stairs. It was perfect.':
-    'Ele dançava feito um guarda-roupa caindo da escada. Foi perfeito.',
-  "Keep the lighter. Then I'll always find you in the dark.":
-    'Fique com o isqueiro. Assim eu sempre encontro você no escuro.',
   'After that, we danced in every power cut. In 1988 there were nine. What a year!':
     'Depois disso, dançamos em todos os apagões. Em 1988 foram nove. Que ano!',
   'I have something in both eyes. Again.': 'Caiu alguma coisa nos meus dois olhos. De novo.',
@@ -886,8 +866,8 @@ export default {
   'Should I... plug the karaoke in again?': 'Será que eu... ligo o karaokê de novo?',
   'DO IT!': 'LIGA!',
   'Much better.': 'Bem melhor.',
-  'Five chapters and {0} actions for one joint. It was fine. The company was better.':
-    'Cinco capítulos e {0} ações por um baseado. Foi legal. A companhia foi melhor.',
+  'Five chapters and {0} actions for one joint. It was fine. But smoke goes up, and somebody up there was breathing in.':
+    'Cinco capítulos e {0} ações por um baseado. Foi legal. Mas fumaça sobe, e lá em cima alguém estava respirando fundo.',
   'One joint, seven people. Pass it round.': 'Um baseado, sete pessoas. Passa adiante.',
   'Just one. For the meat.': 'Só um. Pela carne.',
   'For the music.': 'Pela música.',
@@ -897,8 +877,8 @@ export default {
   'You did all that, and you gave it away.': 'Você fez tudo aquilo e deu de presente.',
   'Best joint I never smoked.': 'O melhor baseado que eu nunca fumei.',
   'Come here, bathrobe.': 'Vem cá, roupão.',
-  'You crossed five chapters in {0} actions for one joint, and gave it away. Nobody will believe you.':
-    'Você atravessou cinco capítulos em {0} ações por um baseado, e deu de presente. Ninguém vai acreditar.',
+  'You crossed five chapters in {0} actions for one joint, and gave it away. The smoke went even further than the joint did.':
+    'Você atravessou cinco capítulos em {0} ações por um baseado, e deu de presente. A fumaça foi ainda mais longe que o baseado.',
   'No. You know what? I quit.': 'Não. Sabem de uma coisa? Eu parei.',
   "You CAN'T quit!": 'Você NÃO PODE parar!',
   'Watch me. Into the barbecue it goes.': 'Olha só. Direto na churrasqueira.',
@@ -908,14 +888,13 @@ export default {
   'Zzz. Hee hee. Zzz.': 'Zzz. Hihi. Zzz.',
   'You got the whole neighbourhood high.': 'Você chapou o bairro inteiro.',
   "I've never quit so hard in my life.": 'Nunca parei com tanta força na vida.',
-  'You finally quit, after {0} actions, and took the whole neighbourhood with you.':
-    'Você finalmente parou, depois de {0} ações, e levou o bairro inteiro junto.',
+  'You finally quit, after {0} actions, and took the whole neighbourhood with you. The smoke got as far as Saturn. Then Saturn came to you.':
+    'Você finalmente parou, depois de {0} ações, e levou o bairro inteiro junto. A fumaça chegou até Saturno. E Saturno veio até você.',
   'Smoke it': 'Fumar',
   'Pass it round': 'Passar adiante',
   'Quit, for real this time': 'Parar, dessa vez de verdade',
   'The last joint in the building. What do you do?': 'O último baseado do prédio. O que você faz?',
   'The End': 'Fim',
-  'Try another ending': 'Tentar outro final',
   "Ingrid, looking at the stars. I'm looking at Ingrid.": 'Ingrid, olhando as estrelas. Eu olho pra Ingrid.',
   "Ingrid. Calm in a crisis. She's had practice. With me.":
     'Ingrid. Calma na crise. Ela tem prática. Comigo.',
@@ -1077,7 +1056,9 @@ export default {
   'Still empty. I check it the way other people check their phones.':
     'Ainda vazio. Eu confiro como os outros conferem o celular.',
   'the front door': 'a porta da frente',
-  'Through the kitchen, mind the bin, and out.': 'Pela cozinha, cuidado com o lixo, e pra rua.',
+  'The living room. It smells of burnt karaoke.': 'A sala. Está cheirando a karaokê queimado.',
+  'Not one light in the whole street. Even the neighbours have gone quiet.':
+    'Nenhuma luz na rua inteira. Até os vizinhos ficaram quietos.',
   Dani: 'Dani',
   'Dani. Forgiven, and already bragging about it.': 'Dani. Com meu perdão, e já contando vantagem.',
   'Dani, sitting very still, next to a smoking karaoke machine.':
@@ -1130,8 +1111,6 @@ export default {
     'Aqui dentro, não. Regra da casa, e eu quero ver o céu. Pra varanda!',
   'Click. Click. Nothing. Cruel.': 'Clique. Clique. Nada. Cruel.',
   "He's had enough. Actually, he disagrees.": 'Ele já comeu o bastante. Na verdade, ele discorda.',
-  'A little brandy in the lighter... flick, flick... There! Fire.':
-    'Um pouco de conhaque no isqueiro... tchic, tchic... Pronto! Fogo.',
   "I don't know what I expected. It's a very safe lentil.":
     'Não sei o que eu esperava. É uma lentilha muito segura.',
   'Not standing up, with these hands. I need a proper table.':
@@ -1141,16 +1120,8 @@ export default {
   'My brain says yes. Physics says no.': 'Meu cérebro diz que sim. A física diz que não.',
   "I'm hungover, not that hungover.": 'Estou de ressaca, mas não tanto.',
   'Interesting idea. Wrong, but interesting.': 'Ideia interessante. Errada, mas interessante.',
-  'No. Even in 1974, that was a silly idea.': 'Não. Até em 1974 isso era uma ideia boba.',
 
   // js/story/hints.js
-  'That lantern only needs a flame. Perhaps the sailor has a light.':
-    'Aquele lampião só precisa de uma chama. Talvez o marinheiro tenha fogo.',
-  "The lighter's empty. It needs something that burns, and there's a bar right there.":
-    'O isqueiro está vazio. Precisa de algo que queime, e tem um bar bem ali.',
-  'Brandy burns. A little of it in the lighter, perhaps?':
-    'Conhaque queima. Um pouquinho no isqueiro, talvez?',
-  'Fire! Now, the lantern.': 'Fogo! Agora, o lampião.',
   "There's a hatch in the ceiling, but it's screwed shut. Ingrid might have something small and pointy.":
     'Tem um alçapão no teto, mas está parafusado. Talvez a Ingrid tenha alguma coisa pequena e pontuda.',
   'A hairpin is almost a screwdriver. To the hatch!': 'Um grampo é quase uma chave de fenda. Pro alçapão!',
@@ -1250,8 +1221,8 @@ export default {
     'Microfone e ficha na máquina, e aí eu canto. Pelo kebab!',
   "A filter's just a bit of stiff card. My jacket pockets are always full of rubbish.":
     'Filtro é só um pedacinho de papelão. Os bolsos da minha jaqueta vivem cheios de tralha.',
-  'My head hurts too much to think. I bet I threw the last ibuprofen in the kitchen bin.':
-    'Minha cabeça dói demais pra pensar. Aposto que joguei o último ibuprofeno no lixo da cozinha.',
+  'My head hurts too much to think. I need some ibuprofen.':
+    'Minha cabeça dói demais pra pensar. Preciso de um ibuprofeno.',
   'Ibuprofen, meet glass of water. Even I can manage that one.':
     "Ibuprofeno, este é o copo d'água. Até eu consigo fazer isso.",
   "That cat's guarding the freezer. Something fishy might win him over. Wasn't there pizza?":
@@ -1394,50 +1365,6 @@ export default {
   'One stiff club flyer. And my lighter!': 'Um flyer de balada, bem durinho. E meu isqueiro!',
   'Click. Click. Click. ...Dead. Of course it is.': 'Clique. Clique. Clique. ...Morto. Claro.',
   'The living room. I hear snoring.': 'A sala. Estou ouvindo roncos.',
-
-  // js/rooms/capri.js
-  Marina: 'Marina',
-  'Bar Luna': 'Bar Luna',
-  'the sea': 'o mar',
-  "His boat's called Marina. They're always called Marina.":
-    'O barco dele se chama Marina. Eles sempre se chamam Marina.',
-  'Flat and black, and full of stars. It was breathing in and out, like something asleep.':
-    'Liso e preto, e cheio de estrelas. Respirava pra dentro e pra fora, feito alguém dormindo.',
-  'the jukebox': 'a jukebox',
-  'One minute ago it was playing something terrible.': 'Um minuto atrás ela tocava uma coisa horrível.',
-  "No power, no songs. I kicked it. It didn't help, but I enjoyed it.":
-    'Sem luz, sem música. Dei um chute nela. Não adiantou, mas eu gostei.',
-  'a bottle of brandy': 'uma garrafa de conhaque',
-  'Brandy. The barman has gone to look for a fuse. He never came back.':
-    'Conhaque. O barman foi procurar um fusível. Nunca mais voltou.',
-  "I'll pay him tomorrow. ...I never paid him.": 'Amanhã eu pago. ...Nunca paguei.',
-  'an oil lantern': 'um lampião a óleo',
-  "A lantern full of oil. All it's missing is a flame.": 'Um lampião cheio de óleo. Só falta uma chama.',
-  'It has oil. It needs fire.': 'Óleo ele tem. Falta fogo.',
-  'Click. Click. Empty. It needs something that burns.':
-    'Clique. Clique. Vazio. Precisa de alguma coisa que queime.',
-  'Waste good brandy on a lamp? Only a little, and not in there.':
-    'Gastar um bom conhaque num lampião? Só um pouquinho, e não ali.',
-  'a sailor': 'um marinheiro',
-  "White suit, brown shoes, sitting out the dark as if he'd paid for a ticket.":
-    'Terno branco, sapatos marrons, esperando o apagão passar como se tivesse comprado ingresso.',
-  'Do you dance, sailor?': 'Você dança, marinheiro?',
-  "In this dark? I'd step on you. These shoes are new.":
-    'Nesta escuridão? Eu pisaria em você. Estes sapatos são novos.',
-  "They're very white.": 'São muito brancos.',
-  "They're for dancing. I've never dared.": 'São pra dançar. Nunca tive coragem.',
-  'Do you have a light?': 'Você tem fogo?',
-  'You already have my lighter. Next you will want my boat.':
-    'Você já está com meu isqueiro. Daqui a pouco vai querer meu barco.',
-  "I have a lighter, but it's empty. I carry it to look interesting.":
-    'Tenho um isqueiro, mas está vazio. Ando com ele pra parecer interessante.',
-  'Does it work?': 'E funciona?',
-  "You're still talking to me.": 'Você ainda está falando comigo.',
-  "Don't go anywhere.": 'Não vá a lugar nenhum.',
-  "Signorina, I can't see where anywhere is.": 'Signorina, não enxergo onde fica lugar nenhum.',
-  'Keep it. It looks better on you.': 'Fique com ele. Combina mais com você.',
-  'No, thank you. I get honest.': 'Não, obrigado. Eu fico sincero.',
-  'Not him. The lantern.': 'Ele não. O lampião.',
 
   // js/rooms/kitchen.js
   coffee: 'café',
@@ -2272,13 +2199,6 @@ export default {
   'an empty pizza box': 'uma caixa de pizza vazia',
   "Dry cardboard and old grease. It isn't rubbish, it's a firelighter.":
     'Papelão seco e gordura velha. Não é lixo, é acendedor.',
-  'an empty lighter': 'um isqueiro vazio',
-  'Brass. Handsome. Completely empty. Like most sailors.':
-    'Latão. Bonito. Completamente vazio. Como a maioria dos marinheiros.',
-  'It burns on the way down. Perhaps it burns in other ways.':
-    'Queima na descida. Talvez queime de outros jeitos.',
-  'a working lighter': 'um isqueiro que funciona',
-  "It smells like Christmas at my aunt's house.": 'Cheira a Natal na casa da minha tia.',
   'your work pass': 'seu crachá',
   "My work pass. 'Line 7, Mary Jane Street.' There's ketchup over the company name and my job. Of course there is.":
     'Meu crachá. “Linha 7, Rua Maria Joana.” Tem ketchup em cima do nome da empresa e do meu cargo. Claro que tem.',
@@ -2297,4 +2217,411 @@ export default {
     'Leite quente com mel. Só de segurar já me dá sono.',
   'a blanket': 'um cobertor',
   'A soft blanket. Exactly one parrot wide.': 'Um cobertor macio. Exatamente da largura de um papagaio.',
+
+  // chapter 6: js/story/chapter6.js, its rooms, its items and the aliens in js/menu.js
+  '6. Take Me to Your Dealer': '6. Leve-nos ao seu fornecedor',
+  'Take Me to Your Dealer': 'Leve-nos ao seu fornecedor',
+  'Two aliens want the strongest weed on Earth, and you know a guy.':
+    'Dois extraterrestres querem a erva mais forte da Terra, e você conhece um cara.',
+  'Where am I? And why is everything humming?': 'Onde eu estou? E por que tudo está zumbindo?',
+  'HUMAN! TAKE US TO YOUR DEALER!': 'HUMANO! LEVE-NOS AO SEU FORNECEDOR!',
+  'My WHAT?': 'Meu O QUÊ?',
+  'We smelled the smoke from your roof. We were on Saturn.':
+    'Sentimos o cheiro da fumaça do seu terraço. Estávamos em Saturno.',
+  'We have searched the whole galaxy for good weed. Mars: dust. Venus: a headache. Saturn: all rings, no leaves.':
+    'Procuramos erva boa na galáxia inteira. Marte: poeira. Vênus: dor de cabeça. Saturno: muito anel e nenhuma folha.',
+  'We are desperate. Look at our eyes.': 'Estamos desesperados. Olha só os nossos olhos.',
+  "I know those eyes. I've owned those eyes.": 'Eu conheço esses olhos. Eu já tive esses olhos.',
+  'Find us the strongest weed on this planet, and we will take you home.':
+    'Encontre a erva mais forte deste planeta, e nós levamos você pra casa.',
+  'a pencil': 'um lápis',
+  "A pencil. It fell behind a sofa in 1996, and went to space. It's done more than me.":
+    'Um lápis. Caiu atrás de um sofá em 1996 e foi parar no espaço. Já fez mais coisa que eu.',
+  "one of Gerald's leaves": 'uma folha do Gerald',
+  'One leaf. Gerald was very brave about it.': 'Uma folha. O Gerald foi muito corajoso.',
+  'a bag of oregano': 'um saco de orégano',
+  'A kilo of oregano. It says so, in big, honest letters.':
+    'Um quilo de orégano. Está escrito, em letras grandes e sinceras.',
+  'a very suspicious bag': 'um saco muito suspeito',
+  "'DEFINITELY NOT OREGANO.' It has never looked more guilty.":
+    '“COM CERTEZA NÃO É ORÉGANO.” Nunca pareceu tão culpado.',
+  'a rubber duck': 'um patinho de borracha',
+  'Squeak. He still refuses to answer questions.': 'Quec. Ele continua se recusando a responder.',
+  "a jar of Grandma's Hug": 'um pote de Abraço da Vovó',
+  "Grey, lumpy and humble. It doesn't smell strong. It smells like being told to eat more.":
+    'Cinza, encaroçada e humilde. Não tem cheiro forte. Tem cheiro de “come mais um pouquinho”.',
+  'the front desk': 'a recepção',
+  'Back to the sergeant, and back to Biscuit.': 'De volta pra sargento, e de volta pro Biscoito.',
+  'the evidence boxes': 'as caixas de provas',
+  'Ten thousand boxes, in perfect order. Somebody in this building loves shelves.':
+    'Dez mil caixas, em perfeita ordem. Alguém neste prédio ama prateleiras.',
+  'Case 0420 is already on the table. The rest is none of my business. Mostly.':
+    'O caso 0420 já está na mesa. O resto não é da minha conta. Quase nada.',
+  "Every box has a case number, and I don't know Moss's. It must be written down somewhere.":
+    'Cada caixa tem um número de caso, e eu não sei qual é o do Moss. Deve estar escrito em algum lugar.',
+  "Case 0418... 0419... 0420! Of course it's 0420.": 'Caso 0418... 0419... 0420! Claro que é 0420.',
+  'Three jars, sitting on a scale. And the scale has a little red light.':
+    'Três potes em cima de uma balança. E a balança tem uma luzinha vermelha.',
+  'the three jars': 'os três potes',
+  'Two jars and a kilo of oregano. Moss is going to have a very confusing trial.':
+    'Dois potes e um quilo de orégano. O julgamento do Moss vai ser bem confuso.',
+  "'Nuclear Dragon', 'Grandma's Hug' and 'Sunday Lawn'. One kilo each, says the scale.":
+    '“Dragão Nuclear”, “Abraço da Vovó” e “Gramado de Domingo”. Um quilo cada, diz a balança.',
+  'I have what I came for. Time to leave, slowly, whistling.':
+    'Já tenho o que vim buscar. Hora de sair, devagar, assobiando.',
+  "If I pick one up, the alarm goes off. I'd have to put something down that weighs exactly the same.":
+    'Se eu levantar um, o alarme dispara. Teria que pôr no lugar algo que pese exatamente o mesmo.',
+  'The box from case 0420. I made a mess of it.': 'A caixa do caso 0420. Fiz uma bagunça.',
+  'a table': 'uma mesa',
+  'A table and a lamp, for looking at clues.': 'Uma mesa e uma luminária, pra examinar pistas.',
+  'I leaned on it, like a detective. It felt good.': 'Me apoiei nela, feito detetive. Gostei.',
+  "Not yet. I still have to find Moss's box.": 'Ainda não. Primeiro preciso achar a caixa do Moss.',
+  'an empty shelf': 'uma prateleira vazia',
+  'Exhibit 7 is out on parole.': 'A prova número 7 está em liberdade condicional.',
+  "'Exhibit 7: rubber duck. Squeaks. Refused to answer questions.'":
+    '“Prova 7: patinho de borracha. Faz quec. Recusou-se a responder.”',
+  'Nothing left but a small wet ring.': 'Só sobrou uma rodelinha molhada.',
+  "Squeak. Sorry. Squeak. Shh! You're free now.": 'Quec. Desculpa. Quec. Shh! Agora você está livre.',
+  'a garden gnome': 'um anão de jardim',
+  "'Exhibit 12: garden gnome. Found in eleven different gardens. Never says how.'":
+    '“Prova 12: anão de jardim. Encontrado em onze jardins diferentes. Nunca diz como.”',
+  'He winked at me. I need more sleep.': 'Ele piscou pra mim. Preciso dormir mais.',
+  EVIDENCE: 'PROVAS',
+  POLICE: 'POLÍCIA',
+  SEALED: 'LACRADO',
+  'CASE 0420': 'CASO 0420',
+  OREGANO: 'ORÉGANO',
+  "'SEALED BY THE POLICE. Case 0420. Everything green was taken as evidence.'":
+    '“LACRADO PELA POLÍCIA. Caso 0420. Tudo o que era verde foi levado como prova.”',
+  'They even took the green cushions.': 'Levaram até as almofadas verdes.',
+  'a police notice': 'um aviso da polícia',
+  "Moss's front door": 'a porta do Moss',
+  'Two strips of police tape. From the inside, it looks like a present.':
+    'Duas tiras de fita da polícia. Por dentro, parece um presente.',
+  "Sealed from the outside. It's lucky I came in through the ceiling.":
+    'Lacrada por fora. Ainda bem que eu entrei pelo teto.',
+  'an answering machine': 'uma secretária eletrônica',
+  'One message, from Moss, to Moss.': 'Uma mensagem, do Moss, pro Moss.',
+  'A little red light: one message! But the tape has come out. Ten metres of it, all over the floor.':
+    'Uma luzinha vermelha: uma mensagem! Mas a fita saiu. Dez metros dela, espalhados pelo chão.',
+  "...I'm in the cells at the police station. If I hear this, tell me.":
+    '...Estou na cela da delegacia. Se eu ouvir isto, me avisem.',
+  'The tape needs winding back in. My finger is too fat. I need something long and thin.':
+    'Preciso enrolar a fita de volta. Meu dedo é gordo demais. Preciso de uma coisa comprida e fina.',
+  'Round, and round, and round... like in 1989.': 'Roda, e roda, e roda... que nem em 1989.',
+  "Hello, it's Moss! They gave me one phone call, so I called home. ...Oh. I'm not home, am I?":
+    'Alô, aqui é o Moss! Me deram direito a uma ligação, então eu liguei pra casa. ...Ah. Eu não estou em casa, né?',
+  "Well, if I hear this: I'm in the cells at the police station. Bye, me!":
+    'Bom, se eu ouvir isto: estou na cela da delegacia. Tchau, eu!',
+  'So THAT is why nobody could find him. He only told himself.':
+    'Então é por ISSO que ninguém o encontrava. Ele só contou pra si mesmo.',
+  'Empty pots, where a jungle used to be. The police took the plants, the lamps and, for some reason, the kettle.':
+    'Vasos vazios onde antes havia uma selva. A polícia levou as plantas, as lâmpadas e, sei lá por quê, a chaleira.',
+  'I touched the soil. Even the soil is sad.': 'Encostei na terra. Até a terra está triste.',
+  'the spice shelf': 'a prateleira de temperos',
+  'Salt, pepper, and a whole kilo of oregano. Moss takes pizza very seriously.':
+    'Sal, pimenta e um quilo inteiro de orégano. O Moss leva pizza muito a sério.',
+  "I have enough herbs. I never thought I'd say that.":
+    'Já tenho erva suficiente. Nunca achei que fosse dizer isso.',
+  "A kilo of oregano. It's green, it's leafy, and it has fooled better people than me.":
+    'Um quilo de orégano. É verde, tem folhas e já enganou gente melhor que eu.',
+  'a plant in sunglasses': 'uma planta de óculos escuros',
+  "A small plant with sunglasses and a false moustache. There's a label: 'Gerald'. The police walked right past him.":
+    'Uma plantinha de óculos escuros e bigode postiço. Tem uma etiqueta: “Gerald”. A polícia passou direto por ele.',
+  'Gerald has given enough.': 'O Gerald já deu o bastante.',
+  'May I, Gerald? Just one leaf? ...He nodded. It could have been the wind.':
+    'Posso, Gerald? Só uma folhinha? ...Ele fez que sim. Ou foi o vento.',
+  "He already has a moustache. He doesn't need glasses drawn on his glasses.":
+    'Ele já tem bigode. Não precisa de óculos desenhados em cima dos óculos.',
+  'a sofa, upside down': 'um sofá de pernas pro ar',
+  "They searched the sofa. I know that technique. It's how Dani looks for the remote.":
+    'Revistaram o sofá. Conheço essa técnica. É assim que Dani procura o controle remoto.',
+  'Nothing but crumbs, and four of them are officially evidence.':
+    'Só migalhas, e quatro delas são oficialmente provas.',
+  'the light': 'a luz',
+  'The green light, coming through a hole in the roof. That hole is new. Sorry, Moss.':
+    'A luz verde, entrando por um buraco no teto. Esse buraco é novo. Foi mal, Moss.',
+  "Moss's place": 'A casa do Moss',
+  'The police station': 'A delegacia',
+  'Stay here': 'Ficar aqui',
+  'Where should the light put you down?': 'Onde a luz deve deixar você?',
+  Zib: 'Zib',
+  Zab: 'Zab',
+  Moss: 'Moss',
+  'Zib, the commander. Two antennas, four buttons and no patience.':
+    'Zib, no comando. Duas antenas, muito dourado e nenhuma paciência.',
+  'Zab, the scientist. The third eye is the friendly one.':
+    'Zab, da parte científica. O terceiro olho é o simpático.',
+  'GIVE IT TO ZAB! I ONLY DO THE SHOUTING.': 'DÊ PRA ZAB! EU SÓ CUIDO DOS GRITOS.',
+  'Two. On our planet, this is a salad.': 'Dois. No nosso planeta, isto é uma salada.',
+  'A SMALL SALAD!': 'UMA SALADA PEQUENA!',
+  "Don't tell Gerald.": 'Não contem pro Gerald.',
+  'Zero. But now I want something called pizza.': 'Zero. Mas agora eu quero uma coisa chamada pizza.',
+  "'Definitely not oregano.' Then why is my machine laughing?":
+    '“Com certeza não é orégano.” Então por que a minha máquina está rindo?',
+  'Keep it. We have eleven million.': 'Pode ficar. Temos onze milhões.',
+  'a map of the galaxy': 'um mapa da galáxia',
+  "'Mars: dust. Venus: headache. Pluto: closed.' Every planet has a red cross and a one-star review.":
+    '“Marte: poeira. Vênus: dor de cabeça. Plutão: fechado.” Cada planeta tem um xis vermelho e uma avaliação de uma estrela.',
+  'DO NOT TOUCH! You almost ordered a moon.': 'NÃO TOQUE! Você quase encomendou uma lua.',
+  'the Earth': 'a Terra',
+  "Home. From up here you can't see the rent, and you can hardly hear Kevin.":
+    'Minha casa. Daqui de cima não dá pra ver o aluguel, e mal se ouve o Kevin.',
+  'I waved. Somewhere down there, Madame Colette waved back. I know she did.':
+    'Acenei. Em algum lugar lá embaixo, Madame Colette acenou de volta. Eu sei que sim.',
+  'a shelf of lost things': 'uma prateleira de coisas perdidas',
+  "Single socks, pencils, umbrellas, and lids without boxes. Everything the world ever lost. It's all HERE.":
+    'Meias sem par, lápis, guarda-chuvas e tampas sem pote. Tudo o que o mundo já perdeu. Está tudo AQUI.',
+  "I'll leave the socks. I'd never find the other ones.": 'Vou deixar as meias. Eu nunca ia achar os pares.',
+  "A pencil! With my teeth marks on it. I'm taking you home, little one.":
+    'Um lápis! Com as minhas mordidas. Vou levar você pra casa, pequeno.',
+  "Zab's machine": 'a máquina de Zab',
+  'Eleven. The needle will never be the same.': 'Onze. O ponteiro nunca mais vai ser o mesmo.',
+  'A dial from one to ten. Somebody has added an eleven next to it, by hand, with hope.':
+    'Um mostrador de um a dez. Alguém acrescentou um onze do lado, à mão, com esperança.',
+  'It only works with weed. I tried it on myself once. I am a three.':
+    'Só funciona com erva. Uma vez testei em mim. Eu sou um três.',
+  'A beam of green light, going down. Forty kilometres, and no handrail.':
+    'Um feixe de luz verde, descendo. Quarenta quilômetros, e sem corrimão.',
+  "I don't even know where I'm going yet. I should talk to Zib first.":
+    'Eu nem sei pra onde vou ainda. É melhor falar com Zib primeiro.',
+  'Outside, there is a flying saucer, parked on a double yellow line.':
+    'Lá fora tem um disco voador, estacionado em fila dupla.',
+  WANTED: 'PROCURA-SE',
+  'a wanted poster': 'um cartaz de “Procura-se”',
+  "'WANTED, for turning off the city.' It's a terrible drawing of Dani. But they got the hair exactly right.":
+    '“PROCURA-SE, por apagar a cidade.” É um desenho horrível de Dani. Mas acertaram em cheio no cabelo.',
+  "I can't take it down. But Dani's going to want a copy.":
+    'Não posso arrancar. Mas Dani vai querer uma cópia.',
+  'Sergeant Brandt': 'a sargento Brandt',
+  'Sergeant Brandt. Alone on the night shift, with a cold coffee and a short temper.':
+    'A sargento Brandt. Sozinha no turno da noite, com um café frio e o pavio curto.',
+  "It says 'OREGANO' on the bag. In big letters. Go home and make a pizza.":
+    'Está escrito “ORÉGANO” no saco. Em letras grandes. Vá pra casa fazer uma pizza.',
+  "Show a leaf to the police? No. That's how Moss met them.":
+    'Mostrar uma folha pra polícia? Não. Foi assim que o Moss conheceu eles.',
+  "She'd want it back. With a form. In three copies.":
+    'Ela ia querer de volta. Com formulário. Em três vias.',
+  'No. No, no, no. She stays in my pocket.': 'Não. Não, não, não. A vovó fica no meu bolso.',
+  'So THAT is where my pencil went. Keep it. It has teeth marks.':
+    'Então FOI PARAR AÍ o meu lápis. Pode ficar. Está mordido.',
+  "Forms, a coffee and a little bell. The sign says 'Do not ring'. So why have a bell?":
+    'Formulários, um café e uma campainha. A placa diz “Não toque”. Então pra que a campainha?',
+  'I am RIGHT HERE.': 'Eu estou BEM AQUI.',
+  'the evidence room': 'a sala de provas',
+  'The evidence room. I have permission. I keep checking that I heard that correctly.':
+    'A sala de provas. Eu tenho permissão. Ainda estou conferindo se ouvi direito.',
+  'The evidence room. Everything the police ever took from anybody fun.':
+    'A sala de provas. Tudo o que a polícia já tomou de gente divertida.',
+  'Hey! Only officers and evidence go through that door.': 'Ei! Por essa porta só passam policiais e provas.',
+  'Biscuit, a police dog': 'Biscoito, um cão policial',
+  'Biscuit, off duty for the first time in his life.': 'Biscoito, de folga pela primeira vez na vida.',
+  'Biscuit. He looks exactly like Manager, but with a hat and a career.':
+    'Biscoito. É igualzinho ao Empresário, mas com quepe e carreira.',
+  'Do you have a brother? Plays in the street? Eats socks?':
+    'Você tem um irmão? Que toca na rua? Que come meias?',
+  'WOOF! *squeak* *squeak* *SQUEAK*': 'AU! *quec* *quec* *QUEC*',
+  'Biscuit! That is EVIDENCE!': 'Biscoito! Isso é uma PROVA!',
+  "Six years of sniffing, and he only ever wanted a duck. He won't notice anything now.":
+    'Seis anos farejando, e ele só queria um patinho. Agora não vai notar mais nada.',
+  '*sniff* *sneeze*': '*snif* *atchim*',
+  'Bless you, officer.': 'Saúde, seu guarda.',
+  "It's a salad! Honestly!": 'É uma salada! Juro!',
+  'That would be a short visit, and a long stay.': 'Seria uma visita curta e uma estadia longa.',
+  "Moss. He's looking at my pocket like a proud parent.":
+    'Moss. Está olhando pro meu bolso feito pai orgulhoso.',
+  "Moss, behind bars. Beard, woolly hat, and no idea what time it is. So, he's fine.":
+    'Moss, atrás das grades. Barba, touca de lã e nenhuma ideia de que horas são. Ou seja, está ótimo.',
+  "My oregano! Careful with that, it's exactly one kilo. I weigh everything.":
+    'Meu orégano! Cuidado com isso, é um quilo exato. Eu peso tudo.',
+  'Gerald! Is he eating well? Is he listening to his jazz?':
+    'Gerald! Ele está comendo direito? Está ouvindo o jazz dele?',
+  "You've got her! Hide her! Say hello from me. Then hide her!":
+    'Você está com a vovó! Esconde ela! Manda um oi meu. Depois esconde!',
+  "Not for me. But that dog hasn't had a day off in six years.":
+    'Pra mim não. Mas aquele cachorro não tem uma folga há seis anos.',
+  'Dig a tunnel with a pencil? I like you, but I like lying down more.':
+    'Cavar um túnel com um lápis? Gosto de você, mas gosto mais de ficar deitado.',
+  'Look up. No. MORE up.': 'Olha pra cima. Não. MAIS pra cima.',
+  'Is this still the tie-breaker?': 'Isso ainda é o desempate?',
+  'In 1974 they were smaller.': 'Em 1974 eles eram menores.',
+  "It's stopping. Right over my... oh no.": 'Está parando. Bem em cima da minha... ah, não.',
+  'TAKE THE BATHROBE! LEAVE THE BIRD!': 'LEVEM O ROUPÃO! DEIXEM O PÁSSARO!',
+  'Yusuf! Save me some of that m...': 'Yusuf! Guarda um pouco dessa ca...',
+  'Bathrobe?': 'Roupão?',
+  'So... do I win?': 'Então... eu ganhei?',
+  'Open your eyes': 'Abrir os olhos',
+  'What exactly do you want?': 'O que vocês querem, exatamente?',
+  'The strongest weed on this planet. Not strong. STRONGEST.':
+    'A erva mais forte deste planeta. Forte não. A MAIS FORTE.',
+  'We had a little left from home. Then Zib sneezed.':
+    'Ainda tínhamos um pouco, lá de casa. Aí Zib espirrou.',
+  'WE DO NOT TALK ABOUT THE SNEEZE.': 'NÃO SE FALA DO ESPIRRO.',
+  'Why me?': 'Por que eu?',
+  'We followed the smoke. You were standing under it.': 'Seguimos a fumaça. Você estava embaixo dela.',
+  "That's what they'll write on my gravestone.": 'É isso que vão escrever na minha lápide.',
+  'I know a guy.': 'Eu conheço um cara.',
+  'I know a guy. Moss. If it has leaves, Moss has sung to it.':
+    'Eu conheço um cara. O Moss. Se tem folhas, o Moss já cantou pra ela.',
+  'TAKE US TO THE MOSS!': 'LEVE-NOS AO MOSS!',
+  "There's a problem. The police raided his house, and nobody has seen him since.":
+    'Tem um problema. A polícia fez uma batida na casa dele, e ninguém mais viu o Moss.',
+  'Our light can put you down inside his house. It does not ring the bell.':
+    'Nossa luz pode deixar você dentro da casa dele. Ela não toca a campainha.',
+  'Let me think.': 'Me deixem pensar.',
+  'THINK FASTER.': 'PENSE MAIS RÁPIDO.',
+  'What does that machine do?': 'O que essa máquina faz?',
+  'It measures weed. One is a lawn. Ten is a legend. We need an eleven.':
+    'Ela mede erva. Um é grama de jardim. Dez é uma lenda. Precisamos de um onze.',
+  'But it stops at ten.': 'Mas ela só vai até dez.',
+  'Yes. That is why we are sad.': 'Sim. Por isso estamos tristes.',
+  'Is that shelf full of OUR things?': 'Aquela prateleira está cheia de coisas NOSSAS?',
+  'One sock from every washing machine on Earth. We study them.':
+    'Uma meia de cada máquina de lavar da Terra. Nós estudamos todas.',
+  'So it was YOU!': 'Então eram VOCÊS!',
+  'We never take both. We are not monsters.': 'Nunca levamos as duas. Não somos monstros.',
+  'Please hurry. Yesterday we tried to smoke a comet.': 'Rápido, por favor. Ontem tentamos fumar um cometa.',
+  'Six... nine... ELEVEN! The needle is crying!': 'Seis... nove... ONZE! O ponteiro está chorando!',
+  'Nine galaxies. Forty years. And it was in a jar with a little heart on it.':
+    'Nove galáxias. Quarenta anos. E estava num pote com um coraçãozinho.',
+  "A deal's a deal. Now get my friend out of that cell.":
+    'Trato é trato. Agora tirem meu amigo daquela cela.',
+  'Tell him to hold on to something.': 'Diga a ele pra se segurar em alguma coisa.',
+  'He has a bucket.': 'Ele tem um balde.',
+  'Ooh. Is it morning already?': 'Opa. Já amanheceu?',
+  'What is that light? Moss? MOSS!': 'Que luz é essa? Moss? MOSS!',
+  'I am NOT writing that down.': 'Isso eu NÃO vou pôr no relatório.',
+  "I've been arrested AND abducted. In one week!": 'Fui preso E abduzido. Na mesma semana!',
+  "You are the one who made Grandma's Hug?": 'Foi você que criou o Abraço da Vovó?',
+  'I just water it. And sing. Mostly I sing.': 'Eu só rego. E canto. Principalmente canto.',
+  'Come with us. Our planet has two suns and no police.':
+    'Venha com a gente. Nosso planeta tem dois sóis e nenhuma polícia.',
+  'No police?': 'Nenhuma polícia?',
+  'We had to look up the word.': 'Tivemos que procurar a palavra no dicionário.',
+  "Then I'm in! Down there my house is a crime scene. Up there I'd have TWO SUNS.":
+    'Então tô dentro! Lá embaixo minha casa é cena de crime. Lá em cima eu teria DOIS SÓIS.',
+  "You're sure?": 'Tem certeza?',
+  'I packed in my head while we were talking. Look after Gerald for me. He likes jazz.':
+    'Já fiz a mala na cabeça enquanto a gente conversava. Cuida do Gerald pra mim. Ele gosta de jazz.',
+  'And me?': 'E eu?',
+  'We will put you back exactly where we found you.': 'Vamos devolver você exatamente onde o encontramos.',
+  'More or less.': 'Mais ou menos.',
+  'Goodbye, Moss! Write to me! Or sing!': 'Tchau, Moss! Me escreve! Ou canta!',
+  "And he's gone. No rent, no police, two suns. He's finally a free man.":
+    'E lá se foi. Sem aluguel, sem polícia, dois sóis. Finalmente um homem livre.',
+  'Novak slept through the whole thing. Of course he did.': 'Novak dormiu o tempo todo. Claro.',
+  'Right. Home.': 'Bom. Pra casa.',
+  "Everyone must be worried sick. There'll be posters. Tears. Maybe a candle.":
+    'Todo mundo deve estar morrendo de preocupação. Vai ter cartazes. Lágrimas. Talvez uma vela.',
+  "Six chapters, {0} actions, one joint, two aliens and a jailbreak. Nobody will ever believe you. Dani didn't even ask.":
+    'Seis capítulos, {0} ações, um baseado, dois extraterrestres e uma fuga da prisão. Ninguém nunca vai acreditar. Dani nem perguntou.',
+  "Why didn't you try to find me after the abduction?":
+    'Por que você não tentou me procurar depois da abdução?',
+  'You always disappear, and somehow you always end up back in your room, safe and sound. Why bother?':
+    'Você sempre some e, não sei como, sempre acaba de volta no seu quarto, são e salvo. Pra que me dar ao trabalho?',
+  "I'm here to see a friend.": 'Vim ver um amigo.',
+  'The cell is over there. No touching, no keys, and no singing. ESPECIALLY no singing.':
+    'A cela é ali. Sem encostar, sem chaves e sem cantar. PRINCIPALMENTE sem cantar.',
+  'Quiet tonight, is it?': 'Noite tranquila, hein?',
+  'Everyone is out looking for whoever turned off the city. We have a drawing.':
+    'Está todo mundo na rua procurando quem apagou a cidade. Temos um desenho.',
+  "...No. I've never seen that person in my life.": '...Não. Nunca vi essa pessoa na vida.',
+  'Can I go back in there?': 'Posso entrar lá de novo?',
+  'Yes, yes. But shut the door. It is the only room with heating.':
+    'Pode, pode. Mas feche a porta. É a única sala com aquecimento.',
+  "I'd like to see the evidence room.": 'Eu queria ver a sala de provas.',
+  'Only officers and evidence go through that door. Are you an officer?':
+    'Por essa porta só passam policiais e provas. Você é policial?',
+  'No.': 'Não.',
+  'Are you evidence?': 'Você é uma prova?',
+  'Not tonight.': 'Hoje não.',
+  'Good night, Sergeant.': 'Boa noite, sargento.',
+  'It really is not.': 'De boa não tem nada.',
+  'I have seen it. Take it to the evidence room.': 'Já vi. Leve pra sala de provas.',
+  'I found this in the street, Sergeant. I am a very good citizen.':
+    'Achei isto na rua, sargento. Sou um cidadão exemplar.',
+  "'DEFINITELY NOT OREGANO.' ...That is EXACTLY what a criminal would write.":
+    '“COM CERTEZA NÃO É ORÉGANO.” ...É EXATAMENTE isso que um criminoso escreveria.',
+  "I can't leave the desk. Take it to the evidence room yourself, and put it on a shelf. I'm trusting you.":
+    'Não posso sair da recepção. Leve você mesmo pra sala de provas e ponha numa prateleira. Estou confiando em você.',
+  'People keep making that mistake.': 'As pessoas vivem cometendo esse erro.',
+  'Moss! Everyone is looking for you!': 'Moss! Está todo mundo te procurando!',
+  'Really? I left a message.': 'Sério? Eu deixei um recado.',
+  'On your OWN machine.': 'Na sua PRÓPRIA secretária eletrônica.',
+  'And did I call back? No. Typical.': 'E eu retornei a ligação? Não. Típico.',
+  'Which jar was it again?': 'Qual era o pote mesmo?',
+  "Small. Sweet. You can't get off the sofa. And she KNITS, my friend.":
+    'Pequena. Doce. Você não levanta do sofá. E faz TRICÔ, parceiro.',
+  "What's the strongest weed on Earth?": 'Qual é a erva mais forte da Terra?',
+  "Shh! Mine. The police have it: three jars, a kilo each. But I can't say which one. She's listening.":
+    'Shh! A minha. Está com a polícia: três potes, um quilo cada. Mas não posso dizer qual. Ela está ouvindo.',
+  'I am not listening.': 'Não estou ouvindo.',
+  "In code, then. The strongest never shows off. Think of somebody small and sweet, who feeds you until you can't get off the sofa.":
+    'Em código, então. A mais forte nunca se exibe. Pensa em alguém pequeno e doce, que te dá comida até você não conseguir levantar do sofá.',
+  'That could be anyone.': 'Pode ser qualquer um.',
+  'She also knits. And watch out for the scale. It screams if it loses weight. Like me.':
+    'Ela também faz tricô. E cuidado com a balança. Ela grita se perder peso. Que nem eu.',
+  'Do you want to get out of here?': 'Quer sair daqui?',
+  "Very much. But there's only one door, and I'm on the wrong side of it.":
+    'Muito. Mas só tem uma porta, e eu estou do lado errado dela.',
+  'How do you feel about ceilings?': 'O que você acha de tetos?',
+  'About what?': 'De quê?',
+  'Nothing. Keep your shoes on.': 'De nada. Não tira o sapato.',
+  'Hang in there, Moss.': 'Aguenta firme, Moss.',
+  "I've got a bench and a bucket. It's basically camping.":
+    'Tenho um banco e um balde. É praticamente acampar.',
+  "One jar for one bag. But which jar? I need an expert, and there's one in the cell outside.":
+    'Um pote por um saco. Mas qual pote? Preciso de um especialista, e tem um na cela aí fora.',
+  'Nuclear Dragon': 'Dragão Nuclear',
+  "Grandma's Hug": 'Abraço da Vovó',
+  'Sunday Lawn': 'Gramado de Domingo',
+  'Which jar do you take?': 'Qual pote você pega?',
+  "It has a skull on it, and flames, and it glows. It's trying much too hard.":
+    'Tem uma caveira, chamas, e ainda brilha. Está se esforçando demais.',
+  '*sniff* It smells of lawn. I think it IS lawn.': '*snif* Tem cheiro de gramado. Acho que É gramado.',
+  'One... two... three... swap! ...Silence. Beautiful silence.':
+    'Um... dois... três... troca! ...Silêncio. Lindo silêncio.',
+  "'Grandma's Hug.' I only read the label, and I already need to sit down.":
+    '“Abraço da Vovó.” Só li o rótulo e já preciso sentar.',
+  'WOOF! WOOF! WOOF!': 'AU! AU! AU!',
+  'Biscuit smells something. What have you got in your pocket?':
+    'O Biscoito farejou alguma coisa. O que você tem no bolso?',
+  "An old kebab. A VERY old kebab. I'll just... check that shelf again.":
+    'Um kebab velho. MUITO velho. Vou só... conferir aquela prateleira de novo.',
+  "Exactly as I left it. Nobody even tidied up. I'm a little offended.":
+    'Do jeitinho que eu deixei. Ninguém nem arrumou. Fiquei até meio ofendido.',
+  "I've travelled enough for one week. And Dani's right there, on the sofa.":
+    'Já viajei demais esta semana. E Dani está logo ali, no sofá.',
+  "Dani, on the sofa. Not worried. Not even a little bit. I'm looking very closely.":
+    'Dani, no sofá. Sem preocupação. Nem um pouquinho. E olha que eu estou prestando atenção.',
+  "'DEFINITELY NOT'... and there. 'DEFINITELY NOT OREGANO.'":
+    '“COM CERTEZA NÃO É”... e pronto. “COM CERTEZA NÃO É ORÉGANO.”',
+  'Now it looks like the crime of the century.': 'Agora parece o crime do século.',
+  "It's perfect. One more word and nobody would believe it.":
+    'Está perfeito. Mais uma palavra e ninguém ia acreditar.',
+  "Dani's on the sofa. And I have one question for Dani.":
+    'Dani está no sofá. E eu tenho uma pergunta pra Dani.',
+  'Two aliens want the strongest weed on Earth. I know a guy. I should tell Zib.':
+    'Dois extraterrestres querem a erva mais forte da Terra. Eu conheço um cara. Devia contar pra Zib.',
+  "Moss's answering machine would tell me where he is, if I could wind that tape back in. How did we do it in the old days?":
+    'A secretária eletrônica do Moss me diria onde ele está, se eu conseguisse enrolar aquela fita. Como a gente fazia antigamente?',
+  'A pencil and a tangled tape. I was born for this.': 'Um lápis e uma fita embolada. Nasci pra isso.',
+  'Only officers and evidence go through that door. So I need some evidence. Something green and leafy.':
+    'Por aquela porta só passam policiais e provas. Então preciso de uma prova. Algo verde e com folhas.',
+  'The bag is too honest. And I do have something to write with.':
+    'O saco é sincero demais. E eu tenho com que escrever.',
+  'This bag could not look more guilty. The sergeant should see it.':
+    'Este saco não podia parecer mais culpado. A sargento devia ver.',
+  "All those boxes have a case number. The police do love leaving a notice on people's doors.":
+    'Todas aquelas caixas têm um número de caso. E a polícia adora deixar avisos na casa das pessoas.',
+  'Case 0420. It must be somewhere on those shelves.':
+    'Caso 0420. Deve estar em algum lugar daquelas prateleiras.',
+  "Three jars, and only one is the strongest. I need an expert. Luckily, he can't go anywhere.":
+    'Três potes, e só um é o mais forte. Preciso de um especialista. Por sorte, ele não pode ir a lugar nenhum.',
+  'Small, sweet, and she knits. And that scale wants a kilo for a kilo.':
+    'Pequena, doce e faz tricô. E aquela balança quer um quilo por um quilo.',
+  'Biscuit can smell my pocket. He needs something more interesting than his job.':
+    'O Biscoito sente o cheiro do meu bolso. Ele precisa de algo mais interessante que o trabalho.',
+  "I have it! Out of here, and straight to Zab's machine.":
+    'Consegui! Agora sair daqui, direto pra máquina de Zab.',
 };

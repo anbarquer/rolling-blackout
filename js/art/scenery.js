@@ -44,6 +44,25 @@ export const microphone = (x, y, a = 0, k = 1) =>
     1.5
   )}${E(-4, -50, 3, 4, '#fff9')}${R(-9, -37, 18, 6, '#e3e8ea', 'rx="2"')}</g>`;
 
+export const ufo = (x, y) =>
+  `<g transform="translate(${x} ${y})">${E(0, -22, 50, 36, '#a6ffe9', 'opacity=".75"')}${E(
+    -14,
+    -36,
+    12,
+    9,
+    '#fff',
+    'opacity=".5"'
+  )}${E(0, 2, 132, 26, '#6a759c')}${E(0, -6, 132, 20, '#b4bedb')}${E(0, -12, 54, 10, '#8a95b8')}${[
+    -100, -62, -22, 22, 62, 100,
+  ]
+    .map((a, i) => E(a, 2 - Math.abs(a) / 14, 8, 6, i % 2 ? '#ffc94d' : '#ff7a9c'))
+    .join('')}${E(0, 20, 44, 9, '#eaffb0')}</g>`;
+
+// The light of the flying saucer, from (x, y) down to the ground.
+export const beam = (x, y, y2, w = 50) =>
+  P(`M${x - 34} ${y}h68L${x + 34 + w} ${y2}H${x - 34 - w}z`, '#d8ff9a', 'opacity=".42"') +
+  E(x, y2, 34 + w, 12, '#eaffb0', 'opacity=".5"');
+
 export const scatter = n => {
   const v = Math.abs(Math.sin(n * 12.9898) * 43758.5453);
   return v - Math.floor(v);

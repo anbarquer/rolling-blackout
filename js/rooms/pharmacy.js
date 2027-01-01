@@ -145,7 +145,12 @@ export const things = {
     look: "The same pigeon. He's following my life like a series.",
     use: () =>
       choosing()
-        ? talk('pigeon', 'Coo. Coo. Coo.', 'me', 'Three coos, staring at the pink boxes. Is he... helping me?')
+        ? talk(
+            'pigeon',
+            'Coo. Coo. Coo.',
+            'me',
+            'Three coos, staring at the pink boxes. Is he... helping me?'
+          )
         : talk('pigeon', 'Coo.', 'me', "He's judging me. In a pharmacy. He's a pigeon."),
   },
 };

@@ -1,7 +1,7 @@
 // The roof.
 import { cat, dog, kevin } from '../art/animals.js';
 import { colette, dani, ingrid, naomi, yusuf } from '../art/people.js';
-import { ball, scatter, stars } from '../art/scenery.js';
+import { ball, beam, scatter, stars, ufo } from '../art/scenery.js';
 import { E, L, NOP, P, R, T, hotspot, placeAt } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
 import { me, talk } from '../engine/dialogue.js';
@@ -41,6 +41,7 @@ export const art = {
           ).join('')
         : ''
     ) +
+    (S.f.ufo ? `<g class="ufo ${S.f.ufo}" ${NOP}>${ufo(390, 66)}</g>` : '') +
     R(0, 330, 960, 50, '#5a3a4a') +
     R(0, 322, 960, 12, '#7a5262') +
     P('M0 380H960V480H0z', '#45303f') +
@@ -83,6 +84,7 @@ export const art = {
       L('M600 134v14', '#c9a24e', 4),
       S.f.ball ? ball(600, 180, 0.9) : L('M600 148q12 10 0 16q-9 0-8-8', '#c9d0d2', 4)
     ) +
+    (S.f.beam ? `<g class="ray" ${NOP}>${beam(390, 88, 446)}</g>` : '') +
     (S.f.ball && S.f.fire ? E(600, 180, 110, 90, 'url(#glow)', NOP) : '') +
     (S.f.coletteUp ? hotspot('colette', placeAt(480, colette)) + hotspot('cat', cat(480, 452, 0.8)) : '') +
     (S.f.ingridUp

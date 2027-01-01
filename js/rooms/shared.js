@@ -97,7 +97,8 @@ export const things = {
   naomi: {
     n: 'Naomi',
     x: () => ({ shop: 360, metro: 350 }[S.room] || 300),
-    look: () => me(S.f.crowd ? 'Naomi. Two socks, one dream.' : 'Naomi, a busker. Three chords and one sock.'),
+    look: () =>
+      me(S.f.crowd ? 'Naomi. Two socks, one dream.' : 'Naomi, a busker. Three chords and one sock.'),
     use: askNaomi,
     on: {
       sock: giveSock,

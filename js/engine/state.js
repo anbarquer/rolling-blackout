@@ -106,6 +106,20 @@ export const chapter5 = (n = 0) => ({
   },
 });
 
+export const chapter6 = (n = 0) => ({
+  room: 'ship',
+  x: 760,
+  inv: [],
+  n,
+  f: {
+    ...chapter5().f,
+    dark: false,
+    power: true,
+    light: true,
+    alien: true,
+  },
+});
+
 export const S = chapter1(); // the saved game: room, x (where you stand), inv (pockets), f (flags: everything that has happened), n (actions so far)
 
 export const load = state => Object.assign(S, state);
@@ -134,6 +148,7 @@ export const since2 = () => S.f.munch; // chapter 2 and later: it is night
 export const since3 = () => S.f.ex; // chapter 3 and later: the ex
 export const in4 = () => S.f.work; // chapter 4 only: late for work, the next morning
 export const in5 = () => S.f.dark; // chapter 5: the blackout, Tuesday night
+export const in6 = () => S.f.alien; // chapter 6: the aliens, later that night
 export const isNight = () => since2() && !in4(); // night outside
 
 export const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -151,4 +166,5 @@ export const STARTS = [
   ['three', chapter3],
   ['four', chapter4],
   ['five', chapter5],
+  ['six', chapter6],
 ];

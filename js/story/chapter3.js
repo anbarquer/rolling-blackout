@@ -104,9 +104,7 @@ export const readPhone = async () => {
 
 export const buzz = async () => {
   if (S.f.buzz) return me("The door's open. No more hiding behind buttons.");
-  await me(
-    "No names I know. A label that says 'Novak', a tiny drawing of a lentil, and 'Green Lab'."
-  );
+  await me("No names I know. A label that says 'Novak', a tiny drawing of a lentil, and 'Green Lab'.");
   const k = await choose(['Press Novak', 'Press the lentil', 'Press the Green Lab'], 'Which button?');
   fx('buzz');
   if (k === 0)
@@ -232,7 +230,14 @@ export const askIngrid = async () => {
   fx('door');
   stand();
   draw();
-  await talk('parrot', 'SAFETY FIRST! SAFETY FIRST!', 'me', 'Is he always like this?', 'ingrid', 'Ignore him.');
+  await talk(
+    'parrot',
+    'SAFETY FIRST! SAFETY FIRST!',
+    'me',
+    'Is he always like this?',
+    'ingrid',
+    'Ignore him.'
+  );
   fx('rustle');
   await wait(1100);
   await talk('parrot', 'READ THE LEAFLET!', 'ingrid', 'GOODNIGHT, KEVIN!');

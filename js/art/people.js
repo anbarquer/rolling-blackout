@@ -1,7 +1,7 @@
 // The cast.
 import { kebab } from './scenery.js';
 import { E, L, P, R, mouth } from './shapes.js';
-import { S, in4, in5 } from '../engine/state.js';
+import { S, in4, in5, in6 } from '../engine/state.js';
 
 // who: the name used by say(), which moves the mouth, head and arms. Parts: aa and ab arms, b body, hd head, ey eyes, hold what the hand carries.
 const person = o => `<g class="p ${o.cls || ''}" data-who="${o.who}" style="--d:-${
@@ -53,69 +53,65 @@ ${L('M2-215q7 7 0 9', '#0005', 2.5)}${
 }${o.face || ''}</g>${o.over || ''}</g></g>`;
 
 export const hero = (view = person) =>
-  S.f.past
-    ? young(view)
-    : view({
-        who: 'me',
-        awake: in4() || in5(), // smiling, eyes open, from the morning after on
-        skin: '#e9b28a',
-        legs: '#7ea0c4',
-        feet: S.f.shoes ? '#7a4524' : '#e9d9a8',
-        top: S.f.blazer ? '#33405e' : '#c4492f',
-        shirt: '#f6ead0',
-        shades: S.f.shades,
-        badge:
-          (S.f.blazer
-            ? P('M-43-80Q0-66 43-80L44-66Q0-54-44-66z', '#c4492f') +
-              E(-31, -176, 14, 8, '#33405e') +
-              E(31, -176, 14, 8, '#33405e') +
-              E(20, -112, 3, 3, '#ffc94d') +
-              E(21, -96, 3, 3, '#ffc94d')
-            : L('M-24-104q24 9 50 0', '#8d2c1b', 7) + L('M4-100l-4 26', '#8d2c1b', 5)) +
-          (S.f.tie
-            ? P('M-6-184h12l-3 10 7 46-10 12-10-12 7-46z', '#d9402f') +
-              L('M-5-160l9-6M-7-146l12-8M-8-132l14-9', '#ffc94d', 3)
-            : ''),
-        hold:
-          S.f.end === 2
-            ? kebab(46, -104, 0.9)
-            : S.f.end === 1 || S.f.smoke
-            ? L('M44-92l20-12', '#fffaf0', 5) +
-              E(66, -105, 3, 3, '#ff5a2a') +
-              `<g class="smoke">${E(
-                0,
-                0,
-                0,
-                0,
-                'none'
-              )}<circle cx="66" cy="-112" r="6" fill="#fff"/><circle cx="66" cy="-112" r="9" fill="#fff"/></g>`
-            : '',
-        hair: P(
-          'M-28-222Q-40-250-24-252Q-26-268-10-259Q-4-276 8-261Q22-274 22-257Q40-256 28-222Q24-240 10-243Q-14-242-22-232Q-26-228-28-222z',
-          '#4a2a1c'
-        ),
-        belt: S.f.blazer ? '' : L('M-22-108Q0-100 21-106', '#8d2c1b', 7),
-        tails: '#c4492f',
-        tie: S.f.tie
-          ? P('M10-182l6-1 8 34-1 22-7 4-5-10z', '#d9402f') +
-            L('M12-166l6-3M14-152l8-4M14-138l9-4', '#ffc94d', 3)
-          : '',
-        side: P(
-          'M23-238Q36-256 19-257Q14-273 1-262Q-10-277-17-261Q-35-263-30-244Q-40-224-27-202Q-17-198-13-210Q-15-226-4-231Q8-243 23-238z',
-          '#4a2a1c'
-        ),
-      });
+  view({
+    who: 'me',
+    awake: in4() || in5() || in6(), // smiling, eyes open, from the morning after on
+    skin: '#e9b28a',
+    legs: '#7ea0c4',
+    feet: S.f.shoes ? '#7a4524' : '#e9d9a8',
+    top: S.f.blazer ? '#33405e' : '#c4492f',
+    shirt: '#f6ead0',
+    shades: S.f.shades,
+    badge:
+      (S.f.blazer
+        ? P('M-43-80Q0-66 43-80L44-66Q0-54-44-66z', '#c4492f') +
+          E(-31, -176, 14, 8, '#33405e') +
+          E(31, -176, 14, 8, '#33405e') +
+          E(20, -112, 3, 3, '#ffc94d') +
+          E(21, -96, 3, 3, '#ffc94d')
+        : L('M-24-104q24 9 50 0', '#8d2c1b', 7) + L('M4-100l-4 26', '#8d2c1b', 5)) +
+      (S.f.tie
+        ? P('M-6-184h12l-3 10 7 46-10 12-10-12 7-46z', '#d9402f') +
+          L('M-5-160l9-6M-7-146l12-8M-8-132l14-9', '#ffc94d', 3)
+        : ''),
+    hold:
+      S.f.end === 2
+        ? kebab(46, -104, 0.9)
+        : S.f.end === 1 || S.f.smoke
+        ? L('M44-92l20-12', '#fffaf0', 5) +
+          E(66, -105, 3, 3, '#ff5a2a') +
+          `<g class="smoke">${E(
+            0,
+            0,
+            0,
+            0,
+            'none'
+          )}<circle cx="66" cy="-112" r="6" fill="#fff"/><circle cx="66" cy="-112" r="9" fill="#fff"/></g>`
+        : '',
+    hair: P(
+      'M-28-222Q-40-250-24-252Q-26-268-10-259Q-4-276 8-261Q22-274 22-257Q40-256 28-222Q24-240 10-243Q-14-242-22-232Q-26-228-28-222z',
+      '#4a2a1c'
+    ),
+    belt: S.f.blazer ? '' : L('M-22-108Q0-100 21-106', '#8d2c1b', 7),
+    tails: '#c4492f',
+    tie: S.f.tie
+      ? P('M10-182l6-1 8 34-1 22-7 4-5-10z', '#d9402f') + L('M12-166l6-3M14-152l8-4M14-138l9-4', '#ffc94d', 3)
+      : '',
+    side: P(
+      'M23-238Q36-256 19-257Q14-273 1-262Q-10-277-17-261Q-35-263-30-244Q-40-224-27-202Q-17-198-13-210Q-15-226-4-231Q8-243 23-238z',
+      '#4a2a1c'
+    ),
+  });
 
 // The same person in profile, facing right. Only used while walking; gait() moves the parts.
 const dark = c => `color-mix(in srgb,${c} 76%,#1c1238)`;
 
 export const side = o => {
-  const w = o.slim ? [14, 12] : [22, 19],
-    leg = (k, c) =>
-      `<g class="lg ${k}">${L('M0-90V-48', c(o.legs), w[0])}<g class="kn">${L(
+  const leg = (k, c) =>
+      `<g class="lg ${k}">${L('M0-90V-48', c(o.legs), 22)}<g class="kn">${L(
         'M0-47V-12',
         c(o.legs),
-        w[1]
+        19
       )}<g class="ft">${P('M-10-10Q0-14 9-9Q22-5 21 5q0 2-3 2h-26q-5-8-2-17z', c(o.feet))}</g></g></g>`,
     arm = (k, c, hold = '') =>
       `<g class="sh ${k}">${L('M-2-168V-132', c(o.top), 19)}<g class="el">${hold}${E(
@@ -167,6 +163,7 @@ ${arm('near', c => c, o.hold ? `<g transform="translate(-42 0)">${o.hold}</g>` :
 export const dani = () =>
   person({
     who: 'dani',
+    awake: S.f.daniUp, // the rooftop party cheers everyone up
     skin: '#a96c47',
     legs: '#3b3f5c',
     feet: '#eee',
@@ -183,6 +180,7 @@ export const dani = () =>
 export const naomi = () =>
   person({
     who: 'naomi',
+    awake: S.f.naomiUp, // the rooftop party cheers everyone up
     skin: '#d79a70',
     legs: '#4a5a3f',
     feet: '#7a3f22',
@@ -206,6 +204,7 @@ export const naomi = () =>
 export const yusuf = () =>
   person({
     who: 'yusuf',
+    awake: S.f.yusufUp, // the rooftop party cheers everyone up
     skin: '#c98a5e',
     legs: '#333',
     feet: '#222',
@@ -300,49 +299,82 @@ export const colette = hold =>
       E(30, -200, 4, 5, '#ffc94d'),
   });
 
-const young = (view = person) =>
-  view({
-    who: 'young',
-    skin: '#f3c9a4',
-    legs: '#f3c9a4',
-    feet: '#c4263e',
-    top: '#e2648a',
-    shirt: '#e2648a',
-    awake: true,
+// The aliens look as tired as you did in chapter 1, until they get what they came for.
+export const zib = () =>
+  person({
+    who: 'zib',
+    awake: S.f.paid,
+    skin: '#7fc46a',
+    legs: '#4a2f7a',
+    feet: '#2f1d52',
+    top: '#5a3a8a',
+    shirt: '#c9b0f0',
+    badge: E(-32, -176, 15, 8, '#ffc94d') + E(32, -176, 15, 8, '#ffc94d') + E(0, -150, 9, 9, '#ffc94d'),
     hair:
-      P(
-        'M-29-206Q-50-262 0-262Q52-262 33-204Q50-160 30-150Q20-190 25-224Q0-232-25-222Q-20-190-30-150Q-50-160-29-206z',
-        '#3a1d14'
-      ) +
-      E(-22, -246, 10, 9, '#d9402f') +
-      E(-22, -246, 4, 4, '#ffc94d') +
-      E(-29, -190, 4, 5, '#ffc94d') +
-      E(30, -190, 4, 5, '#ffc94d'),
-    slim: true,
-    tails: '#e2648a',
-    side:
-      P(
-        'M24-232Q24-264-4-262Q-42-258-35-212Q-52-172-36-148Q-12-150-13-178Q-16-200-9-212Q-6-232 24-232z',
-        '#3a1d14'
-      ) +
-      E(-14, -246, 10, 9, '#d9402f') +
-      E(-14, -246, 4, 4, '#ffc94d') +
-      E(-6, -202, 3, 4, '#ffc94d'),
+      E(0, -240, 40, 30, '#7fc46a') +
+      P('M14-268Q48-254 36-226Q30-216 24-214Q30-242 14-268z', '#0002') +
+      L('M-16-264q-4-16-18-22M16-264q4-16 18-22', '#5fa34c', 5) +
+      E(-35, -287, 7, 7, '#ffc94d') +
+      E(35, -287, 7, 7, '#ffc94d') +
+      E(-22, -250, 5, 4, '#5fa34c') +
+      E(-10, -258, 3, 2.5, '#5fa34c'),
   });
 
-export const enzo = () =>
+export const zab = () =>
   person({
-    who: 'enzo',
-    skin: '#b97a52',
-    legs: '#f4efe2',
-    feet: '#7a4524',
-    top: '#f4efe2',
-    shirt: '#3f6fa8',
-    awake: true,
+    who: 'zab',
+    awake: S.f.paid,
+    skin: '#b98ad6',
+    legs: '#3f6f78',
+    feet: '#24474e',
+    top: '#eef4f2',
+    shirt: '#4a9aa0',
+    badge: R(-32, -140, 16, 20, '#d5dfdc') + L('M-28-146v12M-22-146v12', '#d9402f', 3),
     hair:
-      P('M-28-220q-4-30 28-32t28 32l-4-8q-24-10-48 0z', '#1c1412') +
-      E(0, -250, 30, 9, '#f4efe2') +
-      P('M-22-250q0-20 22-20t22 20z', '#f4efe2') +
-      L('M-24-250h48', '#1f4f8a', 4),
-    face: P('M-13-203q7-7 14-1q7-6 14 1q-7 3-14 1q-7 2-14-1z', '#1c1412'),
+      P('M-32-226Q-34-292 0-294Q34-292 32-226Q18-238 0-236Q-18-238-32-226z', '#b98ad6') +
+      P('M12-292Q36-284 32-226L24-232Q28-268 12-292z', '#0002') +
+      L('M0-292v-18M-14-288l-8-16M14-288l8-16', '#9a68b8', 5) +
+      E(0, -313, 6, 6, '#7ff0e2') +
+      E(-24, -307, 6, 6, '#7ff0e2') +
+      E(24, -307, 6, 6, '#7ff0e2') +
+      E(0, -256, 11, 9, '#fff') +
+      E(0, -255, 4, 5, '#221'),
+  });
+
+export const moss = () =>
+  person({
+    who: 'moss',
+    awake: S.f.free,
+    skin: '#dca985',
+    legs: '#6a5a3a',
+    feet: '#4a3a2a',
+    top: '#5f7f3f',
+    shirt: '#e8d9b0',
+    hair:
+      P(
+        'M-29-206Q-44-252 0-254Q46-252 32-204Q40-176 28-168Q18-196 25-222Q0-232-25-222Q-19-196-27-168Q-40-176-29-206z',
+        '#9a8a6a'
+      ) +
+      P('M-30-226Q-30-266 0-266Q30-266 30-226z', '#d9792f') +
+      R(-32, -234, 64, 11, '#b85a1c', 'rx="5"'),
+    face:
+      P('M-25-204Q-24-170 1-160Q26-170 27-204Q18-191 1-191Q-16-191-25-204z', '#9a8a6a') +
+      P('M-12-205q7-7 13-2q6-5 13 2q-6 3-13 0q-7 3-13 0z', '#857654'),
+  });
+
+export const brandt = () =>
+  person({
+    who: 'brandt',
+    skin: '#a8704c',
+    legs: '#1d2b4a',
+    feet: '#111',
+    top: '#2f4670',
+    shirt: '#a9c4e6',
+    badge: P('M-4-184h9l-2 9 5 32-7 9-7-9 4-32z', '#1d2b4a') + P('M-30-152l6-5 6 5v8l-6 5-6-5z', '#ffc94d'),
+    hair:
+      P('M-28-212Q-36-250 0-250Q36-250 29-208L24-226H-24z', '#2a1a14') +
+      E(30, -236, 11, 11, '#2a1a14') +
+      P('M-34-240Q-34-266 0-266Q34-266 34-240L28-228H-28z', '#2f4670') +
+      P('M-30-231q30-9 60 0l4 7q-34-8-68 0z', '#111') +
+      P('M-6-252l6-5 6 5v7l-6 5-6-5z', '#ffc94d'),
   });

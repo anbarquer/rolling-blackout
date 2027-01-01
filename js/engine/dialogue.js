@@ -2,7 +2,7 @@
 import { hushVoice, speak } from './audio.js';
 import { tr } from './language.js';
 import { pan } from './stage.js';
-import { $, S, calm, in5, leashed, ui } from './state.js';
+import { $, S, calm, in5, in6, leashed, ui } from './state.js';
 
 const WHO = {
   me: ['#ffd873'],
@@ -19,11 +19,13 @@ const WHO = {
   novak: ['#ffe08a', 450, 160],
   rao: ['#ffc6d6', 680, 136],
   tannoy: ['#bfe0ff', 560, 90],
-  young: ['#ffb3c8'],
-  enzo: ['#bfe0ff', 650, 170],
+  zib: ['#b8ff8a', 330, 150],
+  zab: ['#e2b0ff', 600, 150],
+  moss: ['#d6e08a', 470, 170],
+  brandt: ['#a9c8ff', 350, 140],
 };
 
-// Where people stand in the last chapter.
+// Where people stand in chapters 5 and 6.
 const PLACES5 = {
   lift: { ingrid: [610, 170], parrot: [735, 230] },
   roof: {
@@ -38,15 +40,21 @@ const PLACES5 = {
     dog: [600, 370],
     pigeon: [700, 300],
   },
-  capri: { enzo: [650, 164] },
   landing: { ingrid: [565, 220], parrot: [565, 220] },
   street: { jensen: [414, 160] },
+};
+
+const PLACES6 = {
+  station: { moss: [810, 170], dog: [650, 350] },
+  moss: { moss: [240, 270] }, // his voice, on the answering machine
 };
 
 // People who are not always in the same place.
 const moved = w =>
   in5() && PLACES5[S.room]?.[w]
     ? PLACES5[S.room][w]
+    : in6() && PLACES6[S.room]?.[w]
+    ? PLACES6[S.room][w]
     : w === 'dani' && S.f.end
     ? [S.f.end === 2 ? 350 : 420, 180]
     : w === 'colette' && S.room === 'landing'
@@ -69,7 +77,6 @@ export const say = (who, text) =>
   new Promise(r => {
     const shown = tr(text);
     if (Array.isArray(text)) text = text[0]; // the English line decides the voice and the gesture in every language
-    if (who === 'me' && S.f.past) who = 'young';
     const c = WHO[who][0],
       [px = S.x, py = 196] = moved(who) || WHO[who].slice(1),
       s = $('say');
@@ -80,7 +87,7 @@ export const say = (who, text) =>
     pan(px);
     speak(who, text, shown);
     // Turn to whoever is talking, unless the dog's lead would swing round too.
-    if (who !== 'me' && who !== 'young' && !S.f.dog && Math.abs(px - S.x) > 30) {
+    if (who !== 'me' && !S.f.dog && Math.abs(px - S.x) > 30) {
       ui.face = px < S.x ? -1 : 1;
       const g = $('me').firstElementChild;
       if (g) g.style.transform = `scaleX(${ui.face})`;

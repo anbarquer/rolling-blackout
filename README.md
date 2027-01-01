@@ -1,6 +1,6 @@
 # Rolling Blackout
 
-A short comic point-and-click adventure in the spirit of Monkey Island and Broken Sword. You wake up with a hangover and want one joint, and you own absolutely none of it. Five chapters, seventeen rooms and three endings later, you are throwing a rooftop party in the dark.
+A short comic point-and-click adventure in the spirit of Monkey Island and Broken Sword. You wake up with a hangover and want one joint, and you own absolutely none of it. Six chapters and twenty rooms later, you are robbing a police station for two aliens.
 
 In English, Spanish, French, Brazilian Portuguese and German.
 
@@ -14,7 +14,8 @@ Humour for adults: drugs, a condom and a closed door. Nothing explicit.
 | --- | --- |
 | **1. Smoke in the Morning.** Weed, papers, a filter and fire. You have none of them.<br>![Chapter 1](docs/screenshots/chapter-1.png) | **2. Rebooting the System.** You need a kebab. You have a lentil and a karaoke token.<br>![Chapter 2](docs/screenshots/chapter-2.png) |
 | **3. Reliving the Past.** Walk the dog, find a mint, and ring the right buzzer.<br>![Chapter 3](docs/screenshots/chapter-3.png) | **4. Get a Life.** You are late, and you have no idea where you work.<br>![Chapter 4](docs/screenshots/chapter-4.png) |
-| **5. Lights Out.** The whole city is dark, and everyone you like is stuck somewhere in it.<br>![Chapter 5](docs/screenshots/chapter-5.png) | **On a phone** you swipe the room sideways.<br><img src="docs/screenshots/phone.png" alt="The game on a phone" height="330"> |
+| **5. Lights Out.** The whole city is dark, and everyone you like is stuck somewhere in it.<br>![Chapter 5](docs/screenshots/chapter-5.png) | **6. Take Me to Your Dealer.** Two aliens want the strongest weed on Earth, and you know a guy.<br>![Chapter 6](docs/screenshots/chapter-6.png) |
+| **On a phone** you swipe the room sideways.<br><img src="docs/screenshots/phone.png" alt="The game on a phone" height="330"> | |
 
 ## Play
 
@@ -57,7 +58,7 @@ Three things to know before changing something:
 
 - **The story is a set of flags.** `S.f` in `js/engine/state.js` records everything that has happened, such as `S.f.tie`. Drawings, lines and puzzles all read it, so setting a flag and calling `draw()` updates the screen. Call `stand()` too if the player looks different.
 - **There are no image or sound files.** Drawings are SVG written with five short helpers (`R`, `P`, `L`, `E`, `T`, in `js/art/shapes.js`), and sound is synthesised in `js/engine/audio.js`.
-- **Chapters 4 and 5 change old things.** `things4` and `things5`, in those chapters' files, replace what a thing from `js/rooms/` says or does.
+- **Chapters 4, 5 and 6 change old things.** `things4`, `things5` and `things6`, in those chapters' files, replace what a thing from `js/rooms/` says or does.
 
 A thing in a room looks like this:
 
@@ -95,7 +96,7 @@ This needs Node 22.15 or later and takes about 20 seconds. It checks five things
 - `tests/music.js` fails if a room has no song, a part is incomplete, or a solo clashes with its chord.
 - `tests/languages.js` compares the translations with the texts in the code.
 
-`tests/playthrough.js` plays the whole game through real clicks, with all three endings, in the language chosen in the menu. It runs in the browser console on the game's page, and replaces your saved game:
+`tests/playthrough.js` plays the whole game through real clicks, in the language chosen in the menu. It runs in the browser console on the game's page, and replaces your saved game:
 
 ```js
 (await import('/tests/playthrough.js')).default()

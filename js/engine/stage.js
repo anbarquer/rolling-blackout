@@ -18,9 +18,9 @@ export const pan = (x, jump) => {
   });
 };
 
-export const go = (room, x) => {
+export const go = (room, x, sound = 'door') => {
   if (!calm) $('inner').animate([{ opacity: 0 }, { opacity: 1 }], 300);
-  fx('door');
+  fx(sound);
   S.room = room;
   S.x = x;
   stand();
@@ -78,7 +78,7 @@ export const draw = () => {
   put('back', DEFS + r.back());
   put('front', r.front ? r.front() : '');
   $('scene').classList.toggle('hung', !S.f.water);
-  $('scene').classList.toggle('party', !!(S.f.finale || (S.f.dance && S.f.past)));
+  $('scene').classList.toggle('party', !!S.f.finale);
   if (ui.sel && !has(ui.sel)) ui.sel = null;
   $('inv').innerHTML =
     S.inv

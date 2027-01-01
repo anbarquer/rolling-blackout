@@ -1,18 +1,39 @@
 // What the Think button says: the first line whose condition is true.
 import { has } from '../engine/inventory.js';
-import { S, in4, in5, since2, since3 } from '../engine/state.js';
+import { S, in4, in5, in6, since2, since3 } from '../engine/state.js';
 
 export const HINTS = [
+  [() => in6() && S.f.home, "Dani's on the sofa. And I have one question for Dani."],
+  [() => in6() && !S.f.guy, 'Two aliens want the strongest weed on Earth. I know a guy. I should tell Zib.'],
   [
-    () => S.f.past && !has('flame') && !has('dry'),
-    'That lantern only needs a flame. Perhaps the sailor has a light.',
+    () => in6() && !S.f.jail && !has('pencil'),
+    "Moss's answering machine would tell me where he is, if I could wind that tape back in. How did we do it in the old days?",
+  ],
+  [() => in6() && !S.f.jail, 'A pencil and a tangled tape. I was born for this.'],
+  [
+    () => in6() && !S.f.allowed && !has('oregano') && !has('fake'),
+    'Only officers and evidence go through that door. So I need some evidence. Something green and leafy.',
   ],
   [
-    () => S.f.past && !has('flame') && !has('brandy'),
-    "The lighter's empty. It needs something that burns, and there's a bar right there.",
+    () => in6() && !S.f.allowed && !has('fake'),
+    'The bag is too honest. And I do have something to write with.',
   ],
-  [() => S.f.past && !has('flame'), 'Brandy burns. A little of it in the lighter, perhaps?'],
-  [() => S.f.past, 'Fire! Now, the lantern.'],
+  [() => in6() && !S.f.allowed, 'This bag could not look more guilty. The sergeant should see it.'],
+  [
+    () => in6() && !S.f.swap && !S.f.case,
+    "All those boxes have a case number. The police do love leaving a notice on people's doors.",
+  ],
+  [() => in6() && !S.f.swap && !S.f.open, 'Case 0420. It must be somewhere on those shelves.'],
+  [
+    () => in6() && !S.f.swap && !S.f.expert,
+    "Three jars, and only one is the strongest. I need an expert. Luckily, he can't go anywhere.",
+  ],
+  [() => in6() && !S.f.swap, 'Small, sweet, and she knits. And that scale wants a kilo for a kilo.'],
+  [
+    () => in6() && !S.f.quiet,
+    'Biscuit can smell my pocket. He needs something more interesting than his job.',
+  ],
+  [() => in6(), "I have it! Out of here, and straight to Zab's machine."],
   [
     () => in5() && !S.f.out5 && !S.f.hatch && !has('pin'),
     "There's a hatch in the ceiling, but it's screwed shut. Ingrid might have something small and pointy.",
@@ -53,10 +74,7 @@ export const HINTS = [
     () => in4() && !S.f.tie && !S.f.bear,
     "The only tie in the flat is on Dani's face. Dani needs something else, soft and dark. Who sleeps in my bed?",
   ],
-  [
-    () => in4() && !S.f.tie,
-    "Captain Buttons could keep the light off Dani's face. Then that tie is mine.",
-  ],
+  [() => in4() && !S.f.tie, "Captain Buttons could keep the light off Dani's face. Then that tie is mine."],
   [
     () => in4() && !S.f.shoes && S.f.light,
     'I need shoes. Madame Colette might help, but first, the landing light. My crust has kept her awake all night.',
@@ -92,7 +110,10 @@ export const HINTS = [
     () => since3() && !S.f.condom,
     'The night pharmacy, on the street. I only have to say one word out loud. How hard can it be?',
   ],
-  [() => since3() && S.f.poop === 1, "I should clean up after Manager. The bag dispenser's by the street sign."],
+  [
+    () => since3() && S.f.poop === 1,
+    "I should clean up after Manager. The bag dispenser's by the street sign.",
+  ],
   [
     () => since3() && S.f.dog && !S.f.mint,
     "Manager needs his walk in the park. I'll find a stick, and throw it wherever it smells fresh.",
@@ -152,10 +173,7 @@ export const HINTS = [
     'My voice is gone. Madame Colette must know a remedy, and I still have her lighter.',
   ],
   [() => since2(), 'Microphone and token in the machine, and then I sing. For the kebab!'],
-  [
-    () => !S.f.water && !has('pill'),
-    'My head hurts too much to think. I bet I threw the last ibuprofen in the kitchen bin.',
-  ],
+  [() => !S.f.water && !has('pill'), 'My head hurts too much to think. I need some ibuprofen.'],
   [() => !S.f.water, 'Ibuprofen, meet glass of water. Even I can manage that one.'],
   [
     () => !has('flyer') && !has('joint'),

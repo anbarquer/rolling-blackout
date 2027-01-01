@@ -119,7 +119,9 @@ export const things = {
     x: 230,
     look: "Line 7. It's a circle. Whatever happens, you end up where you started.",
     use: () =>
-      me('Professor Rao Square, six more stops, then Mary Jane Street. The long way round, by the look of it.'),
+      me(
+        'Professor Rao Square, six more stops, then Mary Jane Street. The long way round, by the look of it.'
+      ),
   },
 
   gate: {

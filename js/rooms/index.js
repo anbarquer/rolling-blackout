@@ -17,7 +17,10 @@ import * as office from './office.js';
 import * as rao from './rao.js';
 import * as lift from './lift.js';
 import * as roof from './roof.js';
-import * as capri from './capri.js';
+import * as ship from './ship.js';
+import * as moss from './moss.js';
+import * as station from './station.js';
+import * as evidence from './evidence.js';
 
 const all = {
   bed,
@@ -36,7 +39,10 @@ const all = {
   rao,
   lift,
   roof,
-  capri,
+  ship,
+  moss,
+  station,
+  evidence,
 };
 export const rooms = Object.fromEntries(Object.entries(all).map(([id, room]) => [id, room.art]));
 export const things = Object.assign({}, shared.things, ...Object.values(all).map(room => room.things));

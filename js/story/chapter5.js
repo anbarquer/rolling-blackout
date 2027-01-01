@@ -4,7 +4,7 @@ import { card } from '../engine/card.js';
 import { chat, choose, me, say, talk } from '../engine/dialogue.js';
 import { drop, has, take } from '../engine/inventory.js';
 import { draw, go, stand } from '../engine/stage.js';
-import { S, save, ui, wait } from '../engine/state.js';
+import { $, S, calm, chapter6, load, ui, wait } from '../engine/state.js';
 
 export const everyoneUp = () =>
   ['ingridUp', 'coletteUp', 'naomiUp', 'daniUp', 'yusufUp', 'ball', 'fire'].every(f => S.f[f]);
@@ -53,75 +53,20 @@ const remember = async () => {
     'me',
     'That was the rain.',
     'colette',
-    "You want to know why I don't go out in the dark? Sit down. Capri, 1974. I was twenty-nine, and there was a power cut..."
-  );
-  S.f.past = true;
-  S.f.bag = S.inv;
-  S.inv = [];
-  go('capri', 250);
-  await me(
-    'A beach bar, a hundred people, and the lights go out. Everyone went home.',
-    'Everyone except one sailor in very shiny shoes.'
-  );
-};
-
-export const dance = async () => {
-  S.f.lamp = true;
-  drop('flame');
-  fx('flick');
-  draw();
-  await talk(
-    'enzo',
-    'Oh. There you are.',
-    'me',
-    'Here I am.',
-    'enzo',
-    "Now I can see your feet. But there's no music."
-  );
-  for (;;) {
-    const k = await choose(
-      ['Then hum something, sailor.', 'Listen. The sea keeps time.', 'We could talk about boats.'],
-      "There's no music."
-    );
-    if (k === 0) await talk('enzo', 'Hmmm hmm HMMMM...', 'me', 'Stop. Please. A dog just left the beach.');
-    else if (k === 2)
-      await talk(
-        'enzo',
-        'Well! The thing about a good anchor...',
-        'me',
-        'Forty minutes later, he was still on anchors.'
-      );
-    else break;
-  }
-  S.x = 300;
-  ui.face = 1;
-  S.f.dance = true;
-  stand();
-  draw();
-  fx('wave');
-  await wait(1500);
-  await talk(
-    'enzo',
-    'One, two, three. One, two, three.',
-    'me',
-    'He danced like a wardrobe falling down the stairs. It was perfect.',
-    'enzo',
-    "Keep the lighter. Then I'll always find you in the dark."
-  );
-  S.f.past = false;
-  S.inv = S.f.bag;
-  delete S.f.bag;
-  S.f.shoes = true;
-  S.f.coletteUp = true;
-  take('lighter');
-  go('landing', 280);
-  await talk(
+    'Capri, 1974. The lights went out, and everybody went home. Everybody except one sailor in very shiny shoes.',
     'colette',
     'After that, we danced in every power cut. In 1988 there were nine. What a year!',
     'me',
     'I have something in both eyes. Again.',
     'colette',
-    'And here I am, hiding from a blackout behind a door. Enzo would laugh at me.',
+    'And here I am, hiding from a blackout behind a door. Enzo would laugh at me.'
+  );
+  S.f.shoes = true;
+  S.f.coletteUp = true;
+  take('lighter');
+  stand();
+  draw();
+  await talk(
     'colette',
     "Keep the shoes on. Tonight they dance. And take my lighter, you'll need it. I'll see you on the roof!"
   );
@@ -218,7 +163,10 @@ const ENDINGS = [
     fx('door');
     draw();
     await talk('me', 'Much better.');
-    return ['Five chapters and {0} actions for one joint. It was fine. The company was better.', S.n];
+    return [
+      'Five chapters and {0} actions for one joint. It was fine. But smoke goes up, and somebody up there was breathing in.',
+      S.n,
+    ];
   },
   async () => {
     await talk(
@@ -243,7 +191,7 @@ const ENDINGS = [
     );
     fx('cheer');
     return [
-      'You crossed five chapters in {0} actions for one joint, and gave it away. Nobody will believe you.',
+      'You crossed five chapters in {0} actions for one joint, and gave it away. The smoke went even further than the joint did.',
       S.n,
     ];
   },
@@ -273,19 +221,60 @@ const ENDINGS = [
       'me',
       "I've never quit so hard in my life."
     );
-    return ['You finally quit, after {0} actions, and took the whole neighbourhood with you.', S.n];
+    return [
+      'You finally quit, after {0} actions, and took the whole neighbourhood with you. The smoke got as far as Saturn. Then Saturn came to you.',
+      S.n,
+    ];
   },
 ];
 
-export const lastChoice = async () => {
+const abduct = async text => {
+  S.f.ufo = 'here';
+  fx('beam');
+  draw();
+  await talk(
+    'ingrid',
+    'Look up. No. MORE up.',
+    'dani',
+    'Is this still the tie-breaker?',
+    'colette',
+    'In 1974 they were smaller.',
+    'me',
+    "It's stopping. Right over my... oh no."
+  );
+  S.f.beam = true;
+  draw();
+  await talk('parrot', 'TAKE THE BATHROBE! LEAVE THE BIRD!', 'me', 'Yusuf! Save me some of that m...');
+  fx('beam');
+  if (!calm)
+    $('me').animate(
+      [
+        { opacity: 1 },
+        { opacity: 1, offset: 0.7 },
+        { transform: `translate(${S.x}px,130px) scale(.2)`, opacity: 0 },
+      ],
+      1700
+    );
+  await wait(1600);
+  S.f.asleep = true; // hides the player
+  S.f.beam = false;
+  S.f.ufo = 'away';
+  stand();
+  draw();
+  await talk('ingrid', 'Bathrobe?', 'dani', 'So... do I win?');
+  load(chapter6(S.n));
+  ui.face = 1;
+  stand();
+  draw();
+  card('Take Me to Your Dealer', text, 'Open your eyes');
+};
+
+const lastChoice = async () => {
   const k = await choose(
     ['Smoke it', 'Pass it round', 'Quit, for real this time'],
     'The last joint in the building. What do you do?'
   );
-  const text = await ENDINGS[k]();
-  S.f.end = 5;
-  save(true);
-  card('The End', text, 'Try another ending', true);
+  await abduct(await ENDINGS[k]());
 };
 
 const needScraps = () => !S.f.naomiUp && !has('scrap'); // Yusuf may leave the shop before you ask him
@@ -345,7 +334,6 @@ export const things5 = {
   toKitchen2: {
     n: 'your flat',
     look: "Home. Dani's in there, in the dark, feeling guilty.",
-    use: () => go('living', 850),
   },
   coletteDoor: {
     look: "Madame Colette's door. There's a tiny orange glow through the keyhole.",
@@ -539,7 +527,8 @@ export const things5 = {
               ],
               [
                 'Where did everyone go?',
-                () => talk('naomi', 'Home, to look for candles. They left their chips. Manager handled that.'),
+                () =>
+                  talk('naomi', 'Home, to look for candles. They left their chips. Manager handled that.'),
               ],
               ['Stay here.', null],
             ],
@@ -620,11 +609,8 @@ export const things5 = {
     look: "Empty. It's been empty since chapter one.",
     use: () => me('Still empty. I check it the way other people check their phones.'),
   },
-  toKitchen: {
-    n: 'the front door',
-    look: 'Through the kitchen, mind the bin, and out.',
-    use: () => go('landing', 100),
-  },
+  toLiving2: { look: 'The living room. It smells of burnt karaoke.' },
+  kwindow: { look: 'Not one light in the whole street. Even the neighbours have gone quiet.' },
   dani: {
     n: 'Dani',
     x: () => (S.room === 'roof' ? 790 : 380),

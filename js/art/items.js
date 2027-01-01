@@ -13,6 +13,12 @@ const mugWith = c =>
   L('M11-6q12 6 0 14', '#a93622', 4) +
   (c ? E(-2, -11, 11, 4, c) : '');
 
+const herbs = (writing = '') =>
+  P('M-17-14h34l3 32h-40z', '#c99a62', 'stroke="#8d6434" stroke-width="2"') +
+  P('M-17-14l6-6h22l6 6z', '#a87c48') +
+  T(0, 7, 7, '#2f5a2a', 'OREGANO') +
+  writing;
+
 export const ITEMS = {
   flyer: [
     'a stiff club flyer',
@@ -21,11 +27,10 @@ export const ITEMS = {
   ],
   pill: [
     'an ibuprofen',
-    `<g transform="rotate(-28)">${R(-18, -9, 36, 18, '#fff', 'rx="9"')}${P('M0-9h9a9 9 0 0 1 0 18H0z', '#d9402f')}${L(
-      'M-11-4h6',
-      '#dff3ea',
-      3
-    )}</g>`,
+    `<g transform="rotate(-28)">${R(-18, -9, 36, 18, '#fff', 'rx="9"')}${P(
+      'M0-9h9a9 9 0 0 1 0 18H0z',
+      '#d9402f'
+    )}${L('M-11-4h6', '#dff3ea', 3)}</g>`,
     'One ibuprofen, the last of its kind. It needs a glass of water. So do I.',
   ],
   dead: [
@@ -116,11 +121,7 @@ export const ITEMS = {
     E(0, 0, 16, 16, '#ffc94d', 'stroke="#b9882a" stroke-width="3"') + T(0, 6, 17, '#8a5a14', 'K'),
     "A karaoke token. 'Good for one song. No refunds, no dignity.'",
   ],
-  mic: [
-    'a microphone',
-    microphone(-15, 18, 40, 0.85),
-    'My own microphone. It smells of last night.',
-  ],
+  mic: ['a microphone', microphone(-15, 18, 40, 0.85), 'My own microphone. It smells of last night.'],
   half: [
     'half a kebab',
     `<g transform="translate(0 -6)">${kebab(0, 0, 0.95)}</g>`,
@@ -221,21 +222,6 @@ export const ITEMS = {
     P('M-20 12L-14-8H14L20 12z', '#e8d5ae') + T(0, 7, 10, '#c4391f', 'PIZZA'),
     "Dry cardboard and old grease. It isn't rubbish, it's a firelighter.",
   ],
-  dry: [
-    'an empty lighter',
-    R(-10, -6, 20, 24, '#d4a53a', 'rx="2"') + R(-10, -16, 20, 9, '#b9882a', 'rx="2"'),
-    'Brass. Handsome. Completely empty. Like most sailors.',
-  ],
-  brandy: [
-    'a bottle of brandy',
-    P('M-8 18V-2l4-6v-10h8v10l4 6v20z', '#b5651d') + R(-8, 0, 16, 10, '#f8e6c0'),
-    'It burns on the way down. Perhaps it burns in other ways.',
-  ],
-  flame: [
-    'a working lighter',
-    R(-10, -6, 20, 24, '#d4a53a', 'rx="2"') + P('M0-8q-8-8 0-18q8 10 0 18z', '#ff8a2a'),
-    "It smells like Christmas at my aunt's house.",
-  ],
   badge: [
     'your work pass',
     R(-18, -12, 36, 26, '#fff', 'rx="3" stroke="#1f4f8a" stroke-width="3"') +
@@ -272,6 +258,47 @@ export const ITEMS = {
     'warm milk with honey',
     mugWith('#fff6e2') + L('M-8-18q-3-4 0-7M3-18q-3-4 0-7', '#ffc94d', 2),
     "Warm milk with honey. I'm getting sleepy just holding it.",
+  ],
+  pencil: [
+    'a pencil',
+    `<g transform="rotate(-40)">${R(-18, -4, 28, 8, '#ffc94d')}${R(-24, -4, 7, 8, '#ff8ab0')}${P(
+      'M10-4l12 4-12 4z',
+      '#d9a05a'
+    )}${P('M17-1.7l5 1.7-5 1.7z', '#222')}</g>`,
+    "A pencil. It fell behind a sofa in 1996, and went to space. It's done more than me.",
+  ],
+  leaf: [
+    "one of Gerald's leaves",
+    L('M0 20V0', '#4a8442', 3) +
+      [-72, -40, 0, 40, 72]
+        .map((a, i) =>
+          P('M0 2Q-6-10 0-24Q6-10 0 2z', i % 2 ? '#5f9f52' : '#4a8442', `transform="rotate(${a})"`)
+        )
+        .join(''),
+    'One leaf. Gerald was very brave about it.',
+  ],
+  oregano: ['a bag of oregano', herbs(), 'A kilo of oregano. It says so, in big, honest letters.'],
+  fake: [
+    'a very suspicious bag',
+    herbs(L('M-13-5q3-4 5 0t5 0t5 0t5 0t5 0M-11-10q3-4 5 0t5 0t5 0', '#1f4f8a', 1.5)),
+    "'DEFINITELY NOT OREGANO.' It has never looked more guilty.",
+  ],
+  duck: [
+    'a rubber duck',
+    P('M-18 4q4 16 20 15q18-1 18-20q-8 6-16 4q-16-4-22 1z', '#ffc94d') +
+      E(-6, -6, 11, 11, '#ffc94d') +
+      P('M-16-7l-9 3 9 4z', '#e8701f') +
+      E(-9, -9, 2, 2.5, '#111'),
+    'Squeak. He still refuses to answer questions.',
+  ],
+  hug: [
+    "a jar of Grandma's Hug",
+    R(-14, -12, 28, 30, '#dff3ea', 'rx="5" stroke="#8fb5ad" stroke-width="2"') +
+      E(0, 6, 11, 9, '#6f8f6a') +
+      E(-3, 2, 5, 4, '#8fae86') +
+      R(-15, -19, 30, 8, '#c4638a', 'rx="2"') +
+      P('M0 12q-8-6-4-10q3-2 4 2q1-4 4-2q4 4-4 10z', '#ff8ab0'),
+    "Grey, lumpy and humble. It doesn't smell strong. It smells like being told to eat more.",
   ],
   blanket: [
     'a blanket',

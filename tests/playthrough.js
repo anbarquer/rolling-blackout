@@ -215,7 +215,8 @@ export default async () => {
     await say('bathrobe on');
     await say('looking back');
     await say('roll it up');
-    if ($('#card').hidden || $('#ct').textContent !== tr('Reliving the Past')) throw Error('chapter 2 has no ending');
+    if ($('#card').hidden || $('#ct').textContent !== tr('Reliving the Past'))
+      throw Error('chapter 2 has no ending');
 
     // chapter 3
     const here = id => !!$(`[data-h="${id}"]`);
@@ -462,6 +463,7 @@ export default async () => {
     await h('winch');
     await h('toLanding3');
     await h('toKitchen2');
+    await h('toLiving2');
     await h('dani');
     await say('Come up');
     await say('touch');
@@ -472,6 +474,7 @@ export default async () => {
     await h('pizza');
     want('box');
     await h('toKitchen');
+    await h('toLanding');
     await h('toStreet');
     await h('toShop');
     await h('yusuf');
@@ -487,11 +490,13 @@ export default async () => {
     await h('toStreet2');
     await h('toLanding2');
     await h('toKitchen2');
+    await h('toLiving2');
     await h('dani');
     await say('tie-breaker');
     want('disco');
     if (here('dani')) throw Error('Dani should have left');
     await h('toKitchen');
+    await h('toLanding');
     await h('toRoof');
     await use('cushion', 'novak');
     want('crank');
@@ -501,21 +506,8 @@ export default async () => {
     await use('box', 'bbq');
     await h('toLanding3');
     await use('shoes', 'coletteDoor');
-    if (!here('lantern')) throw Error('should be in Capri');
-    no('shoes');
-    await h('enzo');
-    await say('dance');
-    await say('light');
-    await say('go anywhere');
-    await use('dry', 'lantern');
-    await h('bottle');
-    await join('brandy', 'dry');
-    want('flame');
-    await use('flame', 'lantern');
-    await say('hum');
-    await say('sea');
     want('lighter');
-    no('flame', 'dry', 'brandy');
+    no('shoes');
     await h('toRoof');
     await use('lighter', 'bbq');
     await h('toLanding3');
@@ -528,18 +520,74 @@ export default async () => {
     await h('toRoof');
     await say('street');
     await say('salt'); // the first rhyme is wrong
-    const endings = [];
-    for (const e of ['Smoke', 'Pass', 'Quit']) {
-      await say(e);
-      if ($('#card').hidden || $('#ct').textContent !== tr('The End')) throw Error(e + ' has no ending');
-      endings.push($('#cp').textContent);
-      if (e !== 'Quit') {
-        $('#go').click();
-        await settle();
-      }
-    }
-    if (new Set(endings).size !== 3) throw Error('endings should differ');
+    await say('Quit'); // tests/dead-ends.js makes the other two choices
+    if ($('#card').hidden || $('#ct').textContent !== tr('Take Me to Your Dealer'))
+      throw Error('chapter 5 has no ending');
+
+    // chapter 6
+    $('#go').click();
+    await settle();
+    await h('toBeam'); // nowhere to go yet
+    await h('zib');
+    await say('I know a guy');
+    await say('Let me think');
+    await h('lost');
+    want('pencil');
+    await h('toBeam');
+    await say('place');
+    await h('answer');
+    await use('pencil', 'answer');
+    await h('notice');
+    await h('gerald');
+    want('leaf');
+    await h('spices');
+    want('oregano');
+    await h('toShip');
+    await use('leaf', 'zab');
+    no('leaf');
+    await h('toBeam');
+    await say('police station');
+    await h('toEvidence');
+    if (!here('brandt')) throw Error('the evidence room should be closed');
+    await use('oregano', 'brandt');
+    await h('toEvidence');
+    if (!here('brandt')) throw Error('oregano is not evidence');
+    await join('oregano', 'pencil');
+    want('fake');
+    await use('fake', 'brandt');
+    await h('toEvidence');
+    await h('boxes');
+    await use('fake', 'jars'); // not without the expert
+    no('hug');
+    await h('toStation');
+    await h('moss');
+    await say('strongest');
+    await say('Hang in there');
+    await h('toEvidence');
+    await use('fake', 'jars');
+    await say('Dragon');
+    no('hug');
+    await use('fake', 'jars');
+    await say('Hug');
+    want('hug');
+    no('fake');
+    await h('toStation');
+    await h('toOut');
+    if (!here('duck')) throw Error('Biscuit should not let you leave');
+    await h('duck');
+    await h('toStation');
+    await use('duck', 'biscuit');
+    no('duck');
+    await h('toOut');
+    await use('hug', 'zab');
+    no('hug');
+    await h('sofa');
+    await h('dani');
+    if ($('#card').hidden || $('#ct').textContent !== tr('The End')) throw Error('the game has no ending');
     const result = $('#cp').textContent;
+    $('#go').click();
+    await settle();
+    if (!here('nightstand')) throw Error('the game should start again');
 
     // chapter 5 again, with Yusuf leaving before Naomi: both ways to get the scraps afterwards
     for (const from of ['spit', 'yusuf']) {
@@ -552,16 +600,11 @@ export default async () => {
       await say('lift me');
       await say('lift me');
       await use('shoes', 'coletteDoor');
-      await h('enzo');
-      await say('light');
-      await say('go anywhere');
-      await h('bottle');
-      await join('brandy', 'dry');
-      await use('flame', 'lantern');
-      await say('sea');
       await h('toKitchen2');
+      await h('toLiving2');
       await h('pizza');
       await h('toKitchen');
+      await h('toLanding');
       await h('toRoof');
       await use('box', 'bbq');
       await use('lighter', 'bbq');

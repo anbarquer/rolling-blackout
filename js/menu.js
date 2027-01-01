@@ -4,14 +4,23 @@ import { card } from './engine/card.js';
 import { me, talk } from './engine/dialogue.js';
 import { clean } from './engine/language.js';
 import { draw, pan, stand } from './engine/stage.js';
-import { $, S, in4, in5, load, since2, since3, ui } from './engine/state.js';
+import { $, S, STARTS, in4, in5, in6, load, since2, since3, ui } from './engine/state.js';
 import { forgetWalk } from './engine/walk.js';
-import { lastChoice } from './story/chapter5.js';
+import { theEnd } from './story/chapter6.js';
 
 const INTRO = clean($('cp'));
 
 export const menu = () =>
-  in5()
+  S.f.end
+    ? theEnd()
+    : in6()
+    ? card(
+        'Take Me to Your Dealer',
+        'Two aliens want the strongest weed on Earth, and you know a guy.',
+        'Keep going',
+        true
+      )
+    : in5()
     ? card(
         'Lights Out',
         'The whole city is dark, and everyone you like is stuck somewhere in it.',
@@ -26,7 +35,12 @@ export const menu = () =>
         true
       )
     : since3()
-    ? card('Reliving the Past', 'Someone was listening when you sang, and your phone is dead.', 'Keep going', true)
+    ? card(
+        'Reliving the Past',
+        'Someone was listening when you sang, and your phone is dead.',
+        'Keep going',
+        true
+      )
     : since2()
     ? card(
         'Rebooting the System',
@@ -37,6 +51,7 @@ export const menu = () =>
     : card('Rolling Blackout', INTRO, S.n ? 'Keep going' : 'Get out of bed', true);
 
 export const begin = state => {
+  if (S.f.end) state ??= STARTS[0][1](); // the game is over: start again
   if (state) {
     load(state);
     ui.sel = null;
@@ -48,15 +63,34 @@ export const begin = state => {
   $('card').hidden = true;
   $('game').classList.remove('menu');
   $('stage').inert = false;
-  if (S.f.end === 5) {
-    S.f.end = 0;
-    S.f.smoke = S.f.haze = S.f.lit = false;
-  } // back to the last choice
   draw();
   stand();
   pan(S.x);
-  if (S.f.finale) return run(lastChoice);
-  if (in5()) {
+  if (in6()) {
+    if (!S.f.ran) {
+      S.f.ran = true;
+      run(() =>
+        talk(
+          'me',
+          'Where am I? And why is everything humming?',
+          'zib',
+          'HUMAN! TAKE US TO YOUR DEALER!',
+          'me',
+          'My WHAT?',
+          'zab',
+          'We smelled the smoke from your roof. We were on Saturn.',
+          'zib',
+          'We have searched the whole galaxy for good weed. Mars: dust. Venus: a headache. Saturn: all rings, no leaves.',
+          'zab',
+          'We are desperate. Look at our eyes.',
+          'me',
+          "I know those eyes. I've owned those eyes.",
+          'zib',
+          'Find us the strongest weed on this planet, and we will take you home.'
+        )
+      );
+    }
+  } else if (in5()) {
     if (!S.f.ran) {
       S.f.ran = true;
       run(() =>

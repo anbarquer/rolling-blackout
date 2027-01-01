@@ -419,7 +419,9 @@ export const things4 = {
         );
       if (k === 2) return me('Peaceful. Untroubled. Fully employed by nobody. I envy that.');
       if (!has('teddy'))
-        return me("No. It's sunny out, and I need them more. Something else, then. Something soft to cuddle.");
+        return me(
+          "No. It's sunny out, and I need them more. Something else, then. Something soft to cuddle."
+        );
       return swapTie();
     },
     on: { teddy: () => swapTie() },
@@ -430,7 +432,9 @@ export const things4 = {
       S.f.bear = true;
       take('teddy');
       draw();
-      await me('Come with me, Captain. I have a job for you. That makes one of us who knows what his job is.');
+      await me(
+        'Come with me, Captain. I have a job for you. That makes one of us who knows what his job is.'
+      );
     },
   },
   packet: { use: () => me("Not now. I'm a professional, somewhere.") },

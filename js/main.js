@@ -14,8 +14,9 @@ import { world } from './engine/world.js';
 import { rooms, things } from './rooms/index.js';
 import { things4 } from './story/chapter4.js';
 import { things5 } from './story/chapter5.js';
+import { things6 } from './story/chapter6.js';
 
-Object.assign(world, { rooms, things, things4, things5 });
+Object.assign(world, { rooms, things, things4, things5, things6 });
 // A save from before a room or an item was renamed can't be played: start a new game.
 if (!rooms[S.room] || S.inv.some(i => !ITEMS[i])) load(STARTS[0][1]());
 await startLanguage();

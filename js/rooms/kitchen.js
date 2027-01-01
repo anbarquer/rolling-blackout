@@ -294,7 +294,10 @@ export const things = {
     x: 880,
     look: "I'm not looking in there. It's looking at me.",
     use: async () => {
-      const k = await choose(['Throw a paper ball', 'Have a rummage', 'Leave it alone'], 'The bin is waiting.');
+      const k = await choose(
+        ['Throw a paper ball', 'Have a rummage', 'Leave it alone'],
+        'The bin is waiting.'
+      );
       if (k === 2) return me('No. I still have one principle left.');
       if (k === 1 && !since2() && !has('pill') && !S.f.water) {
         take('pill');

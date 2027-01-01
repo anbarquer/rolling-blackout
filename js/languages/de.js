@@ -828,6 +828,8 @@ export default {
   'A dog after my own heart.': 'Ein Hund ganz nach meinem Geschmack.',
 
   // js/story/chapter5.js
+  'Capri, 1974. The lights went out, and everybody went home. Everybody except one sailor in very shiny shoes.':
+    'Capri, 1974. Das Licht ging aus, und alle gingen nach Hause. Alle außer einem Matrosen mit sehr blanken Schuhen.',
   'On my shoulders? In THOSE shoes? Take them off.': 'Auf meine Schultern? In DEN Schuhen? Zieh sie aus.',
   "They're Enzo's. They've seen worse. ...All right, all right.":
     'Die sind von Enzo. Die haben Schlimmeres erlebt. ...Schon gut, schon gut.',
@@ -845,27 +847,6 @@ export default {
     'Wir brauchen Licht, Musik und was zu essen. Und Gesellschaft. Angefangen mit denen im Aufzug.',
   'His shoes. You even cleaned them.': 'Seine Schuhe. Du hast sie sogar geputzt.',
   'That was the rain.': 'Das war der Regen.',
-  "You want to know why I don't go out in the dark? Sit down. Capri, 1974. I was twenty-nine, and there was a power cut...":
-    'Du willst wissen, warum ich im Dunkeln nicht rausgehe? Setz dich. Capri, 1974. Ich war neunundzwanzig, und der Strom fiel aus...',
-  'A beach bar, a hundred people, and the lights go out. Everyone went home.':
-    'Eine Strandbar, hundert Leute, und das Licht geht aus. Alle sind nach Hause gegangen.',
-  'Everyone except one sailor in very shiny shoes.': 'Alle außer einem Matrosen mit sehr glänzenden Schuhen.',
-  'Oh. There you are.': 'Ach. Da sind Sie ja.',
-  'Here I am.': 'Da bin ich.',
-  "Now I can see your feet. But there's no music.": 'Jetzt sehe ich Ihre Füße. Aber es gibt keine Musik.',
-  'Then hum something, sailor.': 'Dann summen Sie etwas, Matrose.',
-  'Listen. The sea keeps time.': 'Hören Sie. Das Meer gibt den Takt.',
-  'We could talk about boats.': 'Wir könnten über Boote reden.',
-  "There's no music.": 'Es gibt keine Musik.',
-  'Hmmm hmm HMMMM...': 'Hmmm hmm HMMMM...',
-  'Stop. Please. A dog just left the beach.': 'Aufhören. Bitte. Gerade hat ein Hund den Strand verlassen.',
-  'Well! The thing about a good anchor...': 'Nun! Das Besondere an einem guten Anker...',
-  'Forty minutes later, he was still on anchors.': 'Vierzig Minuten später war er immer noch bei Ankern.',
-  'One, two, three. One, two, three.': 'Eins, zwei, drei. Eins, zwei, drei.',
-  'He danced like a wardrobe falling down the stairs. It was perfect.':
-    'Er tanzte wie ein Schrank, der die Treppe runterfällt. Es war perfekt.',
-  "Keep the lighter. Then I'll always find you in the dark.":
-    'Behalten Sie das Feuerzeug. Dann finde ich Sie immer im Dunkeln.',
   'After that, we danced in every power cut. In 1988 there were nine. What a year!':
     'Danach haben wir bei jedem Stromausfall getanzt. 1988 gab es neun. Was für ein Jahr!',
   'I have something in both eyes. Again.': 'Ich habe was in beiden Augen. Schon wieder.',
@@ -908,8 +889,8 @@ export default {
   'Should I... plug the karaoke in again?': 'Soll ich... das Karaoke wieder einstecken?',
   'DO IT!': 'TU ES!',
   'Much better.': 'Viel besser.',
-  'Five chapters and {0} actions for one joint. It was fine. The company was better.':
-    'Fünf Kapitel und {0} Aktionen für einen Joint. Er war ganz okay. Die Gesellschaft war besser.',
+  'Five chapters and {0} actions for one joint. It was fine. But smoke goes up, and somebody up there was breathing in.':
+    'Fünf Kapitel und {0} Aktionen für einen Joint. Er war ganz okay. Aber Rauch steigt auf, und da oben hat jemand tief eingeatmet.',
   'One joint, seven people. Pass it round.': 'Ein Joint, sieben Leute. Lass ihn rumgehen.',
   'Just one. For the meat.': 'Nur einen Zug. Fürs Fleisch.',
   'For the music.': 'Für die Musik.',
@@ -919,8 +900,8 @@ export default {
   'You did all that, and you gave it away.': 'Du hast das alles gemacht und ihn dann verschenkt.',
   'Best joint I never smoked.': 'Der beste Joint, den ich nie geraucht habe.',
   'Come here, bathrobe.': 'Komm her, Bademantel.',
-  'You crossed five chapters in {0} actions for one joint, and gave it away. Nobody will believe you.':
-    'Du bist in {0} Aktionen durch fünf Kapitel gegangen, für einen einzigen Joint, und hast ihn verschenkt. Das glaubt dir kein Mensch.',
+  'You crossed five chapters in {0} actions for one joint, and gave it away. The smoke went even further than the joint did.':
+    'Du bist in {0} Aktionen durch fünf Kapitel gegangen, für einen einzigen Joint, und hast ihn verschenkt. Der Rauch ist noch weiter gekommen als der Joint.',
   'No. You know what? I quit.': 'Nein. Wisst ihr was? Ich höre auf.',
   "You CAN'T quit!": 'Du KANNST nicht aufhören!',
   'Watch me. Into the barbecue it goes.': 'Schaut her. Ab in den Grill damit.',
@@ -930,14 +911,13 @@ export default {
   'Zzz. Hee hee. Zzz.': 'Zzz. Hihi. Zzz.',
   'You got the whole neighbourhood high.': 'Du hast die ganze Nachbarschaft high gemacht.',
   "I've never quit so hard in my life.": 'So heftig habe ich noch nie aufgehört.',
-  'You finally quit, after {0} actions, and took the whole neighbourhood with you.':
-    'Du hast endlich aufgehört, nach {0} Aktionen, und die ganze Nachbarschaft mitgenommen.',
+  'You finally quit, after {0} actions, and took the whole neighbourhood with you. The smoke got as far as Saturn. Then Saturn came to you.':
+    'Du hast endlich aufgehört, nach {0} Aktionen, und die ganze Nachbarschaft mitgenommen. Der Rauch kam bis zum Saturn. Und dann kam der Saturn zu dir.',
   'Smoke it': 'Rauchen',
   'Pass it round': 'Rumgehen lassen',
   'Quit, for real this time': 'Aufhören, diesmal wirklich',
   'The last joint in the building. What do you do?': 'Der letzte Joint im Haus. Was machst du?',
   'The End': 'Ende',
-  'Try another ending': 'Ein anderes Ende ausprobieren',
   "Ingrid, looking at the stars. I'm looking at Ingrid.":
     'Ingrid schaut in die Sterne. Ich schaue Ingrid an.',
   "Ingrid. Calm in a crisis. She's had practice. With me.":
@@ -1105,7 +1085,9 @@ export default {
   'Still empty. I check it the way other people check their phones.':
     'Immer noch leer. Ich schaue da rein wie andere Leute aufs Handy.',
   'the front door': 'Wohnungstür',
-  'Through the kitchen, mind the bin, and out.': 'Durch die Küche, am Mülleimer vorbei und raus.',
+  'The living room. It smells of burnt karaoke.': 'Das Wohnzimmer. Es riecht nach verbranntem Karaoke.',
+  'Not one light in the whole street. Even the neighbours have gone quiet.':
+    'Kein einziges Licht in der ganzen Straße. Sogar die Nachbarn sind still.',
   Dani: 'Dani',
   'Dani. Forgiven, and already bragging about it.': 'Dani. Ich habe verziehen, und Dani gibt schon damit an.',
   'Dani, sitting very still, next to a smoking karaoke machine.':
@@ -1158,8 +1140,6 @@ export default {
     'Nicht drinnen. Hausregel, und ich will den Himmel sehen. Auf den Balkon!',
   'Click. Click. Nothing. Cruel.': 'Klick. Klick. Nichts. Grausam.',
   "He's had enough. Actually, he disagrees.": 'Er hatte genug. Er selbst sieht das anders.',
-  'A little brandy in the lighter... flick, flick... There! Fire.':
-    'Ein bisschen Brandy ins Feuerzeug... schnipp, schnipp... Da! Feuer.',
   "I don't know what I expected. It's a very safe lentil.":
     'Ich weiß nicht, was ich erwartet habe. Es ist eine sehr sichere Linse.',
   'Not standing up, with these hands. I need a proper table.':
@@ -1169,16 +1149,8 @@ export default {
   'My brain says yes. Physics says no.': 'Mein Gehirn sagt ja. Die Physik sagt nein.',
   "I'm hungover, not that hungover.": 'Ich bin verkatert, aber so verkatert nun auch nicht.',
   'Interesting idea. Wrong, but interesting.': 'Interessante Idee. Falsch, aber interessant.',
-  'No. Even in 1974, that was a silly idea.': 'Nein. Das war sogar 1974 schon eine alberne Idee.',
 
   // js/story/hints.js
-  'That lantern only needs a flame. Perhaps the sailor has a light.':
-    'Der Laterne fehlt nur eine Flamme. Vielleicht hat der Matrose Feuer.',
-  "The lighter's empty. It needs something that burns, and there's a bar right there.":
-    'Das Feuerzeug ist leer. Es braucht etwas, das brennt, und gleich da ist eine Bar.',
-  'Brandy burns. A little of it in the lighter, perhaps?':
-    'Brandy brennt. Vielleicht ein Schlückchen davon ins Feuerzeug?',
-  'Fire! Now, the lantern.': 'Feuer! Jetzt die Laterne.',
   "There's a hatch in the ceiling, but it's screwed shut. Ingrid might have something small and pointy.":
     'In der Decke ist eine Luke, aber sie ist zugeschraubt. Vielleicht hat Ingrid etwas Kleines, Spitzes.',
   'A hairpin is almost a screwdriver. To the hatch!':
@@ -1280,8 +1252,8 @@ export default {
     'Mikrofon und Marke in die Maschine, und dann singe ich. Für den Döner!',
   "A filter's just a bit of stiff card. My jacket pockets are always full of rubbish.":
     'Ein Filter ist nur ein Stück Pappe. Meine Jackentaschen sind immer voller Krempel.',
-  'My head hurts too much to think. I bet I threw the last ibuprofen in the kitchen bin.':
-    'Mein Kopf tut zu weh zum Denken. Bestimmt habe ich die letzte Ibuprofen in den Mülleimer in der Küche geworfen.',
+  'My head hurts too much to think. I need some ibuprofen.':
+    'Mein Kopf tut zu weh zum Denken. Ich brauche eine Ibuprofen.',
   'Ibuprofen, meet glass of water. Even I can manage that one.':
     'Ibuprofen, das ist das Wasserglas. Das schaffe sogar ich.',
   "That cat's guarding the freezer. Something fishy might win him over. Wasn't there pizza?":
@@ -1425,49 +1397,6 @@ export default {
   'One stiff club flyer. And my lighter!': 'Ein steifer Club-Flyer. Und mein Feuerzeug!',
   'Click. Click. Click. ...Dead. Of course it is.': 'Klick. Klick. Klick. ...Tot. Natürlich.',
   'The living room. I hear snoring.': 'Das Wohnzimmer. Ich höre Schnarchen.',
-
-  // js/rooms/capri.js
-  Marina: 'Marina',
-  'Bar Luna': 'Bar Luna',
-  'the sea': 'Meer',
-  "His boat's called Marina. They're always called Marina.":
-    'Sein Boot heißt Marina. Die heißen immer Marina.',
-  'Flat and black, and full of stars. It was breathing in and out, like something asleep.':
-    'Glatt und schwarz und voller Sterne. Es atmete ein und aus, wie etwas, das schläft.',
-  'the jukebox': 'Jukebox',
-  'One minute ago it was playing something terrible.': 'Vor einer Minute lief darauf noch etwas Furchtbares.',
-  "No power, no songs. I kicked it. It didn't help, but I enjoyed it.":
-    'Kein Strom, keine Lieder. Ich habe dagegengetreten. Geholfen hat es nicht, aber es war schön.',
-  'a bottle of brandy': 'Brandyflasche',
-  'Brandy. The barman has gone to look for a fuse. He never came back.':
-    'Brandy. Der Barmann ist eine Sicherung suchen gegangen. Er kam nie zurück.',
-  "I'll pay him tomorrow. ...I never paid him.": 'Ich bezahle ihn morgen. ...Ich habe ihn nie bezahlt.',
-  'an oil lantern': 'Öllaterne',
-  "A lantern full of oil. All it's missing is a flame.": 'Eine Laterne voller Öl. Es fehlt nur eine Flamme.',
-  'It has oil. It needs fire.': 'Öl hat sie. Feuer braucht sie.',
-  'Click. Click. Empty. It needs something that burns.': 'Klick. Klick. Leer. Es braucht etwas, das brennt.',
-  'Waste good brandy on a lamp? Only a little, and not in there.':
-    'Guten Brandy an eine Lampe verschwenden? Nur ein bisschen, und nicht da rein.',
-  'a sailor': 'Matrose',
-  "White suit, brown shoes, sitting out the dark as if he'd paid for a ticket.":
-    'Weißer Anzug, braune Schuhe, sitzt die Dunkelheit aus, als hätte er Eintritt bezahlt.',
-  'Do you dance, sailor?': 'Tanzen Sie, Matrose?',
-  "In this dark? I'd step on you. These shoes are new.":
-    'In dieser Dunkelheit? Ich würde Ihnen auf die Füße treten. Diese Schuhe sind neu.',
-  "They're very white.": 'Sie sind sehr weiß.',
-  "They're for dancing. I've never dared.": 'Sie sind zum Tanzen. Ich habe mich nie getraut.',
-  'Do you have a light?': 'Haben Sie Feuer?',
-  'You already have my lighter. Next you will want my boat.':
-    'Mein Feuerzeug haben Sie schon. Als Nächstes wollen Sie mein Boot.',
-  "I have a lighter, but it's empty. I carry it to look interesting.":
-    'Ich habe ein Feuerzeug, aber es ist leer. Ich trage es bei mir, um interessant zu wirken.',
-  'Does it work?': 'Funktioniert das?',
-  "You're still talking to me.": 'Sie reden noch mit mir.',
-  "Don't go anywhere.": 'Gehen Sie nirgendwohin.',
-  "Signorina, I can't see where anywhere is.": 'Signorina, ich sehe nicht mal, wo nirgendwo ist.',
-  'Keep it. It looks better on you.': 'Behalten Sie es. Es steht Ihnen besser.',
-  'No, thank you. I get honest.': 'Nein, danke. Davon werde ich ehrlich.',
-  'Not him. The lantern.': 'Nicht er. Die Laterne.',
 
   // js/rooms/kitchen.js
   coffee: 'Kaffee',
@@ -2324,13 +2253,6 @@ export default {
   'an empty pizza box': 'leere Pizzaschachtel',
   "Dry cardboard and old grease. It isn't rubbish, it's a firelighter.":
     'Trockene Pappe und altes Fett. Das ist kein Müll, das ist ein Grillanzünder.',
-  'an empty lighter': 'leeres Feuerzeug',
-  'Brass. Handsome. Completely empty. Like most sailors.':
-    'Messing. Gutaussehend. Völlig leer. Wie die meisten Matrosen.',
-  'It burns on the way down. Perhaps it burns in other ways.':
-    'Er brennt beim Runterschlucken. Vielleicht brennt er auch anders.',
-  'a working lighter': 'Feuerzeug mit Feuer',
-  "It smells like Christmas at my aunt's house.": 'Es riecht wie Weihnachten bei meiner Tante.',
   'your work pass': 'dein Dienstausweis',
   "My work pass. 'Line 7, Mary Jane Street.' There's ketchup over the company name and my job. Of course there is.":
     'Mein Dienstausweis. „Linie 7, Mary-Jane-Straße.“ Über dem Firmennamen und meinem Job ist Ketchup. War ja klar.',
@@ -2349,4 +2271,416 @@ export default {
     'Warme Milch mit Honig. Vom Halten allein werde ich schon müde.',
   'a blanket': 'Kuscheldecke',
   'A soft blanket. Exactly one parrot wide.': 'Eine weiche Decke. Genau einen Papagei breit.',
+
+  // chapter 6: js/story/chapter6.js, its rooms, its items and the aliens in js/menu.js
+  '6. Take Me to Your Dealer': '6. Bring uns zu deinem Dealer',
+  'Take Me to Your Dealer': 'Bring uns zu deinem Dealer',
+  'Two aliens want the strongest weed on Earth, and you know a guy.':
+    'Zwei Außerirdische wollen das stärkste Gras der Erde, und du kennst da jemanden.',
+  'Where am I? And why is everything humming?': 'Wo bin ich? Und warum summt hier alles?',
+  'HUMAN! TAKE US TO YOUR DEALER!': 'MENSCH! BRING UNS ZU DEINEM DEALER!',
+  'My WHAT?': 'Zu meinem WAS?',
+  'We smelled the smoke from your roof. We were on Saturn.':
+    'Wir haben den Rauch von deinem Dach gerochen. Wir waren auf dem Saturn.',
+  'We have searched the whole galaxy for good weed. Mars: dust. Venus: a headache. Saturn: all rings, no leaves.':
+    'Wir haben die ganze Galaxis nach gutem Gras abgesucht. Mars: Staub. Venus: Kopfschmerzen. Saturn: lauter Ringe, kein Blatt.',
+  'We are desperate. Look at our eyes.': 'Wir sind verzweifelt. Sieh dir unsere Augen an.',
+  "I know those eyes. I've owned those eyes.": 'Ich kenne diese Augen. Ich hatte diese Augen.',
+  'Find us the strongest weed on this planet, and we will take you home.':
+    'Finde uns das stärkste Gras auf diesem Planeten, dann bringen wir dich nach Hause.',
+  'a pencil': 'Bleistift',
+  "A pencil. It fell behind a sofa in 1996, and went to space. It's done more than me.":
+    'Ein Bleistift. 1996 hinters Sofa gefallen und dann ins All geflogen. Er hat es weiter gebracht als ich.',
+  "one of Gerald's leaves": 'Blatt von Gerald',
+  'One leaf. Gerald was very brave about it.': 'Ein Blatt. Gerald war sehr tapfer.',
+  'a bag of oregano': 'Beutel Oregano',
+  'A kilo of oregano. It says so, in big, honest letters.':
+    'Ein Kilo Oregano. Steht drauf, in großen, ehrlichen Buchstaben.',
+  'a very suspicious bag': 'Sehr verdächtiger Beutel',
+  "'DEFINITELY NOT OREGANO.' It has never looked more guilty.":
+    '„GANZ SICHER KEIN OREGANO.“ So schuldig sah er noch nie aus.',
+  'a rubber duck': 'Quietscheente',
+  'Squeak. He still refuses to answer questions.': 'Quietsch. Sie verweigert weiterhin die Aussage.',
+  "a jar of Grandma's Hug": 'Glas Omas Umarmung',
+  "Grey, lumpy and humble. It doesn't smell strong. It smells like being told to eat more.":
+    'Grau, klumpig und bescheiden. Es riecht nicht stark. Es riecht nach „Kind, iss noch was“.',
+  'the front desk': 'Empfang',
+  'Back to the sergeant, and back to Biscuit.': 'Zurück zur Wachtmeisterin, und zurück zu Keks.',
+  'the evidence boxes': 'Kisten mit Beweisen',
+  'Ten thousand boxes, in perfect order. Somebody in this building loves shelves.':
+    'Zehntausend Kisten, perfekt sortiert. Irgendwer in diesem Gebäude liebt Regale.',
+  'Case 0420 is already on the table. The rest is none of my business. Mostly.':
+    'Fall 0420 steht schon auf dem Tisch. Der Rest geht mich nichts an. Größtenteils.',
+  "Every box has a case number, and I don't know Moss's. It must be written down somewhere.":
+    'Jede Kiste hat eine Fallnummer, und die von Moss kenne ich nicht. Irgendwo muss sie doch stehen.',
+  "Case 0418... 0419... 0420! Of course it's 0420.": 'Fall 0418... 0419... 0420! Natürlich ist es 0420.',
+  'Three jars, sitting on a scale. And the scale has a little red light.':
+    'Drei Gläser auf einer Waage. Und die Waage hat ein rotes Lämpchen.',
+  'the three jars': 'Die drei Gläser',
+  'Two jars and a kilo of oregano. Moss is going to have a very confusing trial.':
+    'Zwei Gläser und ein Kilo Oregano. Der Prozess gegen Moss wird sehr verwirrend.',
+  "'Nuclear Dragon', 'Grandma's Hug' and 'Sunday Lawn'. One kilo each, says the scale.":
+    '„Atomdrache“, „Omas Umarmung“ und „Sonntagsrasen“. Je ein Kilo, sagt die Waage.',
+  'I have what I came for. Time to leave, slowly, whistling.':
+    'Ich habe, was ich wollte. Zeit zu gehen, langsam und pfeifend.',
+  "If I pick one up, the alarm goes off. I'd have to put something down that weighs exactly the same.":
+    'Wenn ich eins hochhebe, geht der Alarm los. Ich müsste etwas hinstellen, das genau gleich viel wiegt.',
+  'The box from case 0420. I made a mess of it.': 'Die Kiste aus Fall 0420. Ordentlich ist sie nicht mehr.',
+  'a table': 'Tisch',
+  'A table and a lamp, for looking at clues.': 'Ein Tisch und eine Lampe, um Spuren zu untersuchen.',
+  'I leaned on it, like a detective. It felt good.':
+    'Ich habe mich draufgestützt, wie ein Detektiv. Hat gutgetan.',
+  "Not yet. I still have to find Moss's box.": 'Noch nicht. Erst muss ich die Kiste von Moss finden.',
+  'an empty shelf': 'Leeres Regalbrett',
+  'Exhibit 7 is out on parole.': 'Beweisstück 7 ist auf Bewährung draußen.',
+  "'Exhibit 7: rubber duck. Squeaks. Refused to answer questions.'":
+    '„Beweisstück 7: Quietscheente. Quietscht. Hat die Aussage verweigert.“',
+  'Nothing left but a small wet ring.': 'Nur noch ein kleiner nasser Ring.',
+  "Squeak. Sorry. Squeak. Shh! You're free now.":
+    'Quietsch. Entschuldigung. Quietsch. Pssst! Du bist jetzt frei.',
+  'a garden gnome': 'Gartenzwerg',
+  "'Exhibit 12: garden gnome. Found in eleven different gardens. Never says how.'":
+    '„Beweisstück 12: Gartenzwerg. In elf verschiedenen Gärten gefunden. Sagt nie, wie.“',
+  'He winked at me. I need more sleep.': 'Er hat mir zugezwinkert. Ich brauche mehr Schlaf.',
+  EVIDENCE: 'BEWEISE',
+  POLICE: 'POLIZEI',
+  SEALED: 'VERSIEGELT',
+  'CASE 0420': 'FALL 0420',
+  OREGANO: 'OREGANO',
+  "'SEALED BY THE POLICE. Case 0420. Everything green was taken as evidence.'":
+    '„POLIZEILICH VERSIEGELT. Fall 0420. Alles Grüne wurde als Beweis mitgenommen.“',
+  'They even took the green cushions.': 'Sogar die grünen Kissen haben sie mitgenommen.',
+  'a police notice': 'Polizeilicher Aushang',
+  "Moss's front door": 'Die Haustür von Moss',
+  'Two strips of police tape. From the inside, it looks like a present.':
+    'Zwei Streifen Absperrband. Von innen sieht es aus wie ein Geschenk.',
+  "Sealed from the outside. It's lucky I came in through the ceiling.":
+    'Von außen versiegelt. Zum Glück bin ich durch die Decke gekommen.',
+  'an answering machine': 'Anrufbeantworter',
+  'One message, from Moss, to Moss.': 'Eine Nachricht, von Moss, an Moss.',
+  'A little red light: one message! But the tape has come out. Ten metres of it, all over the floor.':
+    'Ein rotes Lämpchen: eine Nachricht! Aber das Band ist raus. Zehn Meter, über den ganzen Boden.',
+  "...I'm in the cells at the police station. If I hear this, tell me.":
+    '...Ich sitze in der Zelle auf der Wache. Falls ich das höre, sagt mir Bescheid.',
+  'The tape needs winding back in. My finger is too fat. I need something long and thin.':
+    'Das Band muss wieder rein. Mein Finger ist zu dick. Ich brauche etwas Langes, Dünnes.',
+  'Round, and round, and round... like in 1989.': 'Und rum, und rum, und rum... wie 1989.',
+  "Hello, it's Moss! They gave me one phone call, so I called home. ...Oh. I'm not home, am I?":
+    'Hallo, hier ist Moss! Ich durfte einmal telefonieren, also habe ich zu Hause angerufen. ...Oh. Ich bin gar nicht zu Hause, oder?',
+  "Well, if I hear this: I'm in the cells at the police station. Bye, me!":
+    'Na ja, falls ich das höre: Ich sitze in der Zelle auf der Wache. Tschüss, ich!',
+  'So THAT is why nobody could find him. He only told himself.':
+    'DESHALB konnte ihn keiner finden. Er hat es nur sich selbst gesagt.',
+  'Empty pots, where a jungle used to be. The police took the plants, the lamps and, for some reason, the kettle.':
+    'Leere Töpfe, wo früher ein Dschungel war. Die Polizei hat die Pflanzen mitgenommen, die Lampen und, warum auch immer, den Wasserkocher.',
+  'I touched the soil. Even the soil is sad.': 'Ich habe die Erde angefasst. Sogar die Erde ist traurig.',
+  'the spice shelf': 'Gewürzregal',
+  'Salt, pepper, and a whole kilo of oregano. Moss takes pizza very seriously.':
+    'Salz, Pfeffer und ein ganzes Kilo Oregano. Moss nimmt Pizza sehr ernst.',
+  "I have enough herbs. I never thought I'd say that.": 'Ich habe genug Kräuter. Dass ich das mal sage.',
+  "A kilo of oregano. It's green, it's leafy, and it has fooled better people than me.":
+    'Ein Kilo Oregano. Grün, blättrig, und es hat schon Klügere als mich reingelegt.',
+  'a plant in sunglasses': 'Pflanze mit Sonnenbrille',
+  "A small plant with sunglasses and a false moustache. There's a label: 'Gerald'. The police walked right past him.":
+    'Eine kleine Pflanze mit Sonnenbrille und falschem Schnurrbart. Auf dem Schild steht „Gerald“. Die Polizei ist glatt an ihm vorbeigelaufen.',
+  'Gerald has given enough.': 'Gerald hat genug gegeben.',
+  'May I, Gerald? Just one leaf? ...He nodded. It could have been the wind.':
+    'Darf ich, Gerald? Nur ein Blatt? ...Er hat genickt. Vielleicht war es auch der Wind.',
+  "He already has a moustache. He doesn't need glasses drawn on his glasses.":
+    'Einen Schnurrbart hat er schon. Und auf die Brille muss ich keine Brille malen.',
+  'a sofa, upside down': 'Umgekipptes Sofa',
+  "They searched the sofa. I know that technique. It's how Dani looks for the remote.":
+    'Sie haben das Sofa durchsucht. Die Technik kenne ich. So sucht Dani die Fernbedienung.',
+  'Nothing but crumbs, and four of them are officially evidence.':
+    'Nur Krümel, und vier davon sind offiziell Beweise.',
+  'the light': 'Licht',
+  'The green light, coming through a hole in the roof. That hole is new. Sorry, Moss.':
+    'Das grüne Licht, es kommt durch ein Loch im Dach. Das Loch ist neu. Tut mir leid, Moss.',
+  "Moss's place": 'Zu Moss nach Hause',
+  'The police station': 'Zur Polizeiwache',
+  'Stay here': 'Hierbleiben',
+  'Where should the light put you down?': 'Wo soll das Licht dich absetzen?',
+  Zib: 'Zib',
+  Zab: 'Zab',
+  Moss: 'Moss',
+  'Zib, the commander. Two antennas, four buttons and no patience.':
+    'Zib hat hier das Kommando. Zwei Antennen, viel Gold und keine Geduld.',
+  'Zab, the scientist. The third eye is the friendly one.':
+    'Zab, zuständig für die Wissenschaft. Das dritte Auge ist das freundliche.',
+  'GIVE IT TO ZAB! I ONLY DO THE SHOUTING.': 'GIB DAS ZAB! ICH BIN NUR FÜRS SCHREIEN ZUSTÄNDIG.',
+  'Two. On our planet, this is a salad.': 'Zwei. Auf unserem Planeten ist das ein Salat.',
+  'A SMALL SALAD!': 'EIN KLEINER SALAT!',
+  "Don't tell Gerald.": 'Sagt das nicht Gerald.',
+  'Zero. But now I want something called pizza.': 'Null. Aber jetzt will ich etwas, das Pizza heißt.',
+  "'Definitely not oregano.' Then why is my machine laughing?":
+    '„Ganz sicher kein Oregano.“ Und warum lacht dann meine Maschine?',
+  'Keep it. We have eleven million.': 'Behalt ihn. Wir haben elf Millionen.',
+  'a map of the galaxy': 'Karte der Galaxis',
+  "'Mars: dust. Venus: headache. Pluto: closed.' Every planet has a red cross and a one-star review.":
+    '„Mars: Staub. Venus: Kopfschmerzen. Pluto: geschlossen.“ Jeder Planet hat ein rotes Kreuz und eine Ein-Stern-Bewertung.',
+  'DO NOT TOUCH! You almost ordered a moon.': 'NICHT ANFASSEN! Du hättest fast einen Mond bestellt.',
+  'the Earth': 'Erde',
+  "Home. From up here you can't see the rent, and you can hardly hear Kevin.":
+    'Zu Hause. Von hier oben sieht man die Miete nicht, und Kevin hört man kaum.',
+  'I waved. Somewhere down there, Madame Colette waved back. I know she did.':
+    'Ich habe gewinkt. Irgendwo da unten hat Madame Colette zurückgewinkt. Das weiß ich.',
+  'a shelf of lost things': 'Regal mit verlorenen Dingen',
+  "Single socks, pencils, umbrellas, and lids without boxes. Everything the world ever lost. It's all HERE.":
+    'Einzelne Socken, Bleistifte, Regenschirme und Deckel ohne Dose. Alles, was die Welt je verloren hat. Es ist alles HIER.',
+  "I'll leave the socks. I'd never find the other ones.":
+    'Die Socken lasse ich hier. Die anderen finde ich ja doch nie.',
+  "A pencil! With my teeth marks on it. I'm taking you home, little one.":
+    'Ein Bleistift! Mit meinen Bissspuren. Ich bringe dich heim, mein Kleiner.',
+  "Zab's machine": 'Die Maschine von Zab',
+  'Eleven. The needle will never be the same.': 'Elf. Der Zeiger wird nie wieder derselbe sein.',
+  'A dial from one to ten. Somebody has added an eleven next to it, by hand, with hope.':
+    'Eine Anzeige von eins bis zehn. Daneben hat jemand eine Elf gemalt, von Hand und voller Hoffnung.',
+  'It only works with weed. I tried it on myself once. I am a three.':
+    'Sie funktioniert nur mit Gras. Ich habe sie mal an mir getestet. Ich bin eine Drei.',
+  'A beam of green light, going down. Forty kilometres, and no handrail.':
+    'Ein grüner Lichtstrahl, nach unten. Vierzig Kilometer, und kein Geländer.',
+  "I don't even know where I'm going yet. I should talk to Zib first.":
+    'Ich weiß ja noch gar nicht, wohin. Ich sollte erst mit Zib reden.',
+  'Outside, there is a flying saucer, parked on a double yellow line.':
+    'Draußen steht eine fliegende Untertasse, in zweiter Reihe geparkt.',
+  WANTED: 'GESUCHT',
+  'a wanted poster': 'Fahndungsplakat',
+  "'WANTED, for turning off the city.' It's a terrible drawing of Dani. But they got the hair exactly right.":
+    '„GESUCHT, weil die Stadt ausgeschaltet wurde.“ Eine furchtbare Zeichnung von Dani. Aber die Haare stimmen genau.',
+  "I can't take it down. But Dani's going to want a copy.":
+    'Abreißen kann ich es nicht. Aber Dani will bestimmt eine Kopie.',
+  'Sergeant Brandt': 'Wachtmeisterin Brandt',
+  'Sergeant Brandt. Alone on the night shift, with a cold coffee and a short temper.':
+    'Wachtmeisterin Brandt. Allein in der Nachtschicht, mit kaltem Kaffee und kurzer Zündschnur.',
+  "It says 'OREGANO' on the bag. In big letters. Go home and make a pizza.":
+    'Auf dem Beutel steht „OREGANO“. In großen Buchstaben. Gehen Sie nach Hause und machen Sie eine Pizza.',
+  "Show a leaf to the police? No. That's how Moss met them.":
+    'Der Polizei ein Blatt zeigen? Nein. So hat Moss sie kennengelernt.',
+  "She'd want it back. With a form. In three copies.":
+    'Die würde sie zurückhaben wollen. Mit Formular. In dreifacher Ausfertigung.',
+  'No. No, no, no. She stays in my pocket.': 'Nein. Nein, nein, nein. Oma bleibt in meiner Tasche.',
+  'So THAT is where my pencil went. Keep it. It has teeth marks.':
+    'DA ist also mein Bleistift. Behalten Sie ihn. Da sind Bissspuren dran.',
+  "Forms, a coffee and a little bell. The sign says 'Do not ring'. So why have a bell?":
+    'Formulare, ein Kaffee und eine kleine Klingel. Auf dem Schild steht „Nicht klingeln“. Wozu dann eine Klingel?',
+  'I am RIGHT HERE.': 'Ich stehe GENAU HIER.',
+  'the evidence room': 'Asservatenkammer',
+  'The evidence room. I have permission. I keep checking that I heard that correctly.':
+    'Die Asservatenkammer. Ich darf da rein. Ich frage mich immer noch, ob ich mich verhört habe.',
+  'The evidence room. Everything the police ever took from anybody fun.':
+    'Die Asservatenkammer. Alles, was die Polizei je lustigen Leuten weggenommen hat.',
+  'Hey! Only officers and evidence go through that door.':
+    'He! Durch diese Tür kommen nur Polizisten und Beweise.',
+  'Biscuit, a police dog': 'Keks, ein Polizeihund',
+  'Biscuit, off duty for the first time in his life.': 'Keks, zum ersten Mal im Leben außer Dienst.',
+  'Biscuit. He looks exactly like Manager, but with a hat and a career.':
+    'Keks. Er sieht genauso aus wie Manager, aber mit Mütze und Karriere.',
+  'Do you have a brother? Plays in the street? Eats socks?':
+    'Hast du einen Bruder? Der auf der Straße auftritt? Der Socken frisst?',
+  'WOOF! *squeak* *squeak* *SQUEAK*': 'WUFF! *quietsch* *quietsch* *QUIETSCH*',
+  'Biscuit! That is EVIDENCE!': 'Keks! Das ist ein BEWEISSTÜCK!',
+  "Six years of sniffing, and he only ever wanted a duck. He won't notice anything now.":
+    'Sechs Jahre Schnüffeln, und er wollte immer nur eine Ente. Jetzt merkt er gar nichts mehr.',
+  '*sniff* *sneeze*': '*schnüffel* *hatschi*',
+  'Bless you, officer.': 'Gesundheit, Herr Wachtmeister.',
+  "It's a salad! Honestly!": 'Das ist ein Salat! Ehrlich!',
+  'That would be a short visit, and a long stay.': 'Das wäre ein kurzer Besuch und ein langer Aufenthalt.',
+  "Moss. He's looking at my pocket like a proud parent.":
+    'Moss. Er schaut meine Tasche an wie ein stolzer Vater.',
+  "Moss, behind bars. Beard, woolly hat, and no idea what time it is. So, he's fine.":
+    'Moss, hinter Gittern. Bart, Wollmütze und keine Ahnung, wie spät es ist. Es geht ihm also gut.',
+  "My oregano! Careful with that, it's exactly one kilo. I weigh everything.":
+    'Mein Oregano! Vorsicht damit, das ist genau ein Kilo. Ich wiege alles.',
+  'Gerald! Is he eating well? Is he listening to his jazz?': 'Gerald! Isst er auch gut? Hört er seinen Jazz?',
+  "You've got her! Hide her! Say hello from me. Then hide her!":
+    'Du hast Oma! Versteck sie! Grüß sie von mir. Und dann versteck sie!',
+  "Not for me. But that dog hasn't had a day off in six years.":
+    'Nicht für mich. Aber der Hund hatte seit sechs Jahren keinen freien Tag.',
+  'Dig a tunnel with a pencil? I like you, but I like lying down more.':
+    'Mit einem Bleistift einen Tunnel graben? Ich mag dich, aber Liegen mag ich lieber.',
+  'Look up. No. MORE up.': 'Schau nach oben. Nein. WEITER oben.',
+  'Is this still the tie-breaker?': 'Ist das immer noch das Stechen?',
+  'In 1974 they were smaller.': '1974 waren die kleiner.',
+  "It's stopping. Right over my... oh no.": 'Es hält an. Genau über meinem... oh nein.',
+  'TAKE THE BATHROBE! LEAVE THE BIRD!': 'NEHMT DEN BADEMANTEL! LASST DEN VOGEL HIER!',
+  'Yusuf! Save me some of that m...': 'Yusuf! Heb mir was von dem Flei...',
+  'Bathrobe?': 'Bademantel?',
+  'So... do I win?': 'Also... habe ich gewonnen?',
+  'Open your eyes': 'Augen auf',
+  'What exactly do you want?': 'Was wollt ihr eigentlich genau?',
+  'The strongest weed on this planet. Not strong. STRONGEST.':
+    'Das stärkste Gras auf diesem Planeten. Nicht stark. DAS STÄRKSTE.',
+  'We had a little left from home. Then Zib sneezed.':
+    'Wir hatten noch ein bisschen von zu Hause. Dann hat Zib geniest.',
+  'WE DO NOT TALK ABOUT THE SNEEZE.': 'ÜBER DEN NIESER WIRD NICHT GEREDET.',
+  'Why me?': 'Warum ich?',
+  'We followed the smoke. You were standing under it.': 'Wir sind dem Rauch gefolgt. Du standest drunter.',
+  "That's what they'll write on my gravestone.": 'Das schreiben sie mal auf meinen Grabstein.',
+  'I know a guy.': 'Ich kenne da jemanden.',
+  'I know a guy. Moss. If it has leaves, Moss has sung to it.':
+    'Ich kenne da jemanden. Moss. Wenn es Blätter hat, hat Moss ihm was vorgesungen.',
+  'TAKE US TO THE MOSS!': 'BRING UNS ZU DEM MOSS!',
+  "There's a problem. The police raided his house, and nobody has seen him since.":
+    'Es gibt ein Problem. Bei ihm war eine Razzia, und seitdem hat ihn keiner mehr gesehen.',
+  'Our light can put you down inside his house. It does not ring the bell.':
+    'Unser Licht kann dich direkt in seinem Haus absetzen. Es klingelt nicht.',
+  'Let me think.': 'Lasst mich nachdenken.',
+  'THINK FASTER.': 'DENK SCHNELLER.',
+  'What does that machine do?': 'Was macht diese Maschine?',
+  'It measures weed. One is a lawn. Ten is a legend. We need an eleven.':
+    'Sie misst Gras. Eins ist Rasen. Zehn ist eine Legende. Wir brauchen eine Elf.',
+  'But it stops at ten.': 'Aber sie geht nur bis zehn.',
+  'Yes. That is why we are sad.': 'Ja. Darum sind wir traurig.',
+  'Is that shelf full of OUR things?': 'Ist das Regal voll mit UNSEREN Sachen?',
+  'One sock from every washing machine on Earth. We study them.':
+    'Eine Socke aus jeder Waschmaschine der Erde. Wir erforschen sie.',
+  'So it was YOU!': 'IHR wart das also!',
+  'We never take both. We are not monsters.': 'Wir nehmen nie beide. Wir sind ja keine Unmenschen.',
+  'Please hurry. Yesterday we tried to smoke a comet.':
+    'Bitte beeil dich. Gestern haben wir versucht, einen Kometen zu rauchen.',
+  'Six... nine... ELEVEN! The needle is crying!': 'Sechs... neun... ELF! Der Zeiger weint!',
+  'Nine galaxies. Forty years. And it was in a jar with a little heart on it.':
+    'Neun Galaxien. Vierzig Jahre. Und es war in einem Glas mit einem Herzchen drauf.',
+  "A deal's a deal. Now get my friend out of that cell.":
+    'Abgemacht ist abgemacht. Jetzt holt meinen Freund aus dieser Zelle.',
+  'Tell him to hold on to something.': 'Sag ihm, er soll sich irgendwo festhalten.',
+  'He has a bucket.': 'Er hat einen Eimer.',
+  'Ooh. Is it morning already?': 'Huch. Ist es schon Morgen?',
+  'What is that light? Moss? MOSS!': 'Was ist das für ein Licht? Moss? MOSS!',
+  'I am NOT writing that down.': 'Das schreibe ich NICHT ins Protokoll.',
+  "I've been arrested AND abducted. In one week!": 'Verhaftet UND entführt. In einer Woche!',
+  "You are the one who made Grandma's Hug?": 'Du hast Omas Umarmung gemacht?',
+  'I just water it. And sing. Mostly I sing.': 'Ich gieße sie nur. Und singe. Vor allem singe ich.',
+  'Come with us. Our planet has two suns and no police.':
+    'Komm mit uns. Unser Planet hat zwei Sonnen und keine Polizei.',
+  'No police?': 'Keine Polizei?',
+  'We had to look up the word.': 'Das Wort mussten wir erst nachschlagen.',
+  "Then I'm in! Down there my house is a crime scene. Up there I'd have TWO SUNS.":
+    'Dann bin ich dabei! Da unten ist mein Haus ein Tatort. Da oben hätte ich ZWEI SONNEN.',
+  "You're sure?": 'Bist du sicher?',
+  'I packed in my head while we were talking. Look after Gerald for me. He likes jazz.':
+    'Im Kopf habe ich schon gepackt. Kümmere dich für mich um Gerald. Er mag Jazz.',
+  'And me?': 'Und ich?',
+  'We will put you back exactly where we found you.':
+    'Wir setzen dich genau da ab, wo wir dich gefunden haben.',
+  'More or less.': 'So ungefähr.',
+  'Goodbye, Moss! Write to me! Or sing!': "Mach's gut, Moss! Schreib mir! Oder sing!",
+  "And he's gone. No rent, no police, two suns. He's finally a free man.":
+    'Und weg ist er. Keine Miete, keine Polizei, zwei Sonnen. Endlich ein freier Mann.',
+  'Novak slept through the whole thing. Of course he did.': 'Novak hat alles verschlafen. Natürlich.',
+  'Right. Home.': 'So. Nach Hause.',
+  "Everyone must be worried sick. There'll be posters. Tears. Maybe a candle.":
+    'Alle sind bestimmt krank vor Sorge. Es gibt sicher Plakate. Tränen. Vielleicht eine Kerze.',
+  "Six chapters, {0} actions, one joint, two aliens and a jailbreak. Nobody will ever believe you. Dani didn't even ask.":
+    'Sechs Kapitel, {0} Aktionen, ein Joint, zwei Außerirdische und ein Gefängnisausbruch. Das glaubt dir nie jemand. Dani hat nicht mal gefragt.',
+  "Why didn't you try to find me after the abduction?":
+    'Warum hast du nach der Entführung nicht nach mir gesucht?',
+  'You always disappear, and somehow you always end up back in your room, safe and sound. Why bother?':
+    'Du verschwindest ständig, und irgendwie landest du immer wieder heil in deinem Zimmer. Wozu die Mühe?',
+  "I'm here to see a friend.": 'Ich möchte einen Freund besuchen.',
+  'The cell is over there. No touching, no keys, and no singing. ESPECIALLY no singing.':
+    'Die Zelle ist da drüben. Nicht anfassen, keine Schlüssel und kein Gesang. VOR ALLEM kein Gesang.',
+  'Quiet tonight, is it?': 'Ruhige Nacht, was?',
+  'Everyone is out looking for whoever turned off the city. We have a drawing.':
+    'Alle sind draußen und suchen nach der Person, die die Stadt ausgeschaltet hat. Wir haben eine Zeichnung.',
+  "...No. I've never seen that person in my life.": '...Nein. Diese Person habe ich noch nie gesehen.',
+  'Can I go back in there?': 'Darf ich da noch mal rein?',
+  'Yes, yes. But shut the door. It is the only room with heating.':
+    'Ja, ja. Aber Tür zu. Das ist der einzige Raum mit Heizung.',
+  "I'd like to see the evidence room.": 'Ich würde gern die Asservatenkammer sehen.',
+  'Only officers and evidence go through that door. Are you an officer?':
+    'Durch diese Tür kommen nur Polizisten und Beweise. Sind Sie Polizist?',
+  'No.': 'Nein.',
+  'Are you evidence?': 'Sind Sie ein Beweis?',
+  'Not tonight.': 'Heute Nacht nicht.',
+  'Good night, Sergeant.': 'Gute Nacht, Frau Wachtmeisterin.',
+  'It really is not.': 'Gut ist daran gar nichts.',
+  'I have seen it. Take it to the evidence room.':
+    'Habe ich schon gesehen. Bringen Sie ihn in die Asservatenkammer.',
+  'I found this in the street, Sergeant. I am a very good citizen.':
+    'Das habe ich auf der Straße gefunden, Frau Wachtmeisterin. Ich bin ein sehr guter Bürger.',
+  "'DEFINITELY NOT OREGANO.' ...That is EXACTLY what a criminal would write.":
+    '„GANZ SICHER KEIN OREGANO.“ ...GENAU das würde ein Verbrecher draufschreiben.',
+  "I can't leave the desk. Take it to the evidence room yourself, and put it on a shelf. I'm trusting you.":
+    'Ich kann hier nicht weg. Bringen Sie ihn selbst in die Asservatenkammer und stellen Sie ihn ins Regal. Ich vertraue Ihnen.',
+  'People keep making that mistake.': 'Diesen Fehler machen die Leute ständig.',
+  'Moss! Everyone is looking for you!': 'Moss! Alle suchen dich!',
+  'Really? I left a message.': 'Echt? Ich habe doch eine Nachricht hinterlassen.',
+  'On your OWN machine.': 'Auf deinem EIGENEN Anrufbeantworter.',
+  'And did I call back? No. Typical.': 'Und, habe ich zurückgerufen? Nein. Typisch.',
+  'Which jar was it again?': 'Welches Glas war es noch mal?',
+  "Small. Sweet. You can't get off the sofa. And she KNITS, my friend.":
+    'Klein. Lieb. Du kommst nicht vom Sofa hoch. Und sie STRICKT, mein Freund.',
+  "What's the strongest weed on Earth?": 'Was ist das stärkste Gras der Erde?',
+  "Shh! Mine. The police have it: three jars, a kilo each. But I can't say which one. She's listening.":
+    'Pssst! Meins. Die Polizei hat es: drei Gläser, je ein Kilo. Aber ich kann nicht sagen, welches. Sie hört zu.',
+  'I am not listening.': 'Ich höre nicht zu.',
+  "In code, then. The strongest never shows off. Think of somebody small and sweet, who feeds you until you can't get off the sofa.":
+    'Dann eben verschlüsselt. Das stärkste gibt nie an. Denk an jemanden, klein und lieb, bei dem du so viel isst, dass du nicht mehr vom Sofa hochkommst.',
+  'That could be anyone.': 'Das könnte jeder sein.',
+  'She also knits. And watch out for the scale. It screams if it loses weight. Like me.':
+    'Und stricken kann sie auch. Und pass auf die Waage auf. Sie schreit, wenn sie abnimmt. Wie ich.',
+  'Do you want to get out of here?': 'Willst du hier raus?',
+  "Very much. But there's only one door, and I'm on the wrong side of it.":
+    'Und wie. Aber es gibt nur eine Tür, und ich bin auf der falschen Seite.',
+  'How do you feel about ceilings?': 'Wie stehst du zu Zimmerdecken?',
+  'About what?': 'Zu was?',
+  'Nothing. Keep your shoes on.': 'Ach, nichts. Lass die Schuhe an.',
+  'Hang in there, Moss.': 'Halt durch, Moss.',
+  "I've got a bench and a bucket. It's basically camping.":
+    'Ich habe eine Bank und einen Eimer. Das ist im Grunde Camping.',
+  "One jar for one bag. But which jar? I need an expert, and there's one in the cell outside.":
+    'Ein Glas gegen einen Beutel. Aber welches Glas? Ich brauche einen Experten, und einer sitzt draußen in der Zelle.',
+  'Nuclear Dragon': 'Atomdrache',
+  "Grandma's Hug": 'Omas Umarmung',
+  'Sunday Lawn': 'Sonntagsrasen',
+  'Which jar do you take?': 'Welches Glas nimmst du?',
+  "It has a skull on it, and flames, and it glows. It's trying much too hard.":
+    'Ein Totenkopf, Flammen, und es leuchtet. Das gibt sich viel zu viel Mühe.',
+  '*sniff* It smells of lawn. I think it IS lawn.':
+    '*schnüffel* Riecht nach Rasen. Ich glaube, das IST Rasen.',
+  'One... two... three... swap! ...Silence. Beautiful silence.':
+    'Eins... zwei... drei... Tausch! ...Stille. Herrliche Stille.',
+  "'Grandma's Hug.' I only read the label, and I already need to sit down.":
+    '„Omas Umarmung.“ Ich habe nur das Etikett gelesen und muss mich schon hinsetzen.',
+  'WOOF! WOOF! WOOF!': 'WUFF! WUFF! WUFF!',
+  'Biscuit smells something. What have you got in your pocket?':
+    'Keks riecht etwas. Was haben Sie da in der Tasche?',
+  "An old kebab. A VERY old kebab. I'll just... check that shelf again.":
+    'Einen alten Döner. Einen SEHR alten. Ich gehe nur noch mal... nach dem Regal sehen.',
+  "Exactly as I left it. Nobody even tidied up. I'm a little offended.":
+    'Genau so, wie ich es verlassen habe. Nicht mal aufgeräumt hat jemand. Das kränkt mich ein bisschen.',
+  "I've travelled enough for one week. And Dani's right there, on the sofa.":
+    'Für diese Woche bin ich genug gereist. Und Dani sitzt gleich da, auf dem Sofa.',
+  "Dani, on the sofa. Not worried. Not even a little bit. I'm looking very closely.":
+    'Dani, auf dem Sofa. Keine Sorgen. Nicht mal ein bisschen. Und ich schaue sehr genau hin.',
+  "'DEFINITELY NOT'... and there. 'DEFINITELY NOT OREGANO.'":
+    '„GANZ SICHER KEIN“... fertig. „GANZ SICHER KEIN OREGANO.“',
+  'Now it looks like the crime of the century.': 'Jetzt sieht es aus wie das Verbrechen des Jahrhunderts.',
+  "It's perfect. One more word and nobody would believe it.": 'Perfekt. Ein Wort mehr, und keiner glaubt es.',
+  "Dani's on the sofa. And I have one question for Dani.":
+    'Dani sitzt auf dem Sofa. Und ich habe eine Frage an Dani.',
+  'Two aliens want the strongest weed on Earth. I know a guy. I should tell Zib.':
+    'Zwei Außerirdische wollen das stärkste Gras der Erde. Ich kenne da jemanden. Das sollte ich Zib sagen.',
+  "Moss's answering machine would tell me where he is, if I could wind that tape back in. How did we do it in the old days?":
+    'Der Anrufbeantworter würde mir sagen, wo Moss ist, wenn ich das Band wieder reinbekäme. Wie haben wir das früher gemacht?',
+  'A pencil and a tangled tape. I was born for this.':
+    'Ein Bleistift und ein Bandsalat. Dafür wurde ich geboren.',
+  'Only officers and evidence go through that door. So I need some evidence. Something green and leafy.':
+    'Durch diese Tür kommen nur Polizisten und Beweise. Also brauche ich einen Beweis. Etwas Grünes, Blättriges.',
+  'The bag is too honest. And I do have something to write with.':
+    'Der Beutel ist zu ehrlich. Und etwas zum Schreiben habe ich ja.',
+  'This bag could not look more guilty. The sergeant should see it.':
+    'Schuldiger kann ein Beutel nicht aussehen. Den sollte die Wachtmeisterin sehen.',
+  "All those boxes have a case number. The police do love leaving a notice on people's doors.":
+    'All diese Kisten haben eine Fallnummer. Und die Polizei hängt den Leuten ja gern Zettel ins Haus.',
+  'Case 0420. It must be somewhere on those shelves.': 'Fall 0420. Der muss irgendwo in diesen Regalen sein.',
+  "Three jars, and only one is the strongest. I need an expert. Luckily, he can't go anywhere.":
+    'Drei Gläser, und nur eins ist das stärkste. Ich brauche einen Experten. Zum Glück kann er nicht weg.',
+  'Small, sweet, and she knits. And that scale wants a kilo for a kilo.':
+    'Klein, lieb, und sie strickt. Und diese Waage will ein Kilo für ein Kilo.',
+  'Biscuit can smell my pocket. He needs something more interesting than his job.':
+    'Keks riecht, was in meiner Tasche ist. Er braucht etwas Spannenderes als seinen Job.',
+  "I have it! Out of here, and straight to Zab's machine.":
+    'Ich habe es! Raus hier und direkt zur Maschine von Zab.',
 };

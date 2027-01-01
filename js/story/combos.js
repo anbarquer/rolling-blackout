@@ -1,7 +1,7 @@
 // Using one item on another. The two names are in alphabetical order.
 import { fx } from '../engine/audio.js';
 import { me } from '../engine/dialogue.js';
-import { drop, swap } from '../engine/inventory.js';
+import { swap } from '../engine/inventory.js';
 import { draw } from '../engine/stage.js';
 import { S } from '../engine/state.js';
 import { brew, finish } from './chapter1.js';
@@ -19,13 +19,17 @@ export const combos = {
   'cat+fish': () => me("He's had enough. Actually, he disagrees."),
 };
 
-combos['brandy+dry'] = async () => {
-  drop('dry');
-  swap('brandy', 'flame');
-  fx('flick');
+combos['oregano+pencil'] = async () => {
+  swap('oregano', 'fake');
+  fx('rustle');
   draw();
-  await me('A little brandy in the lighter... flick, flick... There! Fire.');
+  await me(
+    "'DEFINITELY NOT'... and there. 'DEFINITELY NOT OREGANO.'",
+    'Now it looks like the crime of the century.'
+  );
 };
+
+combos['fake+pencil'] = () => me("It's perfect. One more word and nobody would believe it.");
 
 combos['condom+lentil'] = () => me("I don't know what I expected. It's a very safe lentil.");
 
@@ -39,4 +43,4 @@ const NOPE = [
   'Interesting idea. Wrong, but interesting.',
 ];
 
-export const nope = () => me(S.f.past ? 'No. Even in 1974, that was a silly idea.' : NOPE[S.n % NOPE.length]);
+export const nope = () => me(NOPE[S.n % NOPE.length]);
