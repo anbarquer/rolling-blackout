@@ -12,6 +12,7 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
+    <svg id="pixels" width="0" height="0" aria-hidden="true"></svg>
     <main id="game">
       <div id="stage">
         <div id="inner">
@@ -23,6 +24,16 @@
           <div id="say" role="status"></div>
         </div>
       </div>
+      <details id="more">
+        <summary data-t aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </summary>
+        <div>
+          <button id="mute">Mute</button>
+          <button data-t id="again">Main menu</button>
+        </div>
+      </details>
+      <div id="over" role="status"><strong></strong><span></span><button data-t>Continue</button></div>
       <div id="panel">
         <div id="line"></div>
         <div id="opts" hidden></div>
@@ -31,8 +42,8 @@
           <div id="tools">
             <button data-t id="look" aria-pressed="false">Look</button>
             <button data-t id="think">Think</button>
-            <button data-t id="again">Menu</button>
-            <button id="mute">Mute</button>
+            <button data-t id="sing">Sing</button>
+            <button data-t id="smoke">Smoke</button>
           </div>
         </div>
       </div>
@@ -53,8 +64,8 @@
         <div id="picker">
           <h2 data-t>Start a chapter</h2>
           <div id="chapters">
-            <button data-t id="fresh">1. Smoke in the Morning</button>
-            <button data-t id="two">2. Rebooting the System</button>
+            <button data-t id="fresh">1. Smoking Big Doinks</button>
+            <button data-t id="two">2. Slimy, Yet Satisfying</button>
             <button data-t id="three">3. Reliving the Past</button>
             <button data-t id="four">4. Get a Life</button>
             <button data-t id="five">5. Lights Out</button>

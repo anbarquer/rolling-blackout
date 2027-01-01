@@ -1,6 +1,6 @@
 // Everything that fits in your pockets: [name, drawing, what you say when you look at it].
 import { cat, teddy } from './animals.js';
-import { ball, kebab, kettle, microphone } from './scenery.js';
+import { ball, bud, cushion, kebab, kettle, microphone } from './scenery.js';
 import { E, L, P, R, T } from './shapes.js';
 
 const paper = (c, t) =>
@@ -18,6 +18,18 @@ const herbs = (writing = '') =>
   P('M-17-14l6-6h22l6 6z', '#a87c48') +
   T(0, 7, 7, '#2f5a2a', 'OREGANO') +
   writing;
+
+// A lace-up dancing shoe: c the leather, c2 the toe cap.
+const shoe = (x, y, c, c2) =>
+  `<g transform="translate(${x} ${y})">${[
+    P('M-18 4H20Q21 8 18 8H-7L-8 11H-18Q-19 7-18 4z', '#3a1d10'),
+    E(-10.5, -6.5, 7, 2.8, '#3a1d10'),
+    P('M-18 5Q-16.5 0-18-6.5Q-11-2.5-4-8.5Q-2-10.5 0-8.5Q4-4.5 11-3.5Q20-2 20 5z', c),
+    P('M10-3.7Q20-2 20 5H10Q6.5 1 10-3.7z', c2),
+    L('M-3.5-4.5l3-2M-.5-2l3-2.5M2.5 0l2.5-2.5', '#f6ead0', 1.5),
+    L('M-15 2Q-9 2.5-6-2.5', '#3a1d10', 1, 'opacity=".5"'),
+    L('M13.5-1Q16.5 0 17.5 2', '#fff', 1.6, 'opacity=".8"'),
+  ].join('')}</g>`;
 
 export const ITEMS = {
   flyer: [
@@ -192,13 +204,12 @@ export const ITEMS = {
   ],
   shoes: [
     "Enzo's brown shoes",
-    P('M-20 2q0-10 8-10l6 8 14 4q8 2 6 8h-34z', '#7a4524', 'stroke="#3a1d10" stroke-width="2"') +
-      P('M-8 14q0-8 6-8l6 6 12 3q7 2 5 7H-8z', '#96592f', 'stroke="#3a1d10" stroke-width="2"'),
+    shoe(-4, -6, '#7a4524', '#96592f') + shoe(3, 8, '#9a5a2e', '#bd7a43'),
     "Brown patent leather. Capri, 1974. Madame Colette's husband danced in these. They should go home.",
   ],
   cushion: [
     'a sofa cushion',
-    P('M-20-14q20 6 40 0q-6 14 0 28q-20-6-40 0q6-14 0-28z', '#3fa7a0'),
+    cushion,
     'Soft, warm, and it smells of five years of Sundays.',
   ],
   crank: [
@@ -268,14 +279,9 @@ export const ITEMS = {
     "A pencil. It fell behind a sofa in 1996, and went to space. It's done more than me.",
   ],
   leaf: [
-    "one of Gerald's leaves",
-    L('M0 20V0', '#4a8442', 3) +
-      [-72, -40, 0, 40, 72]
-        .map((a, i) =>
-          P('M0 2Q-6-10 0-24Q6-10 0 2z', i % 2 ? '#5f9f52' : '#4a8442', `transform="rotate(${a})"`)
-        )
-        .join(''),
-    'One leaf. Gerald was very brave about it.',
+    "one of Gerald's buds",
+    L('M0 20V8', '#4a8442', 3) + bud(0, 2),
+    'One bud. Gerald was very brave about it.',
   ],
   oregano: ['a bag of oregano', herbs(), 'A kilo of oregano. It says so, in big, honest letters.'],
   fake: [

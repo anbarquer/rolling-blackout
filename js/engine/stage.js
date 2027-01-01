@@ -7,6 +7,7 @@ import { L } from '../art/shapes.js';
 import { fx } from './audio.js';
 import { has } from './inventory.js';
 import { language, tr } from './language.js';
+import { pixels } from './pixels.js';
 import { $, S, calm, leashed, ui } from './state.js';
 import { world } from './world.js';
 
@@ -93,5 +94,6 @@ export const draw = () => {
   document.body.classList.toggle('look', ui.looking);
   idle();
   fitSigns();
-  document.fonts?.ready.then(fitSigns); // the letters may still be on their way
+  pixels();
+  document.fonts?.ready.then(() => (fitSigns(), pixels())); // the letters may still be on their way
 };

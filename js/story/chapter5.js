@@ -1,10 +1,11 @@
 // Chapter 5, Lights Out.
 import { fx } from '../engine/audio.js';
-import { card } from '../engine/card.js';
+import { card, curtain, gameOver } from '../engine/card.js';
 import { chat, choose, me, say, talk } from '../engine/dialogue.js';
 import { drop, has, take } from '../engine/inventory.js';
 import { draw, go, stand } from '../engine/stage.js';
 import { $, S, calm, chapter6, load, ui, wait } from '../engine/state.js';
+import { visit } from './chapter4.js';
 
 export const everyoneUp = () =>
   ['ingridUp', 'coletteUp', 'naomiUp', 'daniUp', 'yusufUp', 'ball', 'fire'].every(f => S.f[f]);
@@ -45,7 +46,12 @@ export const climb = async () => {
 };
 
 const remember = async () => {
+  await me('Knock, knock.');
+  fx('door');
+  await visit('opening', 'enter');
   drop('shoes');
+  ui.visit = ['open', '', true];
+  fx('take');
   draw();
   await talk(
     'colette',
@@ -63,6 +69,7 @@ const remember = async () => {
   );
   S.f.shoes = true;
   S.f.coletteUp = true;
+  ui.visit = ['open', ''];
   take('lighter');
   stand();
   draw();
@@ -70,6 +77,10 @@ const remember = async () => {
     'colette',
     "Keep the shoes on. Tonight they dance. And take my lighter, you'll need it. I'll see you on the roof!"
   );
+  fx('door');
+  await visit('closing', 'leave');
+  ui.visit = null;
+  draw();
 };
 
 const LASTLINE = "The lights all went out, but it wasn't my fault...";
@@ -228,8 +239,11 @@ const ENDINGS = [
   },
 ];
 
-const abduct = async text => {
-  S.f.ufo = 'here';
+// What 'Game over' adds when you don't smoke the joint.
+const OVER = [null, 'You gave it away. That is how you win this one.', 'You quit. The rest of the neighbourhood just started.'];
+
+const abduct = async (text, over) => {
+  S.f.ufo = 'coming';
   fx('beam');
   draw();
   await talk(
@@ -242,6 +256,7 @@ const abduct = async text => {
     'me',
     "It's stopping. Right over my... oh no."
   );
+  S.f.ufo = 'here'; // or it would fly in again when the beam is drawn
   S.f.beam = true;
   draw();
   await talk('parrot', 'TAKE THE BATHROBE! LEAVE THE BIRD!', 'me', 'Yusuf! Save me some of that m...');
@@ -262,11 +277,14 @@ const abduct = async text => {
   stand();
   draw();
   await talk('ingrid', 'Bathrobe?', 'dani', 'So... do I win?');
-  load(chapter6(S.n));
-  ui.face = 1;
-  stand();
-  draw();
-  card('Take Me to Your Dealer', text, 'Open your eyes');
+  const wake = () => {
+    load(chapter6(S.n));
+    ui.face = 1;
+    stand();
+    draw();
+    card('Take Me to Your Dealer', text, 'Open your eyes');
+  };
+  await (over ? gameOver(wake, '...or is it?', over) : curtain(wake, ['Chapter {0}', 6]));
 };
 
 const lastChoice = async () => {
@@ -274,10 +292,18 @@ const lastChoice = async () => {
     ['Smoke it', 'Pass it round', 'Quit, for real this time'],
     'The last joint in the building. What do you do?'
   );
-  await abduct(await ENDINGS[k]());
+  await abduct(await ENDINGS[k](), OVER[k]);
 };
 
 const needScraps = () => !S.f.naomiUp && !has('scrap'); // Yusuf may leave the shop before you ask him
+
+const takeCushion = async () => {
+  if (S.f.cushion) return me('One cushion is enough. The others are holding the sofa together.');
+  S.f.cushion = true;
+  take('cushion');
+  draw();
+  await me("I'll borrow a cushion. Something down the back of the sofa went 'clink'. Not now.");
+};
 
 export const things5 = {
   ingrid: {
@@ -336,6 +362,7 @@ export const things5 = {
     look: "Home. Dani's in there, in the dark, feeling guilty.",
   },
   coletteDoor: {
+    x: 440, // leaves her room to come out
     look: "Madame Colette's door. There's a tiny orange glow through the keyhole.",
     use: () =>
       S.f.coletteUp
@@ -581,6 +608,7 @@ export const things5 = {
     look: 'The Singmaster 3000. It has finally defeated the city.',
     use: () => me("It's still warm. I'm not touching it. It knows what it did."),
   },
+  cushion: { use: takeCushion },
   sofa: {
     look: () =>
       me(
@@ -588,13 +616,7 @@ export const things5 = {
           ? "The sofa, minus one cushion. You can see things down there. I won't."
           : 'Good cushions, this sofa. One of them is even clean.'
       ),
-    use: async () => {
-      if (S.f.cushion) return me('One cushion is enough. The others are holding the sofa together.');
-      S.f.cushion = true;
-      take('cushion');
-      draw();
-      await me("I'll borrow a cushion. Something down the back of the sofa went 'clink'. Not now.");
-    },
+    use: takeCushion,
   },
   pizza: {
     look: 'An empty pizza box. The crusts have all found work.',

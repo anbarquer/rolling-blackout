@@ -1,6 +1,6 @@
 // Chapter 4, Get a Life.
 import { fx } from '../engine/audio.js';
-import { card } from '../engine/card.js';
+import { card, curtain } from '../engine/card.js';
 import { chat, choose, me, say, talk } from '../engine/dialogue.js';
 import { drop, has, take } from '../engine/inventory.js';
 import { draw, go, stand } from '../engine/stage.js';
@@ -61,6 +61,7 @@ const FROWN = [
 ];
 
 export const askRao = async () => {
+  if (S.f.tester) return talk('rao', 'Batch nine, Head of Testing. It is not going to smoke itself.');
   await talk(
     'rao',
     'Close the door. Softly. SOFTLY.',
@@ -94,9 +95,7 @@ export const askRao = async () => {
     'As of today, you are our Head of Testing.'
   );
   fx('door');
-  drop('card');
-  S.f.end = 4;
-  stand();
+  S.f.guest = true;
   draw();
   await talk(
     'ingrid',
@@ -113,37 +112,73 @@ export const askRao = async () => {
     '...Novak. Lentil. Green Lab. It was on the BUZZER.',
     'rao',
     'Shhh. The Head of Testing has work to do.',
+    'ingrid',
+    "I'll be behind the wall. Try to get promoted more quietly."
+  );
+  fx('door');
+  S.f.guest = false;
+  S.f.tester = true;
+  draw();
+  await talk(
     'me',
     'Right. Yes. Where do I start?',
     'rao',
-    'Batch nine. You will want to lie down first.'
+    'With the box. Batch nine, our new strain. So far, no tester has ever come back to complain.'
   );
-  S.f.asleep = true;
-  S.x = 300;
+};
+
+// The end of the chapter: batch nine takes you, and everyone who breathes it in, somewhere else.
+export const testBatch = async () => {
+  if (!S.f.opened) {
+    S.f.opened = true;
+    fx('rustle');
+    draw();
+    await talk('me', 'All this cardboard... for ONE joint?', 'rao', 'The rest is secrecy.');
+  }
+  if (await choose(['Smoke it. For science.', 'Give me a minute.'], 'Test batch nine?'))
+    return me("I've never been paid for this before. I want to enjoy the moment.");
+  S.f.smoke = true;
   stand();
+  fx('flick');
+  await me('Ahhh... Pine. Lemon. And a hint of... lift music?');
+  S.f.guest = true;
+  fx('door');
   draw();
-  fx('snore');
-  await wait(2600);
   await talk(
-    'rao',
-    'Magnificent.',
     'ingrid',
-    'He even snores in tune.',
+    "What IS that? It's coming straight through the wall. Kevin's singing.",
     'parrot',
-    'GOODNIGHT, HEAD OF TESTING!'
+    'GOING UP!'
   );
-  const n = S.n;
-  load(chapter5(n));
+  S.f.fading = true;
+  draw();
+  await talk(
+    'me',
+    'Ingrid? I can see the door through you.',
+    'rao',
+    'Ah. That will be the side effect.'
+  );
+  S.f.guest = false;
+  S.f.asleep = true; // hides the player
+  fx('beam');
   stand();
   draw();
-  card(
-    'Lights Out',
-    [
-      'You slept through Tuesday and got paid for it. Now it is evening, {0} actions in. Dani is ready for the karaoke tie-breaker, and the lift at home is working for the first time since 2009. What could go wrong?',
-      n,
-    ],
-    'Get in the lift'
-  );
+  await wait(1500);
+  await talk('rao', 'Magnificent.', 'rao', 'Now... where did they go?');
+  const n = S.n;
+  await curtain(() => {
+    load(chapter5(n));
+    stand();
+    draw();
+    card(
+      'Lights Out',
+      [
+        "Batch nine works. One puff, {0} actions in, and suddenly it is evening, and you are in the lift at home with Ingrid and a parrot. Dani's karaoke tie-breaker is about to start. What could go wrong?",
+        n,
+      ],
+      'Open your eyes'
+    );
+  }, ['Chapter {0}', 5]);
 };
 
 export const board = async () => {
@@ -217,6 +252,13 @@ const swapTie = async () => {
     'me',
     'I have a tie! And Dani has a captain. Everybody wins.'
   );
+};
+
+// Madame Colette at her door, see ui.visit.
+export const visit = async (...v) => {
+  ui.visit = v;
+  draw();
+  await wait(900);
 };
 
 // What the old rooms say and do the morning after. Anything missing here works as it always did.
@@ -347,11 +389,6 @@ export const things4 = {
           'me',
           'What a monster. I will... find that person.'
         );
-      const visit = async (...v) => {
-        ui.visit = v;
-        draw();
-        await wait(900);
-      };
       await me('Knock, knock.');
       fx('door');
       await visit('opening', 'enter');

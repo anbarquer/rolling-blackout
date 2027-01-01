@@ -17,6 +17,7 @@ export default async () => {
     for (let i = 0; i < 6; i++) {
       await nap();
       while (!settled()) {
+        if (!$('#over button').hidden) $('#over').click(); // 'Game over' waits for you
         await nap();
       }
     }
@@ -140,13 +141,14 @@ export default async () => {
     want('joint');
     no('weed', 'papers', 'flyer');
     await h('toBalcony');
-    await h('chairs');
+    await click('#sing');
+    await click('#smoke'); // the same as the chairs, now that there is a joint
     want('joint'); // no fire yet
     await use('cat', 'colette');
     want('lighter');
     no('cat', 'dead');
     await join('joint', 'lighter');
-    if ($('#card').hidden || $('#ct').textContent !== tr('Rebooting the System'))
+    if ($('#card').hidden || $('#ct').textContent !== tr('Slimy, Yet Satisfying'))
       throw Error('chapter 1 has no ending');
 
     if ($('#two').disabled) throw Error('chapter 2 should be open now');
@@ -431,12 +433,20 @@ export default async () => {
     await say('milk');
     await use('milk', 'novak');
     await h('toRao');
+    await h('crate');
+    if (here('hatch')) throw Error('the box should be off limits');
     await h('rao');
     await say('Nothing.'); // wrong answer: same question again
     await say('prototype');
     await say('encore');
     await say('key relationship');
     await say('no idea');
+    await h('toOffice');
+    await h('toRao'); // leaving before the test must not lock you out
+    await h('crate');
+    await say('a minute');
+    await click('#smoke'); // the same as the box
+    await say('Smoke it');
     if ($('#card').hidden || $('#ct').textContent !== tr('Lights Out'))
       throw Error('chapter 4 has no ending');
 
@@ -469,8 +479,9 @@ export default async () => {
     await say('touch');
     await h('disco');
     no('disco');
-    await h('sofa');
+    await h('cushion');
     want('cushion');
+    if (here('cushion')) throw Error('the cushion should have left the sofa');
     await h('pizza');
     want('box');
     await h('toKitchen');

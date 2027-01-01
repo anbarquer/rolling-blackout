@@ -1,6 +1,6 @@
-// Chapter 2, Rebooting the System.
+// Chapter 2, Slimy, Yet Satisfying.
 import { fx } from '../engine/audio.js';
-import { card } from '../engine/card.js';
+import { card, curtain } from '../engine/card.js';
 import { chat, choose, me, say, talk } from '../engine/dialogue.js';
 import { drop, has, take } from '../engine/inventory.js';
 import { draw, stand } from '../engine/stage.js';
@@ -117,17 +117,19 @@ export const sing = async () => {
     "Let's not get carried away."
   );
   const n = S.n;
-  load(chapter3(n));
-  stand();
-  draw();
-  card(
-    'Reliving the Past',
-    [
-      'Two chapters, {0} actions, and a full stomach. It could end here. But someone was listening when you sang.',
-      n,
-    ],
-    'Face the past'
-  );
+  await curtain(() => {
+    load(chapter3(n));
+    stand();
+    draw();
+    card(
+      'Reliving the Past',
+      [
+        'Two chapters, {0} actions, and a full stomach. It could end here. But someone was listening when you sang.',
+        n,
+      ],
+      'Face the past'
+    );
+  }, ['Chapter {0}', 3]);
 };
 
 export const giveLighter = async () => {

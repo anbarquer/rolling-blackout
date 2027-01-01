@@ -43,7 +43,7 @@ export const menu = () =>
       )
     : since2()
     ? card(
-        'Rebooting the System',
+        'Slimy, Yet Satisfying',
         'Your stomach is making demands, and the kitchen contains one lentil.',
         'Keep going',
         true
@@ -53,7 +53,7 @@ export const menu = () =>
 export const begin = state => {
   if (S.f.end) state ??= STARTS[0][1](); // the game is over: start again
   if (state) {
-    load(state);
+    load({ met: [], ...state });
     ui.sel = null;
     ui.looking = false;
     ui.face = 1;
@@ -80,7 +80,7 @@ export const begin = state => {
           'zab',
           'We smelled the smoke from your roof. We were on Saturn.',
           'zib',
-          'We have searched the whole galaxy for good weed. Mars: dust. Venus: a headache. Saturn: all rings, no leaves.',
+          'We have searched the whole galaxy for good weed. Mars: dust. Venus: a headache. Saturn: all rings, no buds.',
           'zab',
           'We are desperate. Look at our eyes.',
           'me',
@@ -102,11 +102,11 @@ export const begin = state => {
           'parrot',
           'THIS IS THE END! GOODNIGHT!',
           'me',
-          'Out of order since 2009. It worked for one minute. ONE.',
+          'Out of order since 2009. Of all the places in the world, batch nine picked THIS one.',
           'ingrid',
-          "And Dani's karaoke tie-breaker was about to start. You even wore a tie.",
+          "And Dani's karaoke tie-breaker was about to start. Where's your tie? And where's MY blazer?",
           'me',
-          "It's a TIE-breaker. You wear a tie.",
+          "Batch nine kept the suit. At least I've got my bathrobe back. And the shoes.",
           'ingrid',
           'Get us out of here, bathrobe.'
         )

@@ -21,7 +21,7 @@ export const HINTS = [
   [() => in6() && !S.f.allowed, 'This bag could not look more guilty. The sergeant should see it.'],
   [
     () => in6() && !S.f.swap && !S.f.case,
-    "All those boxes have a case number. The police do love leaving a notice on people's doors.",
+    "Moss's case number will be on the notice the police left in his flat. The ship can beam me back there.",
   ],
   [() => in6() && !S.f.swap && !S.f.open, 'Case 0420. It must be somewhere on those shelves.'],
   [
@@ -65,6 +65,10 @@ export const HINTS = [
   [() => in5() && !S.f.daniUp, "Naomi's on the roof, so the tie-breaker's on. Somebody should tell Dani."],
   [() => in5() && !S.f.ball, "There's a hook on the washing line, and I'm holding a disco ball."],
   [() => in5(), "Everyone's ready. Up to the roof!"],
+  [
+    () => in4() && S.f.tester,
+    "Batch nine is in the box marked 'TOP SECRET'. Somebody has to test it, and that somebody is me.",
+  ],
   [() => in4() && !S.f.blazer, 'I need a jacket. Ingrid might lend me one, if I ask nicely.'],
   [
     () => in4() && !S.f.badge,

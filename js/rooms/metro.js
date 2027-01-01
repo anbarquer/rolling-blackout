@@ -9,7 +9,7 @@ import { draw, go } from '../engine/stage.js';
 import { S } from '../engine/state.js';
 import { board, takeTrain } from '../story/chapter4.js';
 
-const light = () => (S.f.pass ? '#59c26a' : '#d9402f');
+const light = () => (S.f.pass ? '#59c26a' : '#db3948');
 
 export const art = {
   back: () =>
@@ -22,11 +22,11 @@ export const art = {
     ) +
     R(0, 0, 960, 60, '#1f4f8a') +
     T(300, 40, 26, '#fff', 'Professor Rao Square') +
-    P('M0 372H960V480H0z', '#7f8c90') +
-    L('M0 420H450M150 372l-30 108M330 372l-20 108', '#6b787c', 3) +
+    P('M0 372H960V480H0z', '#8a8795') +
+    L('M0 420H450M150 372l-30 108M330 372l-20 108', '#767285', 3) +
     hotspot(
       'toStreet6',
-      R(12, 96, 110, 280, '#33464a'),
+      R(12, 96, 110, 280, '#443c5d'),
       ...[0, 1, 2, 3, 4, 5].map(i =>
         R(20 + i * 6, 330 - i * 38, 94 - i * 12, 38, i % 2 ? '#aab4b8' : '#c3cbce')
       ),
@@ -36,7 +36,7 @@ export const art = {
     hotspot(
       'map',
       R(150, 96, 150, 110, '#fff', 'stroke="#1f4f8a" stroke-width="5"'),
-      E(225, 146, 52, 30, 'none', 'stroke="#d9402f" stroke-width="6"'),
+      E(225, 146, 52, 30, 'none', 'stroke="#db3948" stroke-width="6"'),
       ...[0, 1, 2, 3, 4, 5, 6].map(i =>
         E(
           225 + 52 * Math.cos(i * 0.9),
@@ -44,24 +44,24 @@ export const art = {
           5,
           5,
           '#fff',
-          'stroke="#333" stroke-width="2"'
+          'stroke="#343041" stroke-width="2"'
         )
       ),
-      T(225, 151, 16, '#d9402f', 'Line 7'),
-      T(225, 195, 11, '#333', 'circle line')
+      T(225, 151, 16, '#db3948', 'Line 7'),
+      T(225, 195, 11, '#343041', 'circle line')
     ) +
     hotspot('naomi', `<g transform="translate(240 424)">${naomi()}</g>`) +
     hotspot('dog', dog(150, 432)) +
     '<g transform="translate(50 0)">' +
     hotspot(
       'train',
-      R(500, 104, 470, 276, '#d9533a', 'rx="18"'),
+      R(500, 104, 470, 276, '#db4f49', 'rx="18"'),
       R(500, 250, 470, 40, '#fff3dc'),
       R(524, 136, 92, 92, '#bfe6ea', 'rx="8"'),
       R(800, 136, 140, 92, '#bfe6ea', 'rx="8"'),
-      E(570, 196, 20, 24, '#33464a', 'opacity=".5"'),
-      E(860, 200, 22, 26, '#33464a', 'opacity=".5"'),
-      R(640, 128, 136, 244, '#8d2c1b'),
+      E(570, 196, 20, 24, '#443c5d', 'opacity=".5"'),
+      E(860, 200, 22, 26, '#443c5d', 'opacity=".5"'),
+      R(640, 128, 136, 244, '#8d224f'),
       ...(S.f.wedge
         ? [
             R(646, 134, 20, 238, '#c9d0d2'),
@@ -75,7 +75,7 @@ export const art = {
             R(656, 150, 40, 90, '#bfe6ea', 'rx="5"'),
             R(720, 150, 40, 90, '#bfe6ea', 'rx="5"'),
           ]),
-      R(500, 372, 470, 16, '#33464a')
+      R(500, 372, 470, 16, '#443c5d')
     ) +
     P('M470 388H960V400H470z', '#ffc94d') +
     // The far side of the barrier, and the gate itself when it is shut. You walk in front of these...
@@ -87,8 +87,8 @@ export const art = {
       S.f.pass
         ? ''
         : P('M420 222L484 250V480L420 400z', '#ffc94d') +
-            P('M420 222L484 250V264L420 236z', '#33464a') +
-            E(452, 302, 20, 27, '#d9402f') +
+            P('M420 222L484 250V264L420 236z', '#443c5d') +
+            E(452, 302, 20, 27, '#db3948') +
             P('M437 292L467 305V314L437 301z', '#fff')
     ) +
     '</g>',
@@ -99,9 +99,9 @@ export const art = {
       R(388, 356, 124, 136, '#c9d0d2', 'rx="8"') +
       P('M388 366q0-10 10-10h104q10 0 10 10v12H388z', '#eef2f2') +
       R(500, 378, 12, 114, '#0002') +
-      R(402, 394, 34, 24, '#33464a', 'rx="4"') +
+      R(402, 394, 34, 24, '#443c5d', 'rx="4"') +
       R(407, 399, 24, 14, light(), 'rx="2"') +
-      R(446, 402, 40, 7, '#33464a', 'rx="3"') +
+      R(446, 402, 40, 7, '#443c5d', 'rx="3"') +
       T(450, 454, 15, '#1f4f8a', 'Tickets')
     }</g>`,
 };

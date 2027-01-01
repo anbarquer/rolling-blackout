@@ -14,15 +14,15 @@ const bars = () =>
   L(Array.from({ length: 9 }, (_, i) => `M${720 + i * 25} 78V374`).join(''), '#c3cdd3', 6) +
   L('M706 78H934M706 226H934M706 374H934', '#aab6bd', 8) +
   R(716, 214, 24, 26, '#ffc94d', 'rx="3"') +
-  E(728, 227, 4, 5, '#5a3a10');
+  E(728, 227, 4, 5, '#632e3d');
 
 export const art = {
   back: () =>
     R(0, 0, 960, 480, '#a9bccb') +
     R(0, 240, 960, 132, '#5c7c99') +
     R(0, 232, 960, 10, '#3f5d78') +
-    R(0, 372, 960, 108, '#8a8f96') +
-    L('M0 408H960M0 446H960M140 372l-50 108M340 372l-24 108M560 372l8 108M780 372l40 108', '#767b82', 3) +
+    R(0, 372, 960, 108, '#8f8d96') +
+    L('M0 408H960M0 446H960M140 372l-50 108M340 372l-24 108M560 372l8 108M780 372l40 108', '#7b7887', 3) +
     R(0, 364, 960, 10, '#3f5d78') +
     [330, 640]
       .map(
@@ -41,8 +41,8 @@ export const art = {
     ) +
     hotspot(
       'poster4',
-      R(172, 84, 90, 126, '#f3e5c6', 'stroke="#8d6434" stroke-width="3"'),
-      T(217, 106, 14, '#a93622', 'WANTED'),
+      R(172, 84, 90, 126, '#f3e5c6', 'stroke="#995a4a" stroke-width="3"'),
+      T(217, 106, 14, '#ab2b50', 'WANTED'),
       E(217, 152, 18, 21, '#c9a27a'),
       ...[
         [-16, -14],
@@ -50,25 +50,25 @@ export const art = {
         [16, -14],
         [-22, 2],
         [22, 2],
-      ].map(([x, y]) => E(217 + x, 150 + y, 10, 10, '#3a2a22')),
-      L('M209 150h4M221 150h4M210 163q7-4 14 0', '#3a2a22', 2.5),
-      L('M184 190h66M194 200h46', '#8d6434', 3)
+      ].map(([x, y]) => E(217 + x, 150 + y, 10, 10, '#302848')),
+      L('M209 150h4M221 150h4M210 163q7-4 14 0', '#302848', 2.5),
+      L('M184 190h66M194 200h46', '#995a4a', 3)
     ) +
     hotspot(
       'toEvidence',
       R(492, 88, 116, 288, '#2f4459'),
-      R(500, 96, 100, 280, S.f.allowed ? '#5f8a6a' : '#7d8f9f'),
+      R(500, 96, 100, 280, S.f.allowed ? '#5f8a6a' : '#8e89a0'),
       R(508, 120, 84, 30, '#ffd83d', 'rx="3"'),
-      T(550, 141, 14, '#222', 'EVIDENCE'),
+      T(550, 141, 14, '#231f2f', 'EVIDENCE'),
       R(520, 168, 60, 60, '#cfe3ec', 'opacity=".6" rx="3"'),
       E(588, 262, 6, 6, '#ffc94d')
     ) +
-    R(700, 70, 240, 306, '#4f5b66') +
-    R(712, 82, 216, 290, '#39434c') +
+    R(700, 70, 240, 306, '#5b5472') +
+    R(712, 82, 216, 290, '#433c5a') +
     R(880, 110, 34, 34, '#0b1236') +
     L('M891 110v34M903 110v34', '#8f9a9e', 3) +
-    R(716, 320, 90, 12, '#7a5a3a') +
-    L('M726 332v36M796 332v36', '#5c3f24', 7) +
+    R(716, 320, 90, 12, '#835250') +
+    L('M726 332v36M796 332v36', '#623743', 7) +
     P('M880 334h32l-4 36h-24z', '#8f9a9e') +
     L('M880 334q16-18 32 0', '#c9d0d2', 3) +
     (S.f.ray ? `<g class="ray" ${NOP}>${beam(816, 82, 372, 18)}</g>` : '') +
@@ -77,23 +77,26 @@ export const art = {
     hotspot('brandt', placeAt(350, brandt, 404)) +
     hotspot(
       'desk',
-      R(252, 296, 206, 96, '#7a4f2a'),
-      R(242, 284, 226, 16, '#96632f', 'rx="4"'),
-      R(268, 312, 80, 64, '#5f3b1c', 'rx="3"') + R(362, 312, 80, 64, '#5f3b1c', 'rx="3"'),
+      R(252, 296, 206, 96, '#82454c'),
+      R(242, 284, 226, 16, '#a15948', 'rx="4"'),
+      R(268, 312, 80, 64, '#653241', 'rx="3"') + R(362, 312, 80, 64, '#653241', 'rx="3"'),
       R(262, 262, 44, 22, '#f4efe2') + R(266, 256, 40, 8, '#e0d5b8'),
       R(412, 262, 20, 22, '#fff', 'rx="3"') + L('M432 268q8 4 0 11', '#fff', 3)
     ) +
     hotspot(
       'biscuit',
-      dog(650, 440),
-      P('M618 366q2-16 20-16q16 0 18 14l-2 5q-16-8-34 1z', '#2f4670') +
-        R(614, 366, 24, 5, '#111', 'rx="2"') +
-        E(636, 358, 4, 4, '#ffc94d'),
+      dog(
+        650,
+        440,
+        false,
+        L('M-23-46q17 8 37-3', '#2f4670', 7) + // his police collar, with a badge
+          P('M-8-46l6 3v6l-6 5-6-5v-6z', '#ffc94d', 'stroke="#b9882a" stroke-width="1"')
+      ),
       S.f.quiet
         ? E(604, 434, 13, 9, '#ffc94d') +
             E(596, 424, 8, 8, '#ffc94d') +
             P('M589 423l-7 3 7 3z', '#e8701f') +
-            E(594, 422, 1.5, 2, '#111')
+            E(594, 422, 1.5, 2, '#120e1d')
         : ''
     ),
 };
@@ -122,7 +125,7 @@ export const things = {
       oregano: () =>
         talk('brandt', "It says 'OREGANO' on the bag. In big letters. Go home and make a pizza."),
       fake: showBag,
-      leaf: () => me("Show a leaf to the police? No. That's how Moss met them."),
+      leaf: () => me("Show a bud to the police? No. That's how Moss met them."),
       duck: () => me("She'd want it back. With a form. In three copies."),
       hug: () => me('No. No, no, no. She stays in my pocket.'),
       pencil: () => talk('brandt', 'So THAT is where my pencil went. Keep it. It has teeth marks.'),
@@ -161,7 +164,7 @@ export const things = {
       me(
         S.f.quiet
           ? 'Biscuit, off duty for the first time in his life.'
-          : 'Biscuit. He looks exactly like Manager, but with a hat and a career.'
+          : 'Biscuit. He looks exactly like Manager, but with a career.'
       ),
     use: () => talk('dog', 'Woof.', 'me', 'Do you have a brother? Plays in the street? Eats socks?'),
     on: {

@@ -4,12 +4,14 @@ import { act, pick, run } from './engine/actions.js';
 import { isMuted, toggleMute, wake } from './engine/audio.js';
 import { me } from './engine/dialogue.js';
 import { LANGUAGES, chooseLanguage, language, relabel, startLanguage, tr } from './engine/language.js';
+import { pixels } from './engine/pixels.js';
 import { draw, idle, label, stand } from './engine/stage.js';
 import { $, S, STARTS, load, save, ui } from './engine/state.js';
 import { walk } from './engine/walk.js';
 import { nameOf } from './engine/world.js';
 import { begin, menu } from './menu.js';
 import { HINTS } from './story/hints.js';
+import { sing, smoke } from './story/verbs.js';
 import { world } from './engine/world.js';
 import { rooms, things } from './rooms/index.js';
 import { things4 } from './story/chapter4.js';
@@ -21,13 +23,14 @@ Object.assign(world, { rooms, things, things4, things5, things6 });
 if (!rooms[S.room] || S.inv.some(i => !ITEMS[i])) load(STARTS[0][1]());
 await startLanguage();
 
-// While someone is talking, any click or key moves to the next line and does nothing else, except on the Mute button.
-const onMute = e => e.target.closest?.('#mute');
+// While someone is talking, any click or key moves to the next line and does nothing else, except on Mute and the corner menu.
+const onMute = e => e.target.closest?.('#mute, #more summary');
 for (const ev of ['click', 'contextmenu'])
   document.addEventListener(
     ev,
     e => {
       wake();
+      if (!e.target.closest?.('#more summary')) $('more').open = false;
       if (ui.skip && !onMute(e)) {
         ui.skip();
         e.stopPropagation();
@@ -44,6 +47,9 @@ document.addEventListener(
       ui.skip();
       e.stopPropagation();
       e.preventDefault();
+    } else if (e.key === 'Escape' && $('more').open) {
+      $('more').open = false;
+      $('more').firstElementChild.focus();
     }
   },
   true
@@ -159,6 +165,15 @@ $('think').onclick = () => {
   ui.turn++;
   run(() => me(HINTS.find(h => h[0]())[1]));
 };
+for (const [id, verb] of [
+  ['sing', sing],
+  ['smoke', smoke],
+])
+  $(id).onclick = () => {
+    if (ui.busy) return;
+    ui.turn++;
+    verb();
+  };
 $('again').onclick = () => {
   if (!ui.busy) walk(null, ++ui.turn).then(menu); // stop walking first, or the walk ends behind the menu
 };
@@ -170,6 +185,7 @@ for (const [b, start] of STARTS)
     relabel();
     $(b).textContent = sure;
   };
+new ResizeObserver(pixels).observe(scene);
 draw();
 stand();
 menu();

@@ -1,6 +1,6 @@
-// Chapter 1, Smoke in the Morning.
+// Chapter 1, Smoking Big Doinks.
 import { fx } from '../engine/audio.js';
-import { card } from '../engine/card.js';
+import { card, curtain } from '../engine/card.js';
 import { chat, choose, me, say, talk } from '../engine/dialogue.js';
 import { drop, has, swap, take } from '../engine/inventory.js';
 import { draw, go, stand } from '../engine/stage.js';
@@ -74,17 +74,19 @@ export const finish = async () => {
   );
   await talk('dog', 'GRRRRROOOOWL.', 'dani', 'Was that a motorbike?', 'me', 'That was my stomach.');
   const n = S.n;
-  load(chapter2(n));
-  stand();
-  draw();
-  card(
-    'Rebooting the System',
-    [
-      'Chapter one took you {0} actions. Now your stomach is making demands, and the kitchen contains one lentil.',
-      n,
-    ],
-    'Find some food'
-  );
+  await curtain(() => {
+    load(chapter2(n));
+    stand();
+    draw();
+    card(
+      'Slimy, Yet Satisfying',
+      [
+        'Chapter one took you {0} actions. Now your stomach is making demands, and the kitchen contains one lentil.',
+        n,
+      ],
+      'Find some food'
+    );
+  }, ['Chapter {0}', 2]);
 };
 
 const askForPapers = async () => {

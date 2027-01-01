@@ -26,7 +26,7 @@ export const NOP = 'pointer-events="none"';
 
 export const mouth = (d, y, c = '#5a2020', w = 3) =>
   L(d, c, w, 'class="ml"') +
-  `<g class="mo">${E(1.5, y, 7, 6, '#5a1620')}${E(1.5, y + 3, 4, 2.5, '#d9606a')}</g>`;
+  `<g class="mo">${E(1.5, y, 7, 6, '#591236')}${E(1.5, y + 3, 4, 2.5, '#d95f6d')}</g>`;
 
 export const door = (id, x, c, c2) =>
   hotspot(

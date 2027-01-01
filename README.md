@@ -1,6 +1,6 @@
 # Rolling Blackout
 
-A short comic point-and-click adventure in the spirit of Monkey Island and Broken Sword. You wake up with a hangover and want one joint, and you own absolutely none of it. Six chapters and twenty rooms later, you are robbing a police station for two aliens.
+A short comic point-and-click adventure in the spirit of Monkey Island, Broken Sword and Leisure Suit Larry. You wake up with a hangover and want one joint, and you own absolutely none of it. Six chapters and twenty rooms later, you are robbing a police station for two aliens.
 
 In English, Spanish, French, Brazilian Portuguese and German.
 
@@ -12,10 +12,9 @@ Humour for adults: drugs, a condom and a closed door. Nothing explicit.
 
 | | |
 | --- | --- |
-| **1. Smoke in the Morning.** Weed, papers, a filter and fire. You have none of them.<br>![Chapter 1](docs/screenshots/chapter-1.png) | **2. Rebooting the System.** You need a kebab. You have a lentil and a karaoke token.<br>![Chapter 2](docs/screenshots/chapter-2.png) |
+| **1. Smoking Big Doinks.** Weed, papers, a filter and fire. You have none of them.<br>![Chapter 1](docs/screenshots/chapter-1.png) | **2. Slimy, Yet Satisfying.** You need a kebab. You have a lentil and a karaoke token.<br>![Chapter 2](docs/screenshots/chapter-2.png) |
 | **3. Reliving the Past.** Walk the dog, find a mint, and ring the right buzzer.<br>![Chapter 3](docs/screenshots/chapter-3.png) | **4. Get a Life.** You are late, and you have no idea where you work.<br>![Chapter 4](docs/screenshots/chapter-4.png) |
 | **5. Lights Out.** The whole city is dark, and everyone you like is stuck somewhere in it.<br>![Chapter 5](docs/screenshots/chapter-5.png) | **6. Take Me to Your Dealer.** Two aliens want the strongest weed on Earth, and you know a guy.<br>![Chapter 6](docs/screenshots/chapter-6.png) |
-| **On a phone** you swipe the room sideways.<br><img src="docs/screenshots/phone.png" alt="The game on a phone" height="330"> | |
 
 ## Play
 
@@ -35,15 +34,29 @@ Then open <http://localhost:8437>. To put it online, any static host works, incl
 | Hurry | Click a door twice |
 | Skip a line | Click, or press Enter, Space or Escape |
 | Get a hint | Press **Think** |
+| Annoy everyone | Press **Sing** or **Smoke** |
+| Mute the sound, or go to the main menu | Open the menu in the top right corner |
+
+### On a phone
+
+The game also runs in a phone's browser, with nothing to install. Held upright, the phone shows part of the room: swipe sideways to see the rest. Turned on its side, it shows the whole room. Tap something to use it, or press **Look** and then tap it to examine it.
+
+To play on your phone while the game runs on your computer, connect both to the same Wi-Fi and open `http://<your computer's IP address>:8437` on the phone. Progress stays on each device.
+
+<img src="docs/screenshots/phone.png" alt="The kebab shop on a phone held upright" height="480">
+
+### Saves and debug mode
 
 Progress is saved in the browser. A chapter can be picked in the menu once you have reached it; if that would lose your progress, the button asks first. The game starts in the browser's language, and the menu has the others.
+
+To open every chapter at once, run `npm run debug` instead and go to <http://localhost:8437/?debug>. `?debug` works on any copy of the game, and the saved game is the same one.
 
 ## How the code is organised
 
 ```
 index.html          the page
 css/style.css       layout, and the animations of the characters
-css/fonts/          the two fonts, and their licence
+css/fonts/          the three fonts, and their licence
 js/main.js          starts the game and connects the mouse, keyboard and buttons
 js/menu.js          the main menu, and how each chapter opens
 js/engine/          saved game, speech, walking, pockets, sound, drawing the screen
@@ -57,7 +70,7 @@ tests/              see below
 Three things to know before changing something:
 
 - **The story is a set of flags.** `S.f` in `js/engine/state.js` records everything that has happened, such as `S.f.tie`. Drawings, lines and puzzles all read it, so setting a flag and calling `draw()` updates the screen. Call `stand()` too if the player looks different.
-- **There are no image or sound files.** Drawings are SVG written with five short helpers (`R`, `P`, `L`, `E`, `T`, in `js/art/shapes.js`), and sound is synthesised in `js/engine/audio.js`.
+- **There are no image or sound files.** Drawings are SVG written with five short helpers (`R`, `P`, `L`, `E`, `T`, in `js/art/shapes.js`), `js/engine/pixels.js` gives the rooms their old-school pixels (the letters on signs stay smooth), and sound is synthesised in `js/engine/audio.js`.
 - **Chapters 4, 5 and 6 change old things.** `things4`, `things5` and `things6`, in those chapters' files, replace what a thing from `js/rooms/` says or does.
 
 A thing in a room looks like this:

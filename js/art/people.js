@@ -1,7 +1,7 @@
 // The cast.
 import { kebab } from './scenery.js';
 import { E, L, P, R, mouth } from './shapes.js';
-import { S, in4, in5, in6 } from '../engine/state.js';
+import { S, in4 } from '../engine/state.js';
 
 // who: the name used by say(), which moves the mouth, head and arms. Parts: aa and ab arms, b body, hd head, ey eyes, hold what the hand carries.
 const person = o => `<g class="p ${o.cls || ''}" data-who="${o.who}" style="--d:-${
@@ -49,13 +49,13 @@ ${
       }</g>` + L('M-14-211q5 3 10 0M8-211q5 3 10 0', '#7a3b4a88', 2.5)
 }
 ${L('M2-215q7 7 0 9', '#0005', 2.5)}${
-  S.f.end || S.f.finale || o.awake ? mouth('M-8-202q9 9 19 0', -198) : mouth('M-6-199q7-4 15 0', -198)
+  o.awake || (o.who === 'me' ? S.f.end === 1 : S.f.end || S.f.finale) ? mouth('M-8-202q9 9 19 0', -198) : mouth('M-6-199q7-4 15 0', -198)
 }${o.face || ''}</g>${o.over || ''}</g></g>`;
 
 export const hero = (view = person) =>
   view({
     who: 'me',
-    awake: in4() || in5() || in6(), // smiling, eyes open, from the morning after on
+    awake: in4(), // smiling, eyes open, in chapter 4; the smile is also there at the end of chapter 1
     skin: '#e9b28a',
     legs: '#7ea0c4',
     feet: S.f.shoes ? '#7a4524' : '#e9d9a8',
@@ -156,7 +156,7 @@ ${
         (o.awake ? '' : P('M9-226h12v6h-12z', o.skin) + L('M10-220h10', '#0008', 2))
       }</g>` + (o.awake ? L('M10-231q6-4 11 0', '#0008', 3) : L('M11-210q5 3 8 0', '#7a3b4a88', 2.5))
 }
-${L(S.f.end || S.f.finale || o.awake ? 'M8-201q5 6 12 2' : 'M9-198q5-5 11-2', '#5a2020', 3)}</g>
+${L(o.awake ? 'M8-201q5 6 12 2' : 'M9-198q5-5 11-2', '#5a2020', 3)}</g>
 ${arm('near', c => c, o.hold ? `<g transform="translate(-42 0)">${o.hold}</g>` : '')}</g></g>`;
 };
 

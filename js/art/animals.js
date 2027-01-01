@@ -20,7 +20,8 @@ export const cat = (x, y, k = 1) =>
     '#ffd9ae'
   )}</g></g>`;
 
-export const dog = (x, y, trot) =>
+// worn: drawn on the sitting dog, and moves with him
+export const dog = (x, y, trot, worn = '') =>
   `<g transform="translate(${x} ${y})">${E(
     0,
     2,
@@ -57,7 +58,7 @@ export const dog = (x, y, trot) =>
     3,
     '#222'
   )}${L('M-34-54q6 5 12 1', '#5a3a2a', 2)}${
-    trot ? '</g>' : E(-20, -1, 9, 5, '#fff6e2') + E(14, -1, 9, 5, '#fff6e2')
+    trot ? '</g>' : E(-20, -1, 9, 5, '#fff6e2') + E(14, -1, 9, 5, '#fff6e2') + worn
   }</g></g>`;
 
 export const pigeon = (x, y) =>

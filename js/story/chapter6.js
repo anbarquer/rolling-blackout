@@ -1,6 +1,6 @@
 // Chapter 6, Take Me to Your Dealer.
 import { fx } from '../engine/audio.js';
-import { card } from '../engine/card.js';
+import { card, gameOver } from '../engine/card.js';
 import { chat, choose, me, talk } from '../engine/dialogue.js';
 import { drop, has, take } from '../engine/inventory.js';
 import { draw, go, stand } from '../engine/stage.js';
@@ -180,7 +180,7 @@ const finish = async () => {
   );
   S.f.end = 6;
   save(true);
-  theEnd();
+  await gameOver(theEnd, 'This time, for real.');
 };
 
 export const askBrandt = () =>
@@ -339,7 +339,7 @@ const home = {
 
 export const things6 = {
   ...Object.fromEntries(
-    'disco toBed fuse karaoke sofa toBalcony toKitchen table pizza packet'.split(' ').map(id => [id, home])
+    'disco toBed fuse karaoke sofa cushion toBalcony toKitchen table pizza packet'.split(' ').map(id => [id, home])
   ),
   dani: {
     n: 'Dani',

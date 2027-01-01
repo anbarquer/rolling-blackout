@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "python3 -m http.server 8437",
+    "debug": "echo 'Every chapter is open at http://localhost:8437/?debug' && npm start",
     "test": "node tests/walk.js && node tests/saves.js && node tests/music.js && node tests/dead-ends.js && node tests/languages.js"
   }
 }

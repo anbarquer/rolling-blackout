@@ -4,11 +4,12 @@ import './fake-browser.js';
 
 let path, menuAt, won;
 class Ask {}
-// These five are replaced while the files load: lines and waits take no time, and choices are made by this test.
+// These six are replaced while the files load: lines and waits take no time, and choices are made by this test.
 globalThis.REPLACED = {
   say: async () => {},
   wait: async () => true,
   fx: () => {},
+  curtain: async next => next(),
   card: () => {
     won = true;
   },
@@ -23,7 +24,7 @@ registerHooks({
   load(url, context, next) {
     const result = next(url, context);
     if (!url.includes('/js/')) return result;
-    const source = String(result.source).replace(/^export const (say|wait|fx|card|choose) =/gm, (_, name) => {
+    const source = String(result.source).replace(/^export const (say|wait|fx|card|curtain|choose) =/gm, (_, name) => {
       replaced.add(name);
       return `export const ${name} = REPLACED.${name}; const original_${name} =`;
     });
@@ -34,7 +35,7 @@ await import('../js/main.js');
 const { S, STARTS, load } = await import('../js/engine/state.js');
 const { spot, world } = await import('../js/engine/world.js');
 const { combos } = await import('../js/story/combos.js');
-if (replaced.size !== 5) throw Error('only found ' + [...replaced]);
+if (replaced.size !== 6) throw Error('only found ' + [...replaced]);
 
 const clone = s => JSON.parse(JSON.stringify(s));
 const get = () => clone(S);

@@ -7,6 +7,7 @@ import { $, S, save, ui } from './state.js';
 import { leg, walk } from './walk.js';
 import { nameOf, spot } from './world.js';
 import { combos, nope } from '../story/combos.js';
+import { greet } from '../story/meet.js';
 
 let bound = null; // the exit you are walking to; clicking it again goes straight there
 
@@ -39,7 +40,10 @@ export const act = async (id, look) => {
   bound = /^to/.test(id) ? id : null;
   if (!(await walk(typeof h.x === 'function' ? h.x() : h.x, tok, rush))) return;
   ui.sel = null;
-  await run(() => (!item ? h.use() : h.on?.[item] ? h.on[item]() : /^to/.test(id) ? h.use() : nope()));
+  await run(async () => {
+    if (!item) await greet(id);
+    return !item ? h.use() : h.on?.[item] ? h.on[item]() : /^to/.test(id) ? h.use() : nope();
+  });
 };
 
 export const pick = (i, look) => {

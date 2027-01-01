@@ -9,11 +9,18 @@
   font-display: swap;
   src: url(fonts/shrikhand.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Jersey 25';
+  font-display: swap;
+  src: url(fonts/jersey-25.woff2) format('woff2');
+}
 :root {
-  --night: #2c1119;
-  --brick: #a93622;
-  --cream: #f8e6c0;
-  --gold: #ffc94d;
+  --night: #17122b;
+  --panel: #2d2354;
+  --raised: #43357a;
+  --hover: #54449a;
+  --cream: #fff3dc;
+  --lime: #c9f05a;
 }
 * {
   box-sizing: border-box;
@@ -35,8 +42,8 @@ body {
 main {
   width: min(100%, 1180px, calc((100dvh - 190px) * 2));
   min-width: min(100%, 560px);
-  background: var(--brick);
-  box-shadow: 0 0 0 6px var(--cream), 0 0 0 14px var(--brick);
+  background: var(--panel);
+  box-shadow: 0 0 0 6px var(--cream), 0 0 0 14px var(--panel);
   position: relative;
 }
 #stage {
@@ -53,7 +60,23 @@ main {
   aspect-ratio: 2/1;
   overflow: hidden;
 }
+#pixels {
+  position: absolute;
+}
+/* dithered shade at the top and bottom of the room */
+#inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-conic-gradient(var(--night) 0 25%, #0000 0 50%) 0 0 /
+    calc(var(--pixel, 2px) * 2) calc(var(--pixel, 2px) * 2);
+  opacity: 0.11;
+  mask: linear-gradient(#000, #0000 35%, #0000 70%, #000);
+}
 #scene {
+  filter: url(#pixelate);
   display: block;
   width: 100%;
   height: 100%;
@@ -63,13 +86,14 @@ main {
 }
 #say {
   position: absolute;
+  z-index: 2;
   transform: translateX(-50%);
   width: max-content;
   max-width: min(320px, 92vw);
   padding: 7px 14px;
   border-radius: 14px;
-  background: #1b0a10f5;
-  font-weight: 700;
+  background: #17122bf5;
+  font: 400 23px/1.1 'Jersey 25', sans-serif;
   text-align: center;
   pointer-events: none;
   text-wrap: balance;
@@ -99,8 +123,8 @@ body[data-busy='1'] [data-h] {
 #line {
   min-height: 28px;
   text-align: center;
-  font-weight: 700;
-  color: var(--gold);
+  font: 400 22px/1.2 'Jersey 25', sans-serif;
+  color: var(--lime);
 }
 #row {
   display: flex;
@@ -137,7 +161,7 @@ button:focus-visible {
   outline-offset: 2px;
 }
 button[aria-pressed='true'] {
-  background: var(--gold);
+  background: var(--lime);
   box-shadow: 0 0 0 3px var(--night);
 }
 #inv button {
@@ -156,18 +180,65 @@ button[aria-pressed='true'] {
   flex-wrap: wrap;
   justify-content: end;
 }
+#more {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 10px;
+  text-align: right;
+}
+.menu #more {
+  display: none;
+}
+#more summary {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #17122bd9;
+  cursor: pointer;
+  list-style: none;
+}
+#more summary::-webkit-details-marker {
+  display: none;
+}
+#more summary:hover,
+#more[open] summary {
+  background: var(--raised);
+}
+#more summary:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+#more svg {
+  display: block;
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+#more div {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #17122bf5;
+}
 #opts {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
 }
 #opts button {
+  font: 400 21px/1.1 'Jersey 25', sans-serif;
   text-align: left;
-  background: #7d2316;
+  background: var(--raised);
   color: var(--cream);
 }
 #opts button:hover {
-  background: #5f180e;
+  background: var(--hover);
 }
 #swipe {
   display: none;
@@ -175,8 +246,48 @@ button[aria-pressed='true'] {
 [hidden] {
   display: none !important;
 }
+#over {
+  position: fixed;
+  inset: 0;
+  z-index: 4; /* over everything, the corner menu too */
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background: var(--night);
+  opacity: 0;
+  visibility: hidden;
+  transition: 1.5s;
+}
+#over.on {
+  opacity: 1;
+  visibility: visible;
+}
+/* the words come after the dark and leave before it, so they never lie over the next title */
+#over > * {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#over.on > * {
+  opacity: 1;
+  transition: opacity 0.7s 0.7s;
+}
+#over strong {
+  font: 400 clamp(56px, 12vw, 120px) / 0.9 'Jersey 25', sans-serif;
+  color: var(--lime);
+}
+#over span {
+  font-size: 22px;
+  white-space: pre-line;
+}
+#over button {
+  justify-self: center;
+  margin-top: 12px;
+}
 .card {
   position: relative;
+  z-index: 2; /* its title lies over the shaded room */
   display: grid;
   grid-template-columns: 1fr minmax(0, 440px);
   gap: 8px 32px;
@@ -191,21 +302,21 @@ button[aria-pressed='true'] {
   bottom: calc(100% - 1px);
   margin: 0;
   padding: 90px 24px 6px;
-  font: 400 clamp(36px, 7vw, 76px) / 1 Shrikhand, Georgia, serif;
-  background: linear-gradient(0deg, var(--night), #2c111900);
+  font: 400 clamp(44px, 9vw, 100px) / 0.9 'Jersey 25', sans-serif;
+  background: linear-gradient(0deg, var(--night), #17122b00);
   pointer-events: none;
 }
 .card h2 {
   margin: 0 0 6px;
   font-size: 17px;
-  color: var(--gold);
+  color: var(--lime);
 }
 .card p {
   margin: 0 0 10px;
   max-width: 52ch;
 }
 #go {
-  background: var(--gold);
+  background: var(--lime);
 }
 #chapters {
   display: grid;
@@ -214,18 +325,18 @@ button[aria-pressed='true'] {
 }
 #chapters button {
   text-align: left;
-  background: var(--brick);
+  background: var(--panel);
   color: var(--cream);
 }
 #chapters button:hover {
-  background: #7d2316;
+  background: var(--raised);
 }
 #chapters button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
   background: none;
-  box-shadow: inset 0 0 0 2px var(--brick);
+  box-shadow: inset 0 0 0 2px var(--hover);
   color: #ffffffa6;
   cursor: default;
 }
@@ -233,7 +344,7 @@ button[aria-pressed='true'] {
   content: '🔒' / '';
 }
 #chapters [aria-current='true'] {
-  box-shadow: inset 0 0 0 3px var(--gold);
+  box-shadow: inset 0 0 0 3px var(--lime);
 }
 #languages {
   display: flex;
@@ -251,8 +362,8 @@ button[aria-pressed='true'] {
   text-decoration: underline;
 }
 #languages [aria-pressed='true'] {
-  color: var(--gold);
-  box-shadow: inset 0 -3px 0 var(--gold);
+  color: var(--lime);
+  box-shadow: inset 0 -3px 0 var(--lime);
 }
 .menu #panel {
   display: none;
@@ -581,6 +692,9 @@ main.menu {
 /* the flying saucer, and its light */
 .ufo {
   transform-origin: 390px 66px;
+  animation: hover 2s infinite alternate ease-in-out;
+}
+.ufo.coming {
   animation: arrive 1.2s ease-out, hover 2s 1.2s infinite alternate ease-in-out;
 }
 .ufo.away {
@@ -626,7 +740,7 @@ main.menu {
     box-shadow: none;
   }
   body {
-    background: var(--brick);
+    background: var(--panel);
   }
   #row {
     flex-direction: column;

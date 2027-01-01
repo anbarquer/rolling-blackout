@@ -1,6 +1,6 @@
 // Chapter 3, Reliving the Past.
 import { fx } from '../engine/audio.js';
-import { card } from '../engine/card.js';
+import { card, curtain } from '../engine/card.js';
 import { chat, choose, me, talk } from '../engine/dialogue.js';
 import { drop, take } from '../engine/inventory.js';
 import { draw, stand } from '../engine/stage.js';
@@ -92,7 +92,7 @@ export const readPhone = async () => {
     'ingrid',
     "'I heard you singing from the street. It was terrible. I've missed terrible.'",
     'ingrid',
-    "'I want to see you tonight. All night, if you feel the same. Number 12, round the corner.'",
+    "'I want to see you tonight. All night, if you feel the same. 12 Legume Street, round the corner.'",
     'ingrid',
     "'Bring a condom, and don't bring kebab breath. My buzzer is the one you'd recognise.'",
     'me',
@@ -276,17 +276,19 @@ export const askIngrid = async () => {
     'LATE! LATE! LATE!'
   );
   const n = S.n;
-  load(chapter4(n));
-  stand();
-  draw();
-  card(
-    'Get a Life',
-    [
-      'It is twenty to ten on Tuesday. {0} actions so far, and you started work forty minutes ago. If only you could remember where.',
-      n,
-    ],
-    'Run'
-  );
+  await curtain(() => {
+    load(chapter4(n));
+    stand();
+    draw();
+    card(
+      'Get a Life',
+      [
+        'It is twenty to ten on Tuesday. {0} actions so far, and you started work forty minutes ago. If only you could remember where.',
+        n,
+      ],
+      'Run'
+    );
+  }, ['Chapter {0}', 4]);
 };
 
 export const bringBack = async () => {
