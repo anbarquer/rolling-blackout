@@ -2,6 +2,7 @@
   "name": "rolling-blackout",
   "version": "1.0.0",
   "description": "A short comic point-and-click adventure about a hangover, a kebab and a blackout",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {

@@ -114,3 +114,7 @@ This needs Node 22.15 or later and takes about 20 seconds. It checks five things
 ```js
 (await import('/tests/playthrough.js')).default()
 ```
+
+## License
+
+The game is under the [MIT License](LICENSE). The fonts in `css/fonts/` are by other people and keep their own licence, the [SIL Open Font License](css/fonts/OFL.txt).
