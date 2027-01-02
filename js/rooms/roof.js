@@ -5,7 +5,7 @@ import { ball, beam, scatter, stars, ufo } from '../art/scenery.js';
 import { E, L, NOP, P, R, T, hotspot, placeAt } from '../art/shapes.js';
 import { fx } from '../engine/audio.js';
 import { me, talk } from '../engine/dialogue.js';
-import { drop } from '../engine/inventory.js';
+import { drop, take } from '../engine/inventory.js';
 import { draw, go } from '../engine/stage.js';
 import { S, in6 } from '../engine/state.js';
 import { together } from '../story/chapter5.js';
@@ -86,17 +86,19 @@ export const art = {
       S.f.winch ? L('M184 338l30-26h16', '#d9a05a', 7) : ''
     ) +
     hotspot(
-      'novak',
+      'onofre',
       L('M246 300L352 396M262 396L330 322M352 396l20-20', '#c98a5a', 7),
       P('M244 300l96 78 34-4-6 16-36 4-96-78z', '#d9402f'),
-      P('M252 296q12-16 26-4l46 44-16 24-52-42z', '#8a7a5a'),
-      P('M308 350l16-18 56 34 2 22-16-2z', '#454153'),
-      P('M374 364l18-8 4 26-14 6z', '#231f2f'),
+      P('M252 296q12-16 26-4l46 44-16 24-52-42z', '#7a5aa0'),
+      P('M308 350l16-18 56 34 2 22-16-2z', '#a9c4de'),
+      P('M374 364l18-8 4 26-14 6z', '#b5533f'),
+      L('M306 340l-4 14', '#ffc94d', 3) + E(301, 357, 4, 5, '#ffc94d'), // the keys to everything
       S.f.crank
         ? P('M226 284q4-18 24-14l20 14-12 24-26-8z', '#3fa7a0')
         : L('M226 302h22v-16h20', '#d9a05a', 8),
       E(250, 272, 22, 24, '#d99f78'),
-      P('M230 262q0-24 24-20q20 6 16 18q-20-8-32 6z', '#2a211c'),
+      P('M229 270q-4-22 10-24q-6 8-4 24zM270 264q2-10-6-16q12 2 11 20z', '#d8d2cc'),
+      P('M240 284q6-7 12-2q7-4 11 3q-6 4-11 1q-6 4-12-2z', '#d8d2cc'),
       L('M242 274q5 4 9 0M256 276q5 4 9 0', '#5b2539', 2.5),
       `<g class="zz">${T(222, 236, 22, '#fff', 'z')}${T(206, 212, 30, '#fff', 'Z')}</g>`
     ) +
@@ -183,6 +185,34 @@ export const things = {
           "You've been winding me up for years."
         );
         await together();
+      },
+    },
+  },
+
+  onofre: {
+    n: 'Onofre, the landlord',
+    x: 400,
+    look: "Onofre, our landlord, asleep in a deckchair. He calls it 'maintenance'.",
+    use: () =>
+      me(
+        S.f.crank
+          ? "He's smiling. I've only ever seen him do that on rent day."
+          : "His pillow is the handle for the lift. If I just pull it out, he'll wake up and put the rent up."
+      ),
+    on: {
+      cushion: async () => {
+        drop('cushion');
+        S.f.crank = true;
+        take('crank');
+        draw();
+        await talk(
+          'me',
+          'Slowly... slowly... and swap.',
+          'onofre',
+          'Zzz. Five stars. Zzz.',
+          'me',
+          'Second time this week. I should put it on my CV.'
+        );
       },
     },
   },

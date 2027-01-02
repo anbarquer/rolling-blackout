@@ -1,4 +1,5 @@
 // The saved game, the chapter starts, and small questions about where the story is.
+import { after } from './pause.js';
 
 export const $ = i => document.getElementById(i);
 export const KEY = 'rolling-blackout';
@@ -148,7 +149,7 @@ export const in5 = () => S.f.dark; // chapter 5: the blackout, Tuesday night
 export const in6 = () => S.f.alien; // chapter 6: the aliens, later that night
 export const isNight = () => since2() && !in4(); // night outside
 
-export const wait = ms => new Promise(r => setTimeout(r, ms));
+export const wait = ms => new Promise(r => after(r, ms));
 export const leashed = () => S.f.dog && S.room !== 'park'; // in the park Manager is off the lead
 
 export const save = done => {

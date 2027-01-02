@@ -156,13 +156,13 @@ export const things = {
         draw();
         await talk(
           'novak',
-          'For me? Warm... sweet... boring... It is perfect.',
+          'For me? Glug. Glug. ...Oh. I can see colours again.',
           'novak',
-          'You were here at nine. I saw you. With my own... closed... eyes.',
+          'You were here at nine. I saw you. I see EVERYTHING.',
           'me',
           'Novak, you are a hero.',
           'novak',
-          'Zzz.'
+          "I'm going to file things. I'm going to file ALL the... Zzz."
         );
       },
       badge: () => talk('novak', "Don't show me. Show the machine."),

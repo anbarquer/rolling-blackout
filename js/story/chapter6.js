@@ -151,7 +151,7 @@ export const payday = async () => {
   await wait(1700);
   await me(
     "And he's gone. No rent, no police, two suns. He's finally a free man.",
-    'Novak slept through the whole thing. Of course he did.',
+    "Onofre slept through the whole thing. Just as well. He'd have charged them for parking.",
     'Right. Home.'
   );
   S.f.ufo = '';

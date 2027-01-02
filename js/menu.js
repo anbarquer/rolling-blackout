@@ -176,8 +176,8 @@ export const begin = state => {
     run(() =>
       me(
         'Ow. Ow. Ow. Who put a drum kit in my skull?',
-        'I need an ibuprofen, and some water to wash it down.',
-        'I need a joint. For that I need weed, papers, a filter and fire.',
+        'I need an ibuprofen.',
+        'And a joint. For that I need weed, papers, a filter and fire.',
         'I have... let me check... none of those.'
       )
     );

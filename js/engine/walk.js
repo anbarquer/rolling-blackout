@@ -2,6 +2,7 @@
 import { gait } from '../art/gait.js';
 import { side } from '../art/people.js';
 import { hushSteps, steps } from './audio.js';
+import { clock } from './pause.js';
 import { pan, stand } from './stage.js';
 import { $, S, calm, ui, wait } from './state.js';
 
@@ -21,7 +22,7 @@ export const walk = async (to, tok, rush) => {
   let at = 0.3,
     was = 0; // .3: feet together, where every walk starts and ends
   if (leg) {
-    const k = Math.min(1, (performance.now() - leg.t0) / leg.ms);
+    const k = Math.min(1, (clock() - leg.t0) / leg.ms);
     S.x = leg.from + (leg.to - leg.from) * k;
     at = (leg.at + leg.turns * k) % 1;
     was = ui.face;
@@ -40,7 +41,7 @@ export const walk = async (to, tok, rush) => {
     if (was !== ui.face) twist();
     gait(far / turns, ms / turns, at);
     m.getBoundingClientRect();
-    leg = { from: S.x, to, t0: performance.now(), ms, at, turns };
+    leg = { from: S.x, to, t0: clock(), ms, at, turns };
     m.style.transitionDuration = ms + 'ms';
     m.style.transform = `translate(${to}px,446px)`;
     m.classList.add('walk');

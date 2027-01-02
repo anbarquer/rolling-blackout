@@ -79,7 +79,7 @@ export const draw = () => {
   put('back', DEFS + r.back());
   put('front', r.front ? r.front() : '');
   $('scene').classList.toggle('hung', !S.f.water);
-  $('scene').classList.toggle('party', !!S.f.finale);
+  $('scene').classList.toggle('party', !!S.f.finale && !S.f.still);
   if (ui.sel && !has(ui.sel)) ui.sel = null;
   $('inv').innerHTML =
     S.inv

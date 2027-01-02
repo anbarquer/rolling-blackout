@@ -265,10 +265,11 @@ export const ITEMS = {
       L('M-8 4h16M-8 10h16', '#8d4f2c', 2),
     "'Arrived 8:58.' The clock said so, and clocks don't lie. People with umbrellas do.",
   ],
+  // called milk because it used to be, and saved games still say so
   milk: [
-    'warm milk with honey',
-    mugWith('#fff6e2') + L('M-8-18q-3-4 0-7M3-18q-3-4 0-7', '#ffc94d', 2),
-    "Warm milk with honey. I'm getting sleepy just holding it.",
+    'hot chocolate with eight sugars',
+    mugWith('#6b3a22') + L('M-8-18q-3-4 0-7M3-18q-3-4 0-7', '#ffc94d', 2),
+    "Hot chocolate with eight sugars. It isn't a drink, it's a decision.",
   ],
   pencil: [
     'a pencil',

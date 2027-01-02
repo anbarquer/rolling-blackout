@@ -1,6 +1,7 @@
 // Speech bubbles and choices.
 import { hushVoice, speak } from './audio.js';
 import { tr } from './language.js';
+import { after, cancel } from './pause.js';
 import { pan } from './stage.js';
 import { $, S, calm, in5, in6, leashed, ui } from './state.js';
 
@@ -17,6 +18,7 @@ const WHO = {
   parrot: ['#ff9a8a', 716, 170],
   pigeon: ['#dfe9ef', 470, 226],
   novak: ['#ffe08a', 450, 160],
+  onofre: ['#d8c4ff', 250, 236],
   rao: ['#ffc6d6', 680, 136],
   tannoy: ['#bfe0ff', 560, 90],
   zib: ['#b8ff8a', 330, 150],
@@ -35,7 +37,7 @@ const PLACES5 = {
     yusuf: [765, 136],
     dani: [862, 160],
     parrot: [880, 240],
-    novak: [250, 236],
+    onofre: [250, 236],
     cat: [480, 410],
     dog: [600, 370],
     pigeon: [700, 300],
@@ -104,11 +106,11 @@ export const say = (who, text) =>
     const bodies = /^Zzz/.test(text) ? [] : [...document.querySelectorAll(`#scene [data-who="${who}"]`)];
     const still = () => bodies.forEach(b => b.classList.remove('talk', mood));
     bodies.forEach(b => b.classList.add('talk', mood));
-    const t = setTimeout(() => ui.skip && ui.skip(), 1500 + shown.length * 60),
-      quiet = setTimeout(still, 400 + shown.length * 38); // the mouth stops when the voice does
+    const t = after(() => ui.skip && ui.skip(), 1500 + shown.length * 60),
+      quiet = after(still, 400 + shown.length * 38); // the mouth stops when the voice does
     ui.skip = () => {
-      clearTimeout(t);
-      clearTimeout(quiet);
+      cancel(t);
+      cancel(quiet);
       still();
       ui.skip = null;
       hushVoice();

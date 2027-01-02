@@ -1,4 +1,5 @@
 // Music, voices and effects. Everything is synthesised: there are no audio files.
+import { paused } from './pause.js';
 import { $, KEY, S } from './state.js';
 
 const MUTE = KEY + '-mute';
@@ -24,6 +25,8 @@ export const toggleMute = () => {
   else wake();
 };
 
+export const freeze = () => ac?.suspend(); // wake() goes on from the same note
+
 const hz = m => 440 * 2 ** ((m - 69) / 12); // notes are MIDI numbers
 const live = () => ac && !muted && !document.hidden;
 const gain = (v, to) => {
@@ -35,7 +38,7 @@ const gain = (v, to) => {
 
 export const wake = () => {
   // browsers only allow sound after a click, so this runs on every click
-  if (muted || !window.AudioContext) return;
+  if (muted || paused || !window.AudioContext) return;
   if (!ac) {
     ac = new AudioContext();
     const end = ac.createDynamicsCompressor();
@@ -246,6 +249,7 @@ const VOICE = {
   jensen: ['square', 50, 0.2, 800],
   parrot: ['sawtooth', 80, 0.14],
   novak: ['sawtooth', 48, 0.2, 600],
+  onofre: ['sawtooth', 42, 0.22, 500],
   rao: ['triangle', 59, 0.2],
   tannoy: ['square', 55, 0.14],
   zib: ['square', 74, 0.12, 1400],
@@ -679,5 +683,5 @@ const band = () => {
 };
 
 document.addEventListener('visibilitychange', () => {
-  if (ac && !muted) document.hidden ? ac.suspend() : ac.resume();
+  if (ac && !muted && !paused) document.hidden ? ac.suspend() : ac.resume();
 });

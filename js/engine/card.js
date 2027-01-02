@@ -30,7 +30,6 @@ export const card = (title, text, go, picker) => {
     $(b).disabled = i > reached;
   });
   $('picker').hidden = !picker;
-  $('ch').hidden = $('swipe').hidden = !picker || !!S.f.end;
   $('game').classList.add('menu');
   $('stage').inert = true;
   $('card').hidden = false;

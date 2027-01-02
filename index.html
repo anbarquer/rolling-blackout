@@ -29,10 +29,30 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         </summary>
         <div>
+          <button data-t id="help">Help</button>
+          <button data-t id="pause">Pause</button>
           <button id="mute">Mute</button>
           <button data-t id="again">Main menu</button>
         </div>
       </details>
+      <dialog id="helping" class="held" aria-labelledby="ht">
+        <div>
+          <h2 data-t id="ht">Help</h2>
+          <p data-t>
+            Click to use things, right-click or Look to examine them. Click an item in your pockets, then
+            click what to use it on. Click a door twice to hurry.
+          </p>
+          <p data-t class="swipe">On a phone, swipe the room sideways to see the rest of it.</p>
+          <button data-t id="accept">OK</button>
+        </div>
+      </dialog>
+      <dialog id="paused" class="held" aria-labelledby="pt">
+        <strong data-t id="pt">Paused</strong>
+        <button data-t id="resume">Continue</button>
+      </dialog>
+      <button data-t id="muted" aria-label="Unmute">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" /></svg>
+      </button>
       <div id="over" role="status"><strong></strong><span></span><button data-t>Continue</button></div>
       <div id="panel">
         <div id="line"></div>
@@ -54,11 +74,6 @@
             You wake up. It's late. Your head is a construction site. You want one joint, and you own
             absolutely none of it.
           </p>
-          <p data-t id="ch">
-            Click to use things, right-click or Look to examine them. Click an item in your pockets, then
-            click what to use it on. Click a door twice to hurry.
-          </p>
-          <p data-t id="swipe">On a phone, swipe the room sideways to see the rest of it.</p>
           <button id="go">Get out of bed</button>
         </div>
         <div id="picker">

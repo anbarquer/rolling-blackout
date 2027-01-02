@@ -48,13 +48,15 @@ export const art = {
       E(300, 112, 4, 4, '#db3948')
     ) +
     R(384, 124, 142, 8, '#93464e') +
-    [7, 8, 9]
-      .map(
-        (n, i) =>
-          R(394 + i * 44, 82, 34, 42, '#dff5f5', 'rx="5"') +
-          R(397 + i * 44, 94, 28, 27, '#4f8f4a', 'rx="4"') +
-          R(396 + i * 44, 76, 30, 8, '#6d6683', 'rx="2"') +
+    [6, 7, 8]
+      .map((n, i) =>
+        hotspot(
+          'batch' + n,
+          R(394 + i * 44, 82, 34, 42, '#dff5f5', 'rx="5"'),
+          R(397 + i * 44, 94, 28, 27, '#4f8f4a', 'rx="4"'),
+          R(396 + i * 44, 76, 30, 8, '#6d6683', 'rx="2"'),
           T(411 + i * 44, 114, 15, '#fff', n)
+        )
       )
       .join('') +
     hotspot(
@@ -86,8 +88,7 @@ export const art = {
     ) +
     door('toRao', 834, '#5a2841', '#3d1a2c') +
     R(850, 124, 68, 40, '#ffc94d', `rx="3" ${NOP}`) +
-    T(884, 142, 13, '#3d1a2c', 'Dir. Rao', NOP) +
-    T(884, 157, 10, '#3d1a2c', '(whisper)', NOP) +
+    T(884, 149, 13, '#3d1a2c', 'Dir. Rao', NOP) +
     hotspot(
       'novak',
       `<g transform="translate(450 412)">${novak()}</g>`,
@@ -163,6 +164,27 @@ export const things = {
     },
   },
 
+  batch6: {
+    n: 'the batch six jar',
+    x: 340,
+    look: "'Batch six. Effects: giggles, hunger, nap.' Some kind of herbal tea, I suppose.",
+    use: () => me("Sniff. It smells like my bathrobe. Now I'm homesick."),
+  },
+
+  batch7: {
+    n: 'the batch seven jar',
+    x: 340,
+    look: "'Batch seven. Effects: I forgot to write them down.' Funny. That looks like my handwriting.",
+    use: () => me("I gave it a little shake. Somebody behind the curtains went 'mmm'."),
+  },
+
+  batch8: {
+    n: 'the batch eight jar',
+    x: 560,
+    look: "'Batch eight. Do not open indoors. Do not open outdoors.' Fine. It stays shut.",
+    use: () => me("I touched the lid and the snoring stopped. All of it. I'm letting go now."),
+  },
+
   umbrella: {
     n: 'the umbrella stand',
     x: 290,
@@ -189,19 +211,19 @@ export const things = {
   coffee3: {
     n: 'the drinks machine',
     x: 750,
-    look: 'Espresso, decaf, or warm milk with honey. The espresso button is covered in dust.',
+    look: 'Espresso, decaf, or hot chocolate with eight sugars. The espresso button is covered in dust. The chocolate one is worn away.',
     use: async () => {
-      const k = await choose(['Espresso', 'Decaf', 'Warm milk with honey'], 'Which drink?');
+      const k = await choose(['Espresso', 'Decaf', 'Hot chocolate, eight sugars'], 'Which drink?');
       if (k === 0) return me("'Out of order since we opened.' What kind of office has no coffee?");
       if (k === 1) {
         fx('pour');
         return me('Slurp. It tastes like water that once met a coffee bean at a party.');
       }
-      if (S.f.novak || has('milk')) return me('One is plenty. I can hardly keep my eyes open as it is.');
+      if (S.f.novak || has('milk')) return me('One is plenty. My teeth hurt just from looking at it.');
       fx('pour');
       take('milk');
       draw();
-      await me("Warm milk with honey. Yawn. I shouldn't drink this. Not today.");
+      await me('Hot chocolate with eight sugars. The spoon is standing up on its own.');
     },
   },
 
@@ -215,7 +237,7 @@ export const things = {
   toRao: {
     n: "the director's door",
     x: 850,
-    look: "'Director Rao. Whisper.' That's either a rule or her first name.",
+    look: "'Dir. Rao.' Short for Director. Or Direct. I'm about to find out.",
     use: async () => {
       if (!has('card')) return me("She'll want to see my time card. I'd better clock in first.");
       if (!S.f.novak)

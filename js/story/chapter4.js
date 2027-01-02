@@ -87,6 +87,10 @@ export const askRao = async () => {
     'You are our weed tester. This is the Green Lab. We pay you to smoke.',
     'me',
     'You pay me... to SMOKE? Yesterday it took me all day to find ONE joint!',
+    'me',
+    "So that's why everyone's whispering?",
+    'rao',
+    'They clock in at nine. They smoke at five past. By ten, there is nobody left awake.',
     'rao',
     'Shhh! On Monday, a bank holiday, you built a prototype and tested it at home. Nobody asked you to.',
     'rao',
@@ -221,11 +225,11 @@ export const askNovak = () =>
               () =>
                 talk(
                   'novak',
-                  "I'm too tired to lie. I have a very important eleven o'clock, and I'm wide awake!",
+                  "Lie? Now? I'm crashing. My hands are shaking, and the stapler is starting to look delicious.",
                   'me',
-                  "Isn't that good?",
+                  'Have you had breakfast?',
                   'novak',
-                  "It's a disaster. They gave me the placebo. If only I had something warm, and sweet, and boring."
+                  'Twice. And then the plant on my desk. I need sugar. A disgusting amount of sugar.'
                 ),
             ],
             [
@@ -234,7 +238,7 @@ export const askNovak = () =>
             ],
             ['Hang in there, Novak.', null],
           ],
-          ['novak', "I can't hang. I'm much too awake to hang."]
+          ['novak', "I'll hang in. I can't promise anything about the stapler."]
         )
       );
 

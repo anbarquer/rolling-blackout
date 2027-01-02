@@ -50,11 +50,15 @@ export default async () => {
   const no = (...items) => {
     for (const i of items) if (inv().includes(i)) throw Error('should not have ' + i);
   };
-  // The first click asks before it throws away your progress, the second one starts.
+  // The first click only shows the chapter, the second one starts it.
   const chapter = async id => {
-    const before = $(id).textContent;
+    const saved = localStorage.getItem('rolling-blackout'),
+      name = id === '#fresh' ? 'Rolling Blackout' : id === '#five' && 'Lights Out';
     $(id).click();
-    if ($(id).textContent !== before) $(id).click();
+    await settle();
+    if ($('#card').hidden || $('#ct').textContent !== tr(name)) throw Error('the first click should show the chapter');
+    if (localStorage.getItem('rolling-blackout') !== saved) throw Error('showing a chapter should not touch the save');
+    $(id).click();
     await settle();
   };
   try {
@@ -430,7 +434,7 @@ export default async () => {
     await say('Espresso');
     no('milk');
     await h('coffee3');
-    await say('milk');
+    await say('eight sugars');
     await use('milk', 'novak');
     await h('toRao');
     await h('crate');
@@ -468,7 +472,7 @@ export default async () => {
     await h('lift');
     await h('coletteDoor');
     await h('toRoof');
-    await h('novak');
+    await h('onofre');
     no('crank');
     await h('winch');
     await h('toLanding3');
@@ -509,7 +513,7 @@ export default async () => {
     await h('toKitchen');
     await h('toLanding');
     await h('toRoof');
-    await use('cushion', 'novak');
+    await use('cushion', 'onofre');
     want('crank');
     await use('crank', 'winch');
     if (!here('ingrid')) throw Error('Ingrid should be free');
@@ -530,7 +534,9 @@ export default async () => {
     await h('toLanding2');
     await h('toRoof');
     await say('street');
+    if (!$('#scene.party')) throw Error('everybody should be dancing');
     await say('salt'); // the first rhyme is wrong
+    if ($('#scene.party')) throw Error('the dancing should stop at the draw');
     await say('Quit'); // tests/dead-ends.js makes the other two choices
     if ($('#card').hidden || $('#ct').textContent !== tr('Take Me to Your Dealer'))
       throw Error('chapter 5 has no ending');

@@ -2,7 +2,7 @@
 import { act, run } from '../engine/actions.js';
 import { me, say } from '../engine/dialogue.js';
 import { has } from '../engine/inventory.js';
-import { S, in5, ui } from '../engine/state.js';
+import { S, ui } from '../engine/state.js';
 
 const SONGS = [
   '♪ Ohhh, lentil! My one and only lentil! ♪',
@@ -66,9 +66,9 @@ const ALONE = [
 const critic = who =>
   who !== 'novak'
     ? CRITICS[who]
-    : S.f.novak || in5()
+    : S.f.novak
     ? 'Zzz... encore... zzz...'
-    : 'Keep it down. Some of us are trying to fall asleep.';
+    : 'Keep it down. People are working in here.';
 
 let songs = 0;
 const heard = {}; // how often each of them has complained

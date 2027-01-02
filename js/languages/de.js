@@ -8,6 +8,10 @@ export default {
   Sing: 'Singen',
   Smoke: 'Rauchen',
   Menu: 'Menü',
+  Help: 'Hilfe',
+  OK: 'OK',
+  Pause: 'Pause',
+  Paused: 'Pausiert',
   'Main menu': 'Hauptmenü',
   'Click to use things, right-click or Look to examine them. Click an item in your pockets, then click what to use it on. Click a door twice to hurry.':
     'Klicke, um Dinge zu benutzen; Rechtsklick oder Ansehen, um sie zu betrachten. Klicke auf einen Gegenstand in deinen Taschen und dann auf das, womit du ihn benutzen willst. Ein Doppelklick auf eine Tür spart Zeit.',
@@ -74,14 +78,14 @@ export default {
     'Ich brauche echtes Essen. Heiß, eingewickelt und ungesund. Und ich habe überhaupt kein Geld.',
   'Ow. Ow. Ow. Who put a drum kit in my skull?':
     'Au. Au. Au. Wer hat mir ein Schlagzeug in den Schädel gestellt?',
-  'I need an ibuprofen, and some water to wash it down.':
-    'Ich brauche eine Ibuprofen und Wasser zum Runterspülen.',
-  'I need a joint. For that I need weed, papers, a filter and fire.':
-    'Ich brauche einen Joint. Dafür brauche ich Gras, Papers, einen Filter und Feuer.',
+  'I need an ibuprofen.': 'Ich brauche eine Ibuprofen.',
+  'And a joint. For that I need weed, papers, a filter and fire.':
+    'Und einen Joint. Dafür brauche ich Gras, Papers, einen Filter und Feuer.',
   'I have... let me check... none of those.': 'Ich habe... Moment... nichts davon.',
 
   // js/main.js
   'Lose your progress?': 'Fortschritt verlieren?',
+  Start: 'Starten',
   'Use {0} with {1}': 'Benutze {0} mit {1}',
   'Look at {0}': '{0} ansehen',
   Unmute: 'Ton an',
@@ -628,6 +632,9 @@ export default {
     'Sie sind unser Grastester. Das hier ist das Grüne Labor. Wir bezahlen Sie fürs Kiffen.',
   'You pay me... to SMOKE? Yesterday it took me all day to find ONE joint!':
     'Sie bezahlen mich... fürs KIFFEN? Gestern habe ich den ganzen Tag für EINEN Joint gebraucht!',
+  "So that's why everyone's whispering?": 'Und deshalb flüstern hier alle?',
+  'They clock in at nine. They smoke at five past. By ten, there is nobody left awake.':
+    'Um neun wird gestempelt. Um fünf nach neun wird geraucht. Um zehn ist niemand mehr wach.',
   'Shhh! On Monday, a bank holiday, you built a prototype and tested it at home. Nobody asked you to.':
     'Pssst! Am Montag, einem Feiertag, haben Sie einen Prototyp gebaut und zu Hause getestet. Niemand hatte Sie darum gebeten.',
   'That is a whole evening of voluntary overtime. I have never seen such dedication.':
@@ -684,17 +691,17 @@ export default {
     'Pssst. Du bist zu spät. Und ich habe nicht geschlafen. Irgendein Idiot hat um Mitternacht überall geklingelt.',
   'Terrible. People are terrible.': 'Schlimm. Die Leute sind schlimm.',
   'Could you tell the boss I came in at nine?': 'Könntest du der Chefin sagen, dass ich um neun da war?',
-  "I'm too tired to lie. I have a very important eleven o'clock, and I'm wide awake!":
-    'Zum Lügen bin ich zu müde. Ich habe um elf einen sehr wichtigen Termin, und ich bin hellwach!',
-  "Isn't that good?": 'Ist das nicht gut?',
-  "It's a disaster. They gave me the placebo. If only I had something warm, and sweet, and boring.":
-    'Das ist eine Katastrophe. Ich habe das Placebo bekommen. Hätte ich nur etwas Warmes, Süßes, Langweiliges.',
+  "Lie? Now? I'm crashing. My hands are shaking, and the stapler is starting to look delicious.":
+    'Lügen? Jetzt? Ich bin völlig unterzuckert. Mir zittern die Hände, und der Tacker sieht langsam lecker aus.',
+  'Have you had breakfast?': 'Hast du gefrühstückt?',
+  'Twice. And then the plant on my desk. I need sugar. A disgusting amount of sugar.':
+    'Zweimal. Und danach die Pflanze auf meinem Schreibtisch. Ich brauche Zucker. Eklig viel Zucker.',
   'What do we do here, exactly?': 'Was machen wir hier eigentlich genau?',
   'Ha. Good one.': 'Ha. Der war gut.',
   'Ha ha. Yes. But, really.': 'Haha. Ja. Aber im Ernst.',
   'Ha.': 'Ha.',
-  'Hang in there, Novak.': 'Bleib locker, Novak.',
-  "I can't hang. I'm much too awake to hang.": 'Ich kann nicht locker bleiben. Dafür bin ich viel zu wach.',
+  'Hang in there, Novak.': 'Halte durch, Novak.',
+  "I'll hang in. I can't promise anything about the stapler.": 'Ich halte durch. Für den Tacker garantiere ich nicht.',
   'Ingrid. Morning hair. Best hair.': 'Ingrid. Morgenhaare. Beste Haare.',
   'How do I look?': 'Wie sehe ich aus?',
   'Like a lawyer who lost a bet.': 'Wie ein Anwalt, der eine Wette verloren hat.',
@@ -1133,11 +1140,13 @@ export default {
   'Real music? Then maybe.': 'Echte Musik? Dann vielleicht.',
   "Don't touch anything.": 'Fass nichts an.',
   "I'm sitting on my hands.": 'Ich sitze auf meinen Händen.',
-  "Novak, asleep in a deckchair. Nobody can ring his buzzer tonight. It's the best night of his life.":
-    'Novak, schlafend im Liegestuhl. Heute Nacht kann niemand bei ihm klingeln. Es ist die schönste Nacht seines Lebens.',
-  "He's smiling. I've never seen his teeth before.": 'Er lächelt. Ich habe seine Zähne noch nie gesehen.',
-  "His pillow is an iron handle. If I just pull it out, he'll wake up, and then he'll be Novak again.":
-    'Sein Kissen ist eine eiserne Kurbel. Wenn ich sie einfach rausziehe, wacht er auf, und dann ist er wieder Novak.',
+  'Onofre, the landlord': 'Onofre, der Vermieter',
+  "Onofre, our landlord, asleep in a deckchair. He calls it 'maintenance'.":
+    'Onofre, unser Vermieter, schlafend im Liegestuhl. Er nennt das „Instandhaltung“.',
+  "He's smiling. I've only ever seen him do that on rent day.":
+    'Er lächelt. Das macht er sonst nur, wenn die Miete fällig ist.',
+  "His pillow is the handle for the lift. If I just pull it out, he'll wake up and put the rent up.":
+    'Sein Kissen ist die Kurbel vom Aufzug. Wenn ich sie einfach rausziehe, wacht er auf und erhöht die Miete.',
   'Zzz. Five stars. Zzz.': 'Zzz. Fünf Sterne. Zzz.',
   'Second time this week. I should put it on my CV.':
     'Schon das zweite Mal diese Woche. Das sollte ich in den Lebenslauf schreiben.',
@@ -1183,9 +1192,9 @@ export default {
     'Im Hausflur steht eine Leiter. Ich sollte mir mal das Dach ansehen.',
   "Madame Colette won't come out. But I have Enzo's shoes, and I think she'd like to see them.":
     'Madame Colette will nicht rauskommen. Aber ich habe Enzos Schuhe, und ich glaube, die würde sie gern sehen.',
-  'Novak is sleeping on the lift handle. He needs something softer. The sofa has cushions.':
-    'Novak schläft auf der Aufzugkurbel. Er braucht etwas Weicheres. Auf dem Sofa liegen Kissen.',
-  "The cushion's for Novak. Very, very slowly.": 'Das Kissen ist für Novak. Ganz, ganz langsam.',
+  'Onofre is sleeping on the lift handle. He needs something softer. The sofa has cushions.':
+    'Onofre schläft auf der Aufzugkurbel. Er braucht etwas Weicheres. Auf dem Sofa liegen Kissen.',
+  "The cushion's for Onofre. Very, very slowly.": 'Das Kissen ist für Onofre. Ganz, ganz langsam.',
   "The handle fits the winch on the roof. Ingrid's waiting. So is Kevin.":
     'Die Kurbel passt in die Winde auf dem Dach. Ingrid wartet. Kevin auch.',
   "The barbecue needs something that burns easily. There's a greasy pizza box at home.":
@@ -1223,8 +1232,8 @@ export default {
   'Hooked umbrella, meet wall clock.': 'Hakenschirm, darf ich vorstellen: Wanduhr.',
   'The clock says 8:58. Time to clock in with my pass.':
     'Die Uhr zeigt 8:58. Zeit, mit meinem Ausweis zu stempeln.',
-  'Novak needs something warm, sweet and boring. The drinks machine looks boring.':
-    'Novak braucht etwas Warmes, Süßes, Langweiliges. Der Getränkeautomat sieht langweilig aus.',
+  "Novak's crashing, and he needs sugar. Lots of it. I wonder what the drinks machine has.":
+    'Novak ist unterzuckert und braucht Zucker. Viel Zucker. Mal sehen, was der Getränkeautomat hergibt.',
   'Time to face Director Rao. The truth, but in office language.':
     'Zeit für Direktorin Rao. Die Wahrheit, aber auf Bürodeutsch.',
   "Batch nine is in the box marked 'TOP SECRET'. Somebody has to test it, and that somebody is me.":
@@ -1709,7 +1718,6 @@ export default {
   IN: 'KOMMT',
   DRINKS: 'GETRÄNKE',
   'Dir. Rao': 'Dir. Rao',
-  '(whisper)': '(flüstern)',
   YOU: 'DU',
   'the lift to the metro': 'Aufzug zur U-Bahn',
   'A lift that works. I nearly cried.': 'Ein Aufzug, der fährt. Mir kamen fast die Tränen.',
@@ -1731,6 +1739,21 @@ export default {
   'Hook the hand... and back we go. Ten, nine... 8:58!':
     'Den Zeiger einhaken... und zurück. Zehn, neun... 8:58!',
   "I've invented time travel. With an umbrella.": 'Ich habe die Zeitreise erfunden. Mit einem Regenschirm.',
+  'the batch six jar': 'Glas mit Charge sechs',
+  "'Batch six. Effects: giggles, hunger, nap.' Some kind of herbal tea, I suppose.":
+    '„Charge sechs. Wirkung: Kichern, Hunger, Nickerchen.“ Wohl irgendein Kräutertee.',
+  "Sniff. It smells like my bathrobe. Now I'm homesick.":
+    'Schnupper. Riecht wie mein Bademantel. Jetzt habe ich Heimweh.',
+  'the batch seven jar': 'Glas mit Charge sieben',
+  "'Batch seven. Effects: I forgot to write them down.' Funny. That looks like my handwriting.":
+    '„Charge sieben. Wirkung: habe vergessen, sie aufzuschreiben.“ Komisch. Sieht aus wie meine Handschrift.',
+  "I gave it a little shake. Somebody behind the curtains went 'mmm'.":
+    'Ich habe es ein bisschen geschüttelt. Hinter den Vorhängen hat jemand „Mmm“ gemacht.',
+  'the batch eight jar': 'Glas mit Charge acht',
+  "'Batch eight. Do not open indoors. Do not open outdoors.' Fine. It stays shut.":
+    '„Charge acht. Nicht drinnen öffnen. Nicht draußen öffnen.“ Gut. Dann bleibt es zu.',
+  "I touched the lid and the snoring stopped. All of it. I'm letting go now.":
+    'Ich habe den Deckel berührt, und das Schnarchen hat aufgehört. Komplett. Ich lasse ja schon los.',
   'the umbrella stand': 'Schirmständer',
   "Two umbrellas. It hasn't rained in weeks. People leave their hopes here.":
     'Zwei Regenschirme. Es hat seit Wochen nicht geregnet. Die Leute lassen hier ihre Hoffnungen stehen.',
@@ -1743,28 +1766,27 @@ export default {
   "Somebody's snoring in there. Burnout is a serious problem.":
     'Da drin schnarcht jemand. Burnout ist ein ernstes Problem.',
   'the drinks machine': 'Getränkeautomat',
-  'Espresso, decaf, or warm milk with honey. The espresso button is covered in dust.':
-    'Espresso, entkoffeiniert oder warme Milch mit Honig. Die Espressotaste ist völlig verstaubt.',
+  'Espresso, decaf, or hot chocolate with eight sugars. The espresso button is covered in dust. The chocolate one is worn away.':
+    'Espresso, entkoffeiniert oder Kakao mit acht Stück Zucker. Die Espressotaste ist völlig verstaubt. Die für Kakao ist ganz abgenutzt.',
   Espresso: 'Espresso',
   Decaf: 'Entkoffeiniert',
-  'Warm milk with honey': 'Warme Milch mit Honig',
+  'Hot chocolate, eight sugars': 'Kakao, acht Stück Zucker',
   'Which drink?': 'Welches Getränk?',
   "'Out of order since we opened.' What kind of office has no coffee?":
     '„Außer Betrieb seit der Eröffnung.“ Was für ein Büro hat keinen Kaffee?',
   'Slurp. It tastes like water that once met a coffee bean at a party.':
     'Schlürf. Schmeckt wie Wasser, das mal auf einer Party eine Kaffeebohne kennengelernt hat.',
-  'One is plenty. I can hardly keep my eyes open as it is.':
-    'Eine reicht. Mir fallen so schon fast die Augen zu.',
-  "Warm milk with honey. Yawn. I shouldn't drink this. Not today.":
-    'Warme Milch mit Honig. Gähn. Das sollte ich nicht trinken. Nicht heute.',
+  'One is plenty. My teeth hurt just from looking at it.': 'Einer reicht. Mir tun schon vom Hinsehen die Zähne weh.',
+  'Hot chocolate with eight sugars. The spoon is standing up on its own.':
+    'Kakao mit acht Stück Zucker. Der Löffel steht von allein.',
   'your desk': 'dein Schreibtisch',
   'My desk. No computer. Just an ashtray and a pillow. IT must be fixing something.':
     'Mein Schreibtisch. Kein Computer. Nur ein Aschenbecher und ein Kissen. Die IT repariert wohl gerade etwas.',
   "There's a dent in the pillow, exactly the shape of my face. Weird coincidence.":
     'Im Kissen ist eine Delle, genau in der Form meines Gesichts. Komischer Zufall.',
   "the director's door": 'Tür der Direktorin',
-  "'Director Rao. Whisper.' That's either a rule or her first name.":
-    '„Direktorin Rao. Flüstern.“ Das ist entweder eine Regel oder ihr Vorname.',
+  "'Dir. Rao.' Short for Director. Or Direct. I'm about to find out.":
+    '„Dir. Rao.“ Dir. wie Direktorin. Oder wie direkt. Das werde ich gleich merken.',
   "She'll want to see my time card. I'd better clock in first.":
     'Sie wird meine Zeitkarte sehen wollen. Ich sollte erst stempeln.',
   "She'll ask me when you came in. And I'm in no mood to help.":
@@ -2051,10 +2073,10 @@ export default {
     "Novak, tief schlafend an seinem Schreibtisch. Und niemanden stört's!",
   "The name plate says 'Novak'. He has the eyes of someone who heard a buzzer at midnight.":
     'Auf dem Namensschild steht „Novak“. Er hat den Blick von jemandem, bei dem es um Mitternacht geklingelt hat.',
-  'For me? Warm... sweet... boring... It is perfect.':
-    'Für mich? Warm... süß... langweilig... Sie ist perfekt.',
-  'You were here at nine. I saw you. With my own... closed... eyes.':
-    'Du warst um neun hier. Ich habe dich gesehen. Mit meinen eigenen... geschlossenen... Augen.',
+  'For me? Glug. Glug. ...Oh. I can see colours again.': 'Für mich? Gluck. Gluck. ...Oh. Ich sehe wieder Farben.',
+  'You were here at nine. I saw you. I see EVERYTHING.':
+    'Du warst um neun hier. Ich habe dich gesehen. Ich sehe ALLES.',
+  "I'm going to file things. I'm going to file ALL the... Zzz.": 'Ich gehe jetzt Akten ablegen. ALLE Akt... Zzz.',
   'Novak, you are a hero.': 'Novak, du bist ein Held.',
   "Don't show me. Show the machine.": 'Zeig sie nicht mir. Zeig sie der Stechuhr.',
   '8:58? Hm. Nice umbrella work.': '8:58? Hm. Saubere Schirmarbeit.',
@@ -2293,9 +2315,9 @@ export default {
   '8:58': '8:58',
   "'Arrived 8:58.' The clock said so, and clocks don't lie. People with umbrellas do.":
     '„Gekommen: 8:58.“ Die Uhr hat es gesagt, und Uhren lügen nicht. Leute mit Regenschirmen schon.',
-  'warm milk with honey': 'warme Milch mit Honig',
-  "Warm milk with honey. I'm getting sleepy just holding it.":
-    'Warme Milch mit Honig. Vom Halten allein werde ich schon müde.',
+  'hot chocolate with eight sugars': 'Kakao mit acht Stück Zucker',
+  "Hot chocolate with eight sugars. It isn't a drink, it's a decision.":
+    'Kakao mit acht Stück Zucker. Das ist kein Getränk, das ist eine Entscheidung.',
   'a blanket': 'Kuscheldecke',
   'A soft blanket. Exactly one parrot wide.': 'Eine weiche Decke. Genau einen Papagei breit.',
 
@@ -2593,7 +2615,8 @@ export default {
   'Goodbye, Moss! Write to me! Or sing!': "Mach's gut, Moss! Schreib mir! Oder sing!",
   "And he's gone. No rent, no police, two suns. He's finally a free man.":
     'Und weg ist er. Keine Miete, keine Polizei, zwei Sonnen. Endlich ein freier Mann.',
-  'Novak slept through the whole thing. Of course he did.': 'Novak hat alles verschlafen. Natürlich.',
+  "Onofre slept through the whole thing. Just as well. He'd have charged them for parking.":
+    'Onofre hat alles verschlafen. Zum Glück. Er hätte ihnen Parkgebühren berechnet.',
   'Right. Home.': 'So. Nach Hause.',
   "Everyone must be worried sick. There'll be posters. Tears. Maybe a candle.":
     'Alle sind bestimmt krank vor Sorge. Es gibt sicher Plakate. Tränen. Vielleicht eine Kerze.',
@@ -2733,7 +2756,7 @@ export default {
   "It's not me. It's the acoustics.": 'Das liegt nicht an mir. Das ist die Akustik.',
   'Somewhere, a neighbour is packing.': 'Irgendwo packt gerade ein Nachbar.',
   'Zzz... encore... zzz...': 'Zzz... Zugabe... zzz...',
-  'Keep it down. Some of us are trying to fall asleep.': 'Ruhe bitte. Manche hier versuchen einzuschlafen.',
+  'Keep it down. People are working in here.': 'Leiser. Hier wird gearbeitet.',
   'I pat the left pocket. I pat the right pocket. I pat the left one again, in case it changed its mind.': 'Ich taste die linke Tasche ab. Ich taste die rechte ab. Ich taste noch mal die linke ab, falls sie es sich anders überlegt hat.',
   "I'd love to. With what?": 'Liebend gern. Womit denn?',
   "I'm on a break. It wasn't my idea.": 'Ich mache Pause. War nicht meine Idee.',

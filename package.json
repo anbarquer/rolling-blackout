@@ -10,7 +10,8 @@
   },
   "scripts": {
     "start": "python3 -m http.server 8437",
+    "stop": "pkill -f '[h]ttp.server 8437' || echo 'The server is not running'",
     "debug": "echo 'Every chapter is open at http://localhost:8437/?debug' && npm start",
-    "test": "node tests/walk.js && node tests/saves.js && node tests/music.js && node tests/dead-ends.js && node tests/languages.js"
+    "test": "node tests/walk.js && node tests/saves.js && node tests/pause.js && node tests/music.js && node tests/dead-ends.js && node tests/languages.js"
   }
 }

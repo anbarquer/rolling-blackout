@@ -123,6 +123,8 @@ export const finale = async () => {
     fx('sad');
     await say('parrot', k ? 'A HORSE WITH A WHAT? AGAIN!' : 'THAT DOES NOT RHYME! AGAIN!');
   }
+  S.f.still = true; // the contest is over: everybody stops dancing, but keeps smiling
+  draw();
   fx('cheer');
   await talk(
     'parrot',
@@ -189,7 +191,7 @@ const ENDINGS = [
       'For the music.',
       'colette',
       'For Enzo.',
-      'novak',
+      'onofre',
       'Zzz... *puff* ...Zzz.',
       'dani',
       "And back to you! Oh. There's nothing left.",
@@ -225,7 +227,7 @@ const ENDINGS = [
       'Cooooooo.',
       'parrot',
       'I CAN SEE THE LENTIL!',
-      'novak',
+      'onofre',
       'Zzz. Hee hee. Zzz.',
       'ingrid',
       'You got the whole neighbourhood high.',
@@ -696,32 +698,6 @@ export const things5 = {
             ['dani', "I'm sitting on my hands."]
           ),
     on: {},
-  },
-  novak: {
-    x: 400,
-    look: "Novak, asleep in a deckchair. Nobody can ring his buzzer tonight. It's the best night of his life.",
-    use: () =>
-      me(
-        S.f.crank
-          ? "He's smiling. I've never seen his teeth before."
-          : "His pillow is an iron handle. If I just pull it out, he'll wake up, and then he'll be Novak again."
-      ),
-    on: {
-      cushion: async () => {
-        drop('cushion');
-        S.f.crank = true;
-        take('crank');
-        draw();
-        await talk(
-          'me',
-          'Slowly... slowly... and swap.',
-          'novak',
-          'Zzz. Five stars. Zzz.',
-          'me',
-          'Second time this week. I should put it on my CV.'
-        );
-      },
-    },
   },
   colette: {
     x: 420,

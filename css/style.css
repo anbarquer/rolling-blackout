@@ -240,7 +240,7 @@ button[aria-pressed='true'] {
 #opts button:hover {
   background: var(--hover);
 }
-#swipe {
+.swipe {
   display: none;
 }
 [hidden] {
@@ -273,7 +273,8 @@ button[aria-pressed='true'] {
   opacity: 1;
   transition: opacity 0.7s 0.7s;
 }
-#over strong {
+#over strong,
+#paused strong {
   font: 400 clamp(56px, 12vw, 120px) / 0.9 'Jersey 25', sans-serif;
   color: var(--lime);
 }
@@ -284,6 +285,65 @@ button[aria-pressed='true'] {
 #over button {
   justify-self: center;
   margin-top: 12px;
+}
+.held[open] {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: safe center; /* never cut off at the top */
+  overflow: auto;
+  justify-items: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: #17122bd9;
+  color: var(--cream);
+}
+#helping div {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: var(--night);
+  font-size: clamp(17px, 5vw, 21px);
+  line-height: 1.5;
+}
+#helping h2 {
+  margin: 0;
+  font: 400 52px/0.9 'Jersey 25', sans-serif;
+  color: var(--lime);
+}
+#helping p {
+  margin: 0;
+}
+#helping button {
+  justify-self: center;
+}
+#muted {
+  position: absolute;
+  z-index: 3; /* after the pause screen, so it lies over it */
+  top: 10px;
+  left: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: #17122bd9;
+}
+#muted:hover {
+  background: var(--raised);
+}
+#muted svg {
+  display: block;
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .card {
   position: relative;
@@ -755,7 +815,7 @@ main.menu {
   #opts {
     grid-template-columns: 1fr;
   }
-  #swipe {
+  .swipe {
     display: block;
   }
   main.menu {

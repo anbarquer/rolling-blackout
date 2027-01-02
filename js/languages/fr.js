@@ -8,6 +8,10 @@ export default {
   Sing: 'Chanter',
   Smoke: 'Fumer',
   Menu: 'Menu',
+  Help: 'Aide',
+  OK: "D'accord",
+  Pause: 'Pause',
+  Paused: 'En pause',
   'Main menu': 'Menu principal',
   'Click to use things, right-click or Look to examine them. Click an item in your pockets, then click what to use it on. Click a door twice to hurry.':
     "Cliquez pour utiliser les choses ; clic droit ou Regarder pour les examiner. Cliquez sur un objet de vos poches, puis sur ce avec quoi l'utiliser. Double-cliquez sur une porte pour aller plus vite.",
@@ -73,14 +77,14 @@ export default {
   'I need real food. Hot, wrapped, and bad for me. And I have no money at all.':
     "Il me faut de la vraie nourriture. Chaude, emballée et mauvaise pour moi. Et je n'ai pas un sou.",
   'Ow. Ow. Ow. Who put a drum kit in my skull?': "Aïe. Aïe. Aïe. Qui m'a mis une batterie dans le crâne ?",
-  'I need an ibuprofen, and some water to wash it down.':
-    "Il me faut un ibuprofène, et de l'eau pour le faire passer.",
-  'I need a joint. For that I need weed, papers, a filter and fire.':
-    "Il me faut un joint. Donc de l'herbe, des feuilles, un filtre et du feu.",
+  'I need an ibuprofen.': 'Il me faut un ibuprofène.',
+  'And a joint. For that I need weed, papers, a filter and fire.':
+    "Et un joint. Donc de l'herbe, des feuilles, un filtre et du feu.",
   'I have... let me check... none of those.': "J'ai... voyons voir... rien de tout ça.",
 
   // js/main.js
   'Lose your progress?': 'Perdre votre progression ?',
+  Start: 'Commencer',
   'Use {0} with {1}': 'Utiliser {0} avec {1}',
   'Look at {0}': 'Regarder {0}',
   Unmute: 'Avec le son',
@@ -629,6 +633,9 @@ export default {
     "Vous êtes notre testeur d'herbe. Ici, c'est le Labo Vert. On vous paie pour fumer.",
   'You pay me... to SMOKE? Yesterday it took me all day to find ONE joint!':
     "Vous me payez... pour FUMER ? Hier, j'ai mis toute la journée à trouver UN joint !",
+  "So that's why everyone's whispering?": "C'est pour ça que tout le monde chuchote ?",
+  'They clock in at nine. They smoke at five past. By ten, there is nobody left awake.':
+    "Ils pointent à neuf heures. Ils fument à neuf heures cinq. À dix heures, plus personne n'est réveillé.",
   'Shhh! On Monday, a bank holiday, you built a prototype and tested it at home. Nobody asked you to.':
     "Chut ! Lundi, un jour férié, vous avez fabriqué un prototype et vous l'avez testé chez vous. Personne ne vous l'avait demandé.",
   'That is a whole evening of voluntary overtime. I have never seen such dedication.':
@@ -686,18 +693,17 @@ export default {
   'Terrible. People are terrible.': 'Affreux. Les gens sont affreux.',
   'Could you tell the boss I came in at nine?':
     'Tu pourrais dire à la chef que je suis arrivé à neuf heures ?',
-  "I'm too tired to lie. I have a very important eleven o'clock, and I'm wide awake!":
-    "Je suis trop fatigué pour mentir. J'ai un rendez-vous capital à onze heures, et je suis parfaitement réveillé !",
-  "Isn't that good?": "Ce n'est pas bien ?",
-  "It's a disaster. They gave me the placebo. If only I had something warm, and sweet, and boring.":
-    "C'est une catastrophe. On m'a donné le placebo. Si seulement j'avais quelque chose de chaud, de sucré et d'ennuyeux.",
+  "Lie? Now? I'm crashing. My hands are shaking, and the stapler is starting to look delicious.":
+    "Mentir ? Maintenant ? J'ai un gros coup de mou. J'ai les mains qui tremblent, et l'agrafeuse commence à me faire envie.",
+  'Have you had breakfast?': 'Tu as pris un petit-déjeuner ?',
+  'Twice. And then the plant on my desk. I need sugar. A disgusting amount of sugar.':
+    'Deux fois. Et ensuite, la plante de mon bureau. Il me faut du sucre. Une quantité écœurante de sucre.',
   'What do we do here, exactly?': 'On fait quoi ici, au juste ?',
   'Ha. Good one.': 'Ha. Elle est bonne.',
   'Ha ha. Yes. But, really.': 'Ha ha. Oui. Mais, vraiment.',
   'Ha.': 'Ha.',
-  'Hang in there, Novak.': 'Laisse-toi aller, Novak.',
-  "I can't hang. I'm much too awake to hang.":
-    'Je ne peux pas me laisser aller. Je suis bien trop réveillé pour ça.',
+  'Hang in there, Novak.': 'Tiens bon, Novak.',
+  "I'll hang in. I can't promise anything about the stapler.": "Moi, je tiens. Pour l'agrafeuse, je ne promets rien.",
   'Ingrid. Morning hair. Best hair.': 'Ingrid. Cheveux du matin. Les meilleurs cheveux.',
   'How do I look?': "De quoi j'ai l'air ?",
   'Like a lawyer who lost a bet.': "D'un avocat qui a perdu un pari.",
@@ -1145,11 +1151,13 @@ export default {
   'Real music? Then maybe.': 'De la vraie musique ? Alors peut-être.',
   "Don't touch anything.": 'Ne touche à rien.',
   "I'm sitting on my hands.": "J'ai les mains sous les fesses.",
-  "Novak, asleep in a deckchair. Nobody can ring his buzzer tonight. It's the best night of his life.":
-    "Novak, endormi dans une chaise longue. Ce soir, personne ne peut sonner chez lui. C'est la plus belle nuit de sa vie.",
-  "He's smiling. I've never seen his teeth before.": "Il sourit. Je n'avais jamais vu ses dents.",
-  "His pillow is an iron handle. If I just pull it out, he'll wake up, and then he'll be Novak again.":
-    "Son oreiller est une manivelle en fer. Si je la retire d'un coup, il va se réveiller, et il redeviendra Novak.",
+  'Onofre, the landlord': 'Onofre, le proprio',
+  "Onofre, our landlord, asleep in a deckchair. He calls it 'maintenance'.":
+    "Onofre, notre proprio, endormi dans une chaise longue. Il appelle ça « l'entretien ».",
+  "He's smiling. I've only ever seen him do that on rent day.":
+    "Il sourit. Je ne l'avais vu faire ça que le jour du loyer.",
+  "His pillow is the handle for the lift. If I just pull it out, he'll wake up and put the rent up.":
+    "Son oreiller est la manivelle de l'ascenseur. Si je la retire d'un coup, il va se réveiller et augmenter le loyer.",
   'Zzz. Five stars. Zzz.': 'Zzz. Cinq étoiles. Zzz.',
   'Second time this week. I should put it on my CV.':
     'Deuxième fois cette semaine. Je devrais le mettre sur mon CV.',
@@ -1195,9 +1203,9 @@ export default {
     'Il y a une échelle sur le palier. Je devrais aller voir le toit.',
   "Madame Colette won't come out. But I have Enzo's shoes, and I think she'd like to see them.":
     "Madame Colette ne veut pas sortir. Mais j'ai les chaussures d'Enzo, et je crois qu'elle aimerait les voir.",
-  'Novak is sleeping on the lift handle. He needs something softer. The sofa has cushions.':
-    "Novak dort sur la manivelle de l'ascenseur. Il lui faut quelque chose de plus mou. Le canapé a des coussins.",
-  "The cushion's for Novak. Very, very slowly.": 'Le coussin est pour Novak. Très, très doucement.',
+  'Onofre is sleeping on the lift handle. He needs something softer. The sofa has cushions.':
+    "Onofre dort sur la manivelle de l'ascenseur. Il lui faut quelque chose de plus moelleux. Le canapé a des coussins.",
+  "The cushion's for Onofre. Very, very slowly.": 'Le coussin est pour Onofre. Très, très doucement.',
   "The handle fits the winch on the roof. Ingrid's waiting. So is Kevin.":
     'La manivelle va sur le treuil du toit. Ingrid attend. Kevin aussi.',
   "The barbecue needs something that burns easily. There's a greasy pizza box at home.":
@@ -1235,8 +1243,8 @@ export default {
   'Hooked umbrella, meet wall clock.': "Parapluie à crochet, je te présente l'horloge murale.",
   'The clock says 8:58. Time to clock in with my pass.':
     "L'horloge dit 8 h 58. C'est l'heure de pointer avec mon badge.",
-  'Novak needs something warm, sweet and boring. The drinks machine looks boring.':
-    "Novak a besoin de quelque chose de chaud, de sucré et d'ennuyeux. Le distributeur de boissons a l'air ennuyeux.",
+  "Novak's crashing, and he needs sugar. Lots of it. I wonder what the drinks machine has.":
+    'Novak a un coup de mou, et il lui faut du sucre. Beaucoup de sucre. Voyons ce que propose le distributeur de boissons.',
   'Time to face Director Rao. The truth, but in office language.':
     "Il est temps d'affronter la directrice Rao. La vérité, mais en langue de bureau.",
   "Batch nine is in the box marked 'TOP SECRET'. Somebody has to test it, and that somebody is me.":
@@ -1725,7 +1733,6 @@ export default {
   IN: 'POINTER',
   DRINKS: 'BOISSONS',
   'Dir. Rao': 'Dir. Rao',
-  '(whisper)': '(chuchotez)',
   YOU: 'TOI',
   'the lift to the metro': "l'ascenseur vers le métro",
   'A lift that works. I nearly cried.': "Un ascenseur qui marche. J'ai failli pleurer.",
@@ -1748,6 +1755,21 @@ export default {
   'Hook the hand... and back we go. Ten, nine... 8:58!':
     "On accroche l'aiguille... et on recule. Dix, neuf... 8 h 58 !",
   "I've invented time travel. With an umbrella.": "J'ai inventé le voyage dans le temps. Avec un parapluie.",
+  'the batch six jar': 'le bocal du lot six',
+  "'Batch six. Effects: giggles, hunger, nap.' Some kind of herbal tea, I suppose.":
+    "« Lot six. Effets : fou rire, faim, sieste. » Une sorte de tisane, j'imagine.",
+  "Sniff. It smells like my bathrobe. Now I'm homesick.":
+    "Snif. Ça sent mon peignoir. J'ai le mal du pays, maintenant.",
+  'the batch seven jar': 'le bocal du lot sept',
+  "'Batch seven. Effects: I forgot to write them down.' Funny. That looks like my handwriting.":
+    "« Lot sept. Effets : j'ai oublié de les noter. » C'est drôle. On dirait mon écriture.",
+  "I gave it a little shake. Somebody behind the curtains went 'mmm'.":
+    "Je l'ai secoué un peu. Derrière les rideaux, quelqu'un a fait « mmm ».",
+  'the batch eight jar': 'le bocal du lot huit',
+  "'Batch eight. Do not open indoors. Do not open outdoors.' Fine. It stays shut.":
+    "« Lot huit. Ne pas ouvrir à l'intérieur. Ne pas ouvrir à l'extérieur. » Bon. Il reste fermé.",
+  "I touched the lid and the snoring stopped. All of it. I'm letting go now.":
+    "J'ai touché le couvercle et les ronflements se sont arrêtés. Tous. Je le lâche, je le lâche.",
   'the umbrella stand': 'le porte-parapluies',
   "Two umbrellas. It hasn't rained in weeks. People leave their hopes here.":
     "Deux parapluies. Il n'a pas plu depuis des semaines. Les gens laissent ici leurs espoirs.",
@@ -1760,28 +1782,27 @@ export default {
   "Somebody's snoring in there. Burnout is a serious problem.":
     "Quelqu'un ronfle là-dedans. Le surmenage est un vrai problème.",
   'the drinks machine': 'le distributeur de boissons',
-  'Espresso, decaf, or warm milk with honey. The espresso button is covered in dust.':
-    'Expresso, déca ou lait chaud au miel. Le bouton expresso est couvert de poussière.',
+  'Espresso, decaf, or hot chocolate with eight sugars. The espresso button is covered in dust. The chocolate one is worn away.':
+    'Expresso, déca ou chocolat chaud avec huit sucres. Le bouton expresso est couvert de poussière. Celui du chocolat est tout usé.',
   Espresso: 'Expresso',
   Decaf: 'Déca',
-  'Warm milk with honey': 'Lait chaud au miel',
+  'Hot chocolate, eight sugars': 'Chocolat chaud, huit sucres',
   'Which drink?': 'Quelle boisson ?',
   "'Out of order since we opened.' What kind of office has no coffee?":
     "« En panne depuis l'ouverture. » Quel genre de bureau n'a pas de café ?",
   'Slurp. It tastes like water that once met a coffee bean at a party.':
     "Slurp. Ça a le goût d'une eau qui a croisé un grain de café dans une soirée.",
-  'One is plenty. I can hardly keep my eyes open as it is.':
-    "Une seule suffit. J'ai déjà du mal à garder les yeux ouverts.",
-  "Warm milk with honey. Yawn. I shouldn't drink this. Not today.":
-    "Du lait chaud au miel. Bâillement. Je ne devrais pas boire ça. Pas aujourd'hui.",
+  'One is plenty. My teeth hurt just from looking at it.': "Un seul suffit. J'ai mal aux dents rien qu'à le regarder.",
+  'Hot chocolate with eight sugars. The spoon is standing up on its own.':
+    'Un chocolat chaud avec huit sucres. La cuillère tient debout toute seule.',
   'your desk': 'votre bureau',
   'My desk. No computer. Just an ashtray and a pillow. IT must be fixing something.':
     "Mon bureau. Pas d'ordinateur. Juste un cendrier et un oreiller. L'informatique doit réparer quelque chose.",
   "There's a dent in the pillow, exactly the shape of my face. Weird coincidence.":
     "Il y a un creux dans l'oreiller, exactement de la forme de mon visage. Drôle de coïncidence.",
   "the director's door": 'la porte de la directrice',
-  "'Director Rao. Whisper.' That's either a rule or her first name.":
-    "« Directrice Rao. Chuchotez. » C'est soit une règle, soit son prénom.",
+  "'Dir. Rao.' Short for Director. Or Direct. I'm about to find out.":
+    '« Dir. Rao. » Dir. comme directrice. Ou comme directe. On va vite le savoir.',
   "She'll want to see my time card. I'd better clock in first.":
     "Elle voudra voir ma carte de pointage. Mieux vaut pointer d'abord.",
   "She'll ask me when you came in. And I'm in no mood to help.":
@@ -1963,8 +1984,9 @@ export default {
     'Je rendrai le briquet à Madame Colette. Cette fois, pour de vrai. Bon, qui est-ce que je connais avec quarante kilos de viande ?',
 
   // js/rooms/rao.js
-  GOLDEN: "D'OR",
-  LEAF: 'FEUILLE',
+  // the two lines of a plaque, so the noun goes on the first one
+  GOLDEN: 'FEUILLE',
+  LEAF: "D'OR",
   Shhh: 'Chut',
   'Back to the whispering.': 'Retour aux chuchotements.',
   'the window': 'la fenêtre',
@@ -2065,10 +2087,10 @@ export default {
     'Novak, profondément endormi à son bureau. Et ça ne dérange personne !',
   "The name plate says 'Novak'. He has the eyes of someone who heard a buzzer at midnight.":
     "La plaque dit « Novak ». Il a le regard de quelqu'un qui a entendu une sonnette à minuit.",
-  'For me? Warm... sweet... boring... It is perfect.':
-    "Pour moi ? Chaud... sucré... ennuyeux... C'est parfait.",
-  'You were here at nine. I saw you. With my own... closed... eyes.':
-    "Tu étais là à neuf heures. Je t'ai vu. De mes propres yeux... fermés.",
+  'For me? Glug. Glug. ...Oh. I can see colours again.': 'Pour moi ? Glou. Glou. ...Oh. Je revois les couleurs.',
+  'You were here at nine. I saw you. I see EVERYTHING.': "Tu étais là à neuf heures. Je t'ai vu. Je vois TOUT.",
+  "I'm going to file things. I'm going to file ALL the... Zzz.":
+    'Je vais classer des dossiers. Je vais classer TOUS les... Zzz.',
   'Novak, you are a hero.': 'Novak, tu es un héros.',
   "Don't show me. Show the machine.": 'Ne me montre pas ça à moi. Montre-le à la machine.',
   '8:58? Hm. Nice umbrella work.': '8 h 58 ? Hm. Joli coup de parapluie.',
@@ -2306,9 +2328,9 @@ export default {
   '8:58': '8 h 58',
   "'Arrived 8:58.' The clock said so, and clocks don't lie. People with umbrellas do.":
     "« Arrivée : 8 h 58. » C'est l'horloge qui l'a dit, et les horloges ne mentent pas. Les gens avec des parapluies, si.",
-  'warm milk with honey': 'du lait chaud au miel',
-  "Warm milk with honey. I'm getting sleepy just holding it.":
-    "Du lait chaud au miel. Rien que de le tenir, j'ai sommeil.",
+  'hot chocolate with eight sugars': 'du chocolat chaud avec huit sucres',
+  "Hot chocolate with eight sugars. It isn't a drink, it's a decision.":
+    "Du chocolat chaud avec huit sucres. Ce n'est pas une boisson, c'est une décision.",
   'a blanket': 'une couverture',
   'A soft blanket. Exactly one parrot wide.': "Une couverture douce. Exactement la largeur d'un perroquet.",
 
@@ -2608,7 +2630,8 @@ export default {
   'Goodbye, Moss! Write to me! Or sing!': 'Adieu, Moss ! Écris-moi ! Ou chante !',
   "And he's gone. No rent, no police, two suns. He's finally a free man.":
     'Et voilà, il est parti. Pas de loyer, pas de police, deux soleils. Enfin un homme libre.',
-  'Novak slept through the whole thing. Of course he did.': 'Novak a dormi pendant tout ça. Évidemment.',
+  "Onofre slept through the whole thing. Just as well. He'd have charged them for parking.":
+    'Onofre a dormi pendant tout ça. Tant mieux. Il leur aurait fait payer le stationnement.',
   'Right. Home.': 'Bon. À la maison.',
   "Everyone must be worried sick. There'll be posters. Tears. Maybe a candle.":
     "Tout le monde doit être mort d'inquiétude. Il y aura des affiches. Des larmes. Peut-être une bougie.",
@@ -2748,7 +2771,7 @@ export default {
   "It's not me. It's the acoustics.": "Ce n'est pas moi. C'est l'acoustique.",
   'Somewhere, a neighbour is packing.': 'Quelque part, un voisin fait ses valises.',
   'Zzz... encore... zzz...': 'Zzz... une autre... zzz...',
-  'Keep it down. Some of us are trying to fall asleep.': "Moins fort. Il y en a qui essaient de s'endormir.",
+  'Keep it down. People are working in here.': 'Moins fort. Il y a des gens qui travaillent, ici.',
   'I pat the left pocket. I pat the right pocket. I pat the left one again, in case it changed its mind.': "Je tâte la poche gauche. Je tâte la poche droite. Je retâte la gauche, au cas où elle aurait changé d'avis.",
   "I'd love to. With what?": 'Avec plaisir. Avec quoi ?',
   "I'm on a break. It wasn't my idea.": "Je fais une pause. Ce n'était pas mon idée.",

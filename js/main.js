@@ -1,9 +1,10 @@
 // Starts the game: fills in the world, then connects the mouse, the keyboard and the buttons.
 import { ITEMS } from './art/items.js';
 import { act, pick, run } from './engine/actions.js';
-import { isMuted, toggleMute, wake } from './engine/audio.js';
+import { freeze, isMuted, toggleMute, wake } from './engine/audio.js';
 import { me } from './engine/dialogue.js';
-import { LANGUAGES, chooseLanguage, language, relabel, startLanguage, tr } from './engine/language.js';
+import { LANGUAGES, chooseLanguage, language, startLanguage, tr } from './engine/language.js';
+import { pause, paused, resume } from './engine/pause.js';
 import { pixels } from './engine/pixels.js';
 import { draw, idle, label, stand } from './engine/stage.js';
 import { $, S, STARTS, load, save, ui } from './engine/state.js';
@@ -23,12 +24,13 @@ Object.assign(world, { rooms, things, things4, things5, things6 });
 if (!rooms[S.room] || S.inv.some(i => !ITEMS[i])) load(STARTS[0][1]());
 await startLanguage();
 
-// While someone is talking, any click or key moves to the next line and does nothing else, except on Mute and the corner menu.
-const onMute = e => e.target.closest?.('#mute, #more summary');
+// While someone is talking, any click or key moves to the next line and does nothing else, except on the corner menu and the mute icon.
+const onMute = e => e.target.closest?.('#help, #pause, #mute, #muted, #more summary');
 for (const ev of ['click', 'contextmenu'])
   document.addEventListener(
     ev,
     e => {
+      if (paused) return;
       wake();
       if (!e.target.closest?.('#more summary')) $('more').open = false;
       if (ui.skip && !onMute(e)) {
@@ -43,6 +45,7 @@ for (const ev of ['click', 'contextmenu'])
 document.addEventListener(
   'keydown',
   e => {
+    if (paused) return e.key === 'Escape' && goOn();
     if (ui.skip && (e.key === 'Escape' || (['Enter', ' '].includes(e.key) && !onMute(e)))) {
       ui.skip();
       e.stopPropagation();
@@ -135,10 +138,29 @@ $('look').onclick = () => {
   ui.sel = null;
   draw();
 };
+// The pause and the help: both stop the game until you close them.
+let held = null;
+const hold = id => {
+  pause();
+  freeze();
+  for (const id of ['stage', 'panel', 'more']) $(id).inert = true;
+  held = $(id);
+  held.show();
+};
+const goOn = () => {
+  held.close();
+  for (const id of ['stage', 'panel', 'more']) $(id).inert = false;
+  resume();
+  wake();
+};
+$('pause').onclick = () => hold('paused');
+$('help').onclick = () => hold('helping');
+$('resume').onclick = $('accept').onclick = goOn;
 const muteLabel = () => {
   $('mute').textContent = tr(isMuted() ? 'Unmute' : 'Mute');
+  $('muted').hidden = !isMuted();
 };
-$('mute').onclick = () => {
+$('mute').onclick = $('muted').onclick = () => {
   toggleMute();
   muteLabel();
 };
@@ -155,7 +177,7 @@ $('languages').onclick = async e => {
   showLanguages();
   muteLabel();
   draw();
-  menu();
+  picked ? showPicked() : menu();
   $('languages').querySelector(`[lang=${language}]`).focus({ preventScroll: true });
 };
 showLanguages();
@@ -177,14 +199,37 @@ for (const [id, verb] of [
 $('again').onclick = () => {
   if (!ui.busy) walk(null, ++ui.turn).then(menu); // stop walking first, or the walk ends behind the menu
 };
-$('go').onclick = () => begin();
-for (const [b, start] of STARTS)
+
+// The first click on a chapter only shows it, the second one starts it. Until then your own game waits in kept, and nothing is saved.
+let picked = null,
+  kept = null;
+const progress = () => kept.n && !kept.f.end;
+const showPicked = () => {
+  menu();
+  if (progress()) {
+    $(picked[0]).textContent = tr('Lose your progress?');
+    $('go').textContent = tr('Keep going');
+  } else if (picked !== STARTS[0]) $('go').textContent = tr('Start');
+};
+const play = state => {
+  if (!state && kept) load(kept);
+  picked = kept = null;
+  begin(state);
+};
+$('go').onclick = () => play(picked && !progress() ? picked[1]() : undefined);
+for (const chapter of STARTS) {
+  const [b, start] = chapter;
   $(b).onclick = e => {
-    const sure = tr('Lose your progress?');
-    if (!S.n || S.f.end || ($(b).textContent === sure && e.detail < 2)) return begin(start()); // a double click is not a yes
-    relabel();
-    $(b).textContent = sure;
+    if (picked === chapter) return e.detail < 2 && play(start()); // a double click is not a yes
+    picked = chapter;
+    kept ??= { ...S };
+    load(start());
+    stand();
+    draw();
+    showPicked();
+    $(b).focus({ preventScroll: true });
   };
+}
 new ResizeObserver(pixels).observe(scene);
 draw();
 stand();

@@ -47,9 +47,9 @@ export const HINTS = [
   ],
   [
     () => in5() && !S.f.ingridUp && !S.f.cushion && !S.f.crank,
-    'Novak is sleeping on the lift handle. He needs something softer. The sofa has cushions.',
+    'Onofre is sleeping on the lift handle. He needs something softer. The sofa has cushions.',
   ],
-  [() => in5() && !S.f.ingridUp && !S.f.crank, "The cushion's for Novak. Very, very slowly."],
+  [() => in5() && !S.f.ingridUp && !S.f.crank, "The cushion's for Onofre. Very, very slowly."],
   [() => in5() && !S.f.ingridUp, "The handle fits the winch on the roof. Ingrid's waiting. So is Kevin."],
   [
     () => in5() && !S.f.fire && !S.f.coal && !has('box'),
@@ -98,7 +98,7 @@ export const HINTS = [
   [() => in4() && !has('card'), 'The clock says 8:58. Time to clock in with my pass.'],
   [
     () => in4() && !S.f.novak,
-    'Novak needs something warm, sweet and boring. The drinks machine looks boring.',
+    "Novak's crashing, and he needs sugar. Lots of it. I wonder what the drinks machine has.",
   ],
   [() => in4(), 'Time to face Director Rao. The truth, but in office language.'],
   [

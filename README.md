@@ -24,7 +24,18 @@ The game is plain HTML, CSS and JavaScript, with nothing to install or build. Br
 npm start
 ```
 
-Then open <http://localhost:8437>. To put it online, any static host works, including GitHub Pages served from the root of the repository.
+Then open <http://localhost:8437>. Ctrl+C stops the server, and so does `npm stop` from another terminal.
+
+If you would rather not install Node or Python, [Docker](https://docs.docker.com/get-started/get-docker/) is enough. From the root of the repository, build the game once and run it:
+
+```bash
+docker build -t rolling-blackout .
+docker run --rm -p 8437:80 rolling-blackout
+```
+
+It opens at the same address, and Ctrl+C stops it. After updating the code, build it again.
+
+To put it online, any static host works, including GitHub Pages served from the root of the repository.
 
 | To | Do this |
 | --- | --- |
@@ -35,7 +46,7 @@ Then open <http://localhost:8437>. To put it online, any static host works, incl
 | Skip a line | Click, or press Enter, Space or Escape |
 | Get a hint | Press **Think** |
 | Annoy everyone | Press **Sing** or **Smoke** |
-| Mute the sound, or go to the main menu | Open the menu in the top right corner |
+| Read the controls, pause, mute the sound, or go to the main menu | Open the menu in the top right corner |
 
 ### On a phone
 
@@ -47,7 +58,7 @@ To play on your phone while the game runs on your computer, connect both to the 
 
 ### Saves and debug mode
 
-Progress is saved in the browser. A chapter can be picked in the menu once you have reached it; if that would lose your progress, the button asks first. The game starts in the browser's language, and the menu has the others.
+Progress is saved in the browser. A chapter can be picked in the menu once you have reached it: the first click shows it, the second one starts it. If that would lose your progress, the button asks first. The game starts in the browser's language, and the menu has the others.
 
 To open every chapter at once, run `npm run debug` instead and go to <http://localhost:8437/?debug>. `?debug` works on any copy of the game, and the saved game is the same one.
 
@@ -106,6 +117,7 @@ This needs Node 22.15 or later and takes about 20 seconds. It checks five things
 - `tests/dead-ends.js` visits every situation a player can reach and fails if any of them can't reach the end of the chapter. Run it after changing a puzzle.
 - `tests/walk.js` fails if the player's feet slide while walking.
 - `tests/saves.js` fails if a save with an unknown room or item blocks the game, or if a slow language file replaces the one picked last.
+- `tests/pause.js` fails if a pause doesn't hold the timers, or if they start over after it.
 - `tests/music.js` fails if a room has no song, a part is incomplete, or a solo clashes with its chord.
 - `tests/languages.js` compares the translations with the texts in the code.
 
